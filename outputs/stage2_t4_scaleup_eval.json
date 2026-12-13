@@ -1,0 +1,86 @@
+{
+  "frozen_split": "harness/asap_split_v1.json",
+  "cfg_scale": 1.6,
+  "seed_rule": "42+piece_index*1000+window_start",
+  "window_len": 128,
+  "stride": 96,
+  "metric_script": "scripts/37_stage2_t4_scaleup.py reusing scripts/08 evaluate_decoupled_on_split and scripts/13 matched agreement",
+  "models": {
+    "baseline_1p3m": {
+      "checkpoint": "/home/ubuntu/repos/piano-performer/checkpoints/stage2_cfm_v2.pt",
+      "checkpoint_sha256": "355f18f90e5b464b0d551f36bc4956f4e9a38fdeee447c55e96db6d88953a035",
+      "n_params": 1328837,
+      "best_epoch": 10,
+      "best_val_cfm": 0.7750637450001456,
+      "variants": {
+        "stochastic_sigma1": {
+          "mean_jsd": 0.10845941546018126,
+          "jsd_velocity": 0.04273785923686622,
+          "jsd_duration": 0.09894730941388319,
+          "jsd_ioi": 0.09613392764938945,
+          "jsd_pedal": 0.19601856554058614,
+          "pooled_mean_jsd": 0.020858390696346853,
+          "vel_mae": 15.40806716079012,
+          "matched_pearson_vel_r": 0.2436,
+          "matched_pearson_ioi_r": 0.8094,
+          "matched_pearson_dur_r": 0.569,
+          "active_depth_jsd_secondary": 0.16621999645177446
+        },
+        "mean_ode_sigma0": {
+          "mean_jsd": 0.27213667238469286,
+          "jsd_velocity": 0.2320581866863101,
+          "jsd_duration": 0.2039618736786839,
+          "jsd_ioi": 0.24987604224412818,
+          "jsd_pedal": 0.40265058692964933,
+          "pooled_mean_jsd": 0.10920327378248441,
+          "vel_mae": 11.91789790687211,
+          "matched_pearson_vel_r": 0.4843,
+          "matched_pearson_ioi_r": 0.8925,
+          "matched_pearson_dur_r": 0.7308,
+          "active_depth_jsd_secondary": 0.45654267877416216
+        }
+      }
+    },
+    "scale14m_t4": {
+      "checkpoint": "/home/ubuntu/repos/piano-performer/checkpoints/stage2_cfm_v2_t4scale14m.pt",
+      "checkpoint_sha256": "fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0",
+      "n_params": 14092037,
+      "best_epoch": 10,
+      "best_val_cfm": 0.714665207898978,
+      "variants": {
+        "stochastic_sigma1": {
+          "mean_jsd": 0.10032521134736315,
+          "jsd_velocity": 0.04684416217136319,
+          "jsd_duration": 0.10179506816887246,
+          "jsd_ioi": 0.08945186113123205,
+          "jsd_pedal": 0.1632097539179849,
+          "pooled_mean_jsd": 0.020534568981127453,
+          "vel_mae": 14.719698879696907,
+          "matched_pearson_vel_r": 0.2969,
+          "matched_pearson_ioi_r": 0.8268,
+          "matched_pearson_dur_r": 0.5976,
+          "active_depth_jsd_secondary": 0.14458728203556376
+        },
+        "mean_ode_sigma0": {
+          "mean_jsd": 0.23657345846040417,
+          "jsd_velocity": 0.16972941182658088,
+          "jsd_duration": 0.21687439285358795,
+          "jsd_ioi": 0.21926060633559918,
+          "jsd_pedal": 0.3404294228258486,
+          "pooled_mean_jsd": 0.10658424014669807,
+          "vel_mae": 11.614839956301068,
+          "matched_pearson_vel_r": 0.5309,
+          "matched_pearson_ioi_r": 0.8962,
+          "matched_pearson_dur_r": 0.7272,
+          "active_depth_jsd_secondary": 0.40704813960361724
+        }
+      }
+    }
+  },
+  "comparison": {
+    "stochastic_delta_mean_jsd": -0.008134204112818108,
+    "stochastic_delta_vel_r": 0.053299999999999986,
+    "meanode_delta_mean_jsd": -0.035563213924288684,
+    "meanode_delta_vel_r": 0.04660000000000003
+  }
+}

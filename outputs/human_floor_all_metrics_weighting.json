@@ -1,0 +1,5382 @@
+{
+  "script": "scripts/35_recompute_matched_human_floors.py",
+  "split": "harness/asap_split_v1.json frozen ASAP test",
+  "metric": "compute_expressive_jsds 20-bin JSD; overall mean is mean of velocity/duration/IOI/pedal",
+  "n_pairs": 430,
+  "n_performances_with_pairs": 105,
+  "equal_pair_floor": {
+    "mean_jsd": 0.04831365103794687,
+    "jsd_velocity": 0.02207302806890006,
+    "jsd_duration": 0.024789282928097314,
+    "jsd_ioi": 0.01958173136589447,
+    "jsd_pedal": 0.12681056178889563
+  },
+  "performance_matched_loo_floor": {
+    "mean_jsd": 0.05905285419227847,
+    "jsd_velocity": 0.031780625894843526,
+    "jsd_duration": 0.03999959161011976,
+    "jsd_ioi": 0.03317083630031059,
+    "jsd_pedal": 0.13126036296384
+  },
+  "delta_matched_minus_equal": {
+    "mean_jsd": 0.010739203154331606,
+    "jsd_velocity": 0.009707597825943465,
+    "jsd_duration": 0.015210308682022448,
+    "jsd_ioi": 0.013589104934416122,
+    "jsd_pedal": 0.004449801174944368
+  },
+  "rows": [
+    {
+      "idx": 1,
+      "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+      "piece": "bach/fugue/bwv_875",
+      "mean_jsd": 0.2573109089530202,
+      "jsd_velocity": 0.07405170094922708,
+      "jsd_duration": 0.04517238189172806,
+      "jsd_ioi": 0.037575251319906355,
+      "jsd_pedal": 0.8724443016512193
+    },
+    {
+      "idx": 2,
+      "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+      "piece": "bach/fugue/bwv_875",
+      "mean_jsd": 0.2573109089530202,
+      "jsd_velocity": 0.07405170094922708,
+      "jsd_duration": 0.04517238189172806,
+      "jsd_ioi": 0.037575251319906355,
+      "jsd_pedal": 0.8724443016512193
+    },
+    {
+      "idx": 3,
+      "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+      "piece": "bach/fugue/bwv_876",
+      "mean_jsd": 0.28344228473974953,
+      "jsd_velocity": 0.11080533042965862,
+      "jsd_duration": 0.18828450073191233,
+      "jsd_ioi": 0.2495584762514525,
+      "jsd_pedal": 0.5851208315459746
+    },
+    {
+      "idx": 4,
+      "id": "Bach/Fugue/bwv_876/Song01M.mid",
+      "piece": "bach/fugue/bwv_876",
+      "mean_jsd": 0.28344228473974953,
+      "jsd_velocity": 0.11080533042965862,
+      "jsd_duration": 0.18828450073191233,
+      "jsd_ioi": 0.2495584762514525,
+      "jsd_pedal": 0.5851208315459746
+    },
+    {
+      "idx": 6,
+      "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+      "piece": "bach/fugue/bwv_892",
+      "mean_jsd": 0.06595858174556563,
+      "jsd_velocity": 0.03501976299730513,
+      "jsd_duration": 0.08522428344727384,
+      "jsd_ioi": 0.03310139045309851,
+      "jsd_pedal": 0.11048889008458503
+    },
+    {
+      "idx": 7,
+      "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+      "piece": "bach/fugue/bwv_892",
+      "mean_jsd": 0.06595858174556563,
+      "jsd_velocity": 0.03501976299730513,
+      "jsd_duration": 0.08522428344727384,
+      "jsd_ioi": 0.03310139045309851,
+      "jsd_pedal": 0.11048889008458503
+    },
+    {
+      "idx": 8,
+      "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+      "piece": "bach/fugue/bwv_893",
+      "mean_jsd": 0.10223600565651894,
+      "jsd_velocity": 0.14099659920018273,
+      "jsd_duration": 0.1714966963708108,
+      "jsd_ioi": 0.06469398483322791,
+      "jsd_pedal": 0.03175674222185425
+    },
+    {
+      "idx": 9,
+      "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+      "piece": "bach/fugue/bwv_893",
+      "mean_jsd": 0.14055508968840247,
+      "jsd_velocity": 0.1601482665022555,
+      "jsd_duration": 0.2943959822958963,
+      "jsd_ioi": 0.07088870203497491,
+      "jsd_pedal": 0.036787407920483114
+    },
+    {
+      "idx": 10,
+      "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+      "piece": "bach/fugue/bwv_893",
+      "mean_jsd": 0.10550090644200923,
+      "jsd_velocity": 0.08404683562939108,
+      "jsd_duration": 0.20347014312403397,
+      "jsd_ioi": 0.09315577921678261,
+      "jsd_pedal": 0.04133086779782926
+    },
+    {
+      "idx": 11,
+      "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+      "piece": "bach/prelude/bwv_880",
+      "mean_jsd": 0.13701823107246786,
+      "jsd_velocity": 0.05279509249727701,
+      "jsd_duration": 0.12134184669899553,
+      "jsd_ioi": 0.2332033133296775,
+      "jsd_pedal": 0.14073267176392135
+    },
+    {
+      "idx": 12,
+      "id": "Bach/Prelude/bwv_880/Sun02.mid",
+      "piece": "bach/prelude/bwv_880",
+      "mean_jsd": 0.23786153509091296,
+      "jsd_velocity": 0.09787404078435402,
+      "jsd_duration": 0.18946327369007898,
+      "jsd_ioi": 0.4941331333843353,
+      "jsd_pedal": 0.1699756925048836
+    },
+    {
+      "idx": 13,
+      "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+      "piece": "bach/prelude/bwv_880",
+      "mean_jsd": 0.21411501656729853,
+      "jsd_velocity": 0.12552324652587413,
+      "jsd_duration": 0.2520785827109717,
+      "jsd_ioi": 0.3568804076305658,
+      "jsd_pedal": 0.12197782940178248
+    },
+    {
+      "idx": 15,
+      "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+      "piece": "bach/prelude/bwv_893",
+      "mean_jsd": 0.041847245758405975,
+      "jsd_velocity": 0.04514986144859689,
+      "jsd_duration": 0.0464165249549851,
+      "jsd_ioi": 0.04486635283327753,
+      "jsd_pedal": 0.030956243796764385
+    },
+    {
+      "idx": 16,
+      "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+      "piece": "bach/prelude/bwv_893",
+      "mean_jsd": 0.0354808346998676,
+      "jsd_velocity": 0.027918651542326957,
+      "jsd_duration": 0.024980277063472164,
+      "jsd_ioi": 0.045894454131614984,
+      "jsd_pedal": 0.0431299560620563
+    },
+    {
+      "idx": 17,
+      "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+      "piece": "bach/prelude/bwv_893",
+      "mean_jsd": 0.05150848702243564,
+      "jsd_velocity": 0.05079902141411137,
+      "jsd_duration": 0.03379847643502966,
+      "jsd_ioi": 0.08026807018767851,
+      "jsd_pedal": 0.04116838005292305
+    },
+    {
+      "idx": 19,
+      "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+      "piece": "beethoven/piano_sonatas/21-3",
+      "mean_jsd": 0.0286458289316802,
+      "jsd_velocity": 0.007779843691228116,
+      "jsd_duration": 0.017962298829112027,
+      "jsd_ioi": 0.005527623651368083,
+      "jsd_pedal": 0.08331354955501258
+    },
+    {
+      "idx": 20,
+      "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+      "piece": "beethoven/piano_sonatas/21-3",
+      "mean_jsd": 0.043082885043827956,
+      "jsd_velocity": 0.012640806192446553,
+      "jsd_duration": 0.01989564761215826,
+      "jsd_ioi": 0.0082344631853214,
+      "jsd_pedal": 0.13156062318538564
+    },
+    {
+      "idx": 21,
+      "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+      "piece": "beethoven/piano_sonatas/21-3",
+      "mean_jsd": 0.030144415116178942,
+      "jsd_velocity": 0.009013493575952117,
+      "jsd_duration": 0.010594228345216769,
+      "jsd_ioi": 0.010072572271737036,
+      "jsd_pedal": 0.09089736627180985
+    },
+    {
+      "idx": 22,
+      "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+      "piece": "beethoven/piano_sonatas/26-2",
+      "mean_jsd": 0.06426793329143833,
+      "jsd_velocity": 0.03463158263647414,
+      "jsd_duration": 0.03557202663928068,
+      "jsd_ioi": 0.025342982179090902,
+      "jsd_pedal": 0.1615251417109076
+    },
+    {
+      "idx": 23,
+      "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+      "piece": "beethoven/piano_sonatas/26-2",
+      "mean_jsd": 0.05929074581162891,
+      "jsd_velocity": 0.02102429797073998,
+      "jsd_duration": 0.027554086112517404,
+      "jsd_ioi": 0.02091390603210648,
+      "jsd_pedal": 0.16767069313115177
+    },
+    {
+      "idx": 24,
+      "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+      "piece": "beethoven/piano_sonatas/26-2",
+      "mean_jsd": 0.07393766898107818,
+      "jsd_velocity": 0.05603477242721774,
+      "jsd_duration": 0.038915854817966083,
+      "jsd_ioi": 0.03120578277088394,
+      "jsd_pedal": 0.16959426590824495
+    },
+    {
+      "idx": 25,
+      "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+      "piece": "beethoven/piano_sonatas/26-2",
+      "mean_jsd": 0.07756630284402224,
+      "jsd_velocity": 0.028913561107562324,
+      "jsd_duration": 0.02681247170727699,
+      "jsd_ioi": 0.01726712923796769,
+      "jsd_pedal": 0.23727204932328194
+    },
+    {
+      "idx": 26,
+      "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+      "piece": "beethoven/piano_sonatas/26-2",
+      "mean_jsd": 0.05361174148394107,
+      "jsd_velocity": 0.03234221979006617,
+      "jsd_duration": 0.027677288940861473,
+      "jsd_ioi": 0.015789825479836917,
+      "jsd_pedal": 0.1386376317249997
+    },
+    {
+      "idx": 27,
+      "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+      "piece": "beethoven/piano_sonatas/26-3",
+      "mean_jsd": 0.09145942149531201,
+      "jsd_velocity": 0.10715308577457404,
+      "jsd_duration": 0.04403356760456753,
+      "jsd_ioi": 0.0070439403037745865,
+      "jsd_pedal": 0.2076070922983319
+    },
+    {
+      "idx": 28,
+      "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+      "piece": "beethoven/piano_sonatas/26-3",
+      "mean_jsd": 0.09145942149531201,
+      "jsd_velocity": 0.10715308577457404,
+      "jsd_duration": 0.04403356760456753,
+      "jsd_ioi": 0.0070439403037745865,
+      "jsd_pedal": 0.2076070922983319
+    },
+    {
+      "idx": 29,
+      "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.07570430418279102,
+      "jsd_velocity": 0.06948065941859785,
+      "jsd_duration": 0.02875279130592485,
+      "jsd_ioi": 0.013562537102803468,
+      "jsd_pedal": 0.1910212289038379
+    },
+    {
+      "idx": 30,
+      "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04487396313213142,
+      "jsd_velocity": 0.018539439989908528,
+      "jsd_duration": 0.014926166640118834,
+      "jsd_ioi": 0.01911644975709497,
+      "jsd_pedal": 0.1269137961414033
+    },
+    {
+      "idx": 31,
+      "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.05676898302516507,
+      "jsd_velocity": 0.02369130292972747,
+      "jsd_duration": 0.019567765750071263,
+      "jsd_ioi": 0.032140826023840295,
+      "jsd_pedal": 0.1516760373970213
+    },
+    {
+      "idx": 32,
+      "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04928658239893894,
+      "jsd_velocity": 0.0363231708843748,
+      "jsd_duration": 0.01478211916640082,
+      "jsd_ioi": 0.018554752492565472,
+      "jsd_pedal": 0.12748628705241466
+    },
+    {
+      "idx": 33,
+      "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.05674203738368566,
+      "jsd_velocity": 0.017759216131669663,
+      "jsd_duration": 0.011950486882645899,
+      "jsd_ioi": 0.022033511475290084,
+      "jsd_pedal": 0.17522493504513698
+    },
+    {
+      "idx": 34,
+      "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04910454014479779,
+      "jsd_velocity": 0.018691578068960595,
+      "jsd_duration": 0.021693457661767633,
+      "jsd_ioi": 0.021758031775876013,
+      "jsd_pedal": 0.13427509307258692
+    },
+    {
+      "idx": 35,
+      "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04360218227844928,
+      "jsd_velocity": 0.024822637852592467,
+      "jsd_duration": 0.012173342093516806,
+      "jsd_ioi": 0.01405118364696071,
+      "jsd_pedal": 0.12336156552072715
+    },
+    {
+      "idx": 36,
+      "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04519467303534412,
+      "jsd_velocity": 0.01788936969555239,
+      "jsd_duration": 0.013964873573853015,
+      "jsd_ioi": 0.011424447508274229,
+      "jsd_pedal": 0.13750000136369683
+    },
+    {
+      "idx": 37,
+      "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.046881517468003175,
+      "jsd_velocity": 0.020178619689137454,
+      "jsd_duration": 0.01749361662429376,
+      "jsd_ioi": 0.018969367323948123,
+      "jsd_pedal": 0.13088446623463332
+    },
+    {
+      "idx": 38,
+      "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.03594748086658406,
+      "jsd_velocity": 0.018602582556442652,
+      "jsd_duration": 0.013473208975922881,
+      "jsd_ioi": 0.019848195667502795,
+      "jsd_pedal": 0.09186593626646791
+    },
+    {
+      "idx": 39,
+      "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.1050911543583676,
+      "jsd_velocity": 0.018933539381690463,
+      "jsd_duration": 0.018058037451850306,
+      "jsd_ioi": 0.013121099581698126,
+      "jsd_pedal": 0.37025194101823145
+    },
+    {
+      "idx": 40,
+      "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.044533097243167834,
+      "jsd_velocity": 0.014770072906860856,
+      "jsd_duration": 0.018133983533265514,
+      "jsd_ioi": 0.0221214326813512,
+      "jsd_pedal": 0.12310689985119375
+    },
+    {
+      "idx": 41,
+      "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.049428683058915755,
+      "jsd_velocity": 0.018931702288872823,
+      "jsd_duration": 0.015798071477751384,
+      "jsd_ioi": 0.012938769834589626,
+      "jsd_pedal": 0.15004618863444924
+    },
+    {
+      "idx": 42,
+      "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.0702876076389875,
+      "jsd_velocity": 0.014266819492543515,
+      "jsd_duration": 0.014172637955088224,
+      "jsd_ioi": 0.016622959371898664,
+      "jsd_pedal": 0.2360880137364197
+    },
+    {
+      "idx": 43,
+      "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.048086419234442276,
+      "jsd_velocity": 0.016494470233491217,
+      "jsd_duration": 0.028570016913105352,
+      "jsd_ioi": 0.020741975949926182,
+      "jsd_pedal": 0.12653921384124636
+    },
+    {
+      "idx": 44,
+      "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04038587292883888,
+      "jsd_velocity": 0.0205560666057278,
+      "jsd_duration": 0.02160082602360217,
+      "jsd_ioi": 0.01511551326677239,
+      "jsd_pedal": 0.10427108581925318
+    },
+    {
+      "idx": 45,
+      "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.05716128335797176,
+      "jsd_velocity": 0.019195435505593654,
+      "jsd_duration": 0.024067915879420594,
+      "jsd_ioi": 0.019153826437525286,
+      "jsd_pedal": 0.1662279556093475
+    },
+    {
+      "idx": 46,
+      "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.04441621304155508,
+      "jsd_velocity": 0.02133319460023894,
+      "jsd_duration": 0.02139873734611833,
+      "jsd_ioi": 0.02636086483351389,
+      "jsd_pedal": 0.10857205538634918
+    },
+    {
+      "idx": 47,
+      "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.03826890312372753,
+      "jsd_velocity": 0.017716628420740954,
+      "jsd_duration": 0.012757210807063166,
+      "jsd_ioi": 0.013664317143777069,
+      "jsd_pedal": 0.1089374561233289
+    },
+    {
+      "idx": 48,
+      "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.052863958047984924,
+      "jsd_velocity": 0.01894233729268226,
+      "jsd_duration": 0.018450639543557686,
+      "jsd_ioi": 0.020932581855069247,
+      "jsd_pedal": 0.15313027350063055
+    },
+    {
+      "idx": 49,
+      "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+      "piece": "beethoven/piano_sonatas/31-1",
+      "mean_jsd": 0.09367999552834172,
+      "jsd_velocity": 0.029778239856198502,
+      "jsd_duration": 0.01926440256791851,
+      "jsd_ioi": 0.019621922318347793,
+      "jsd_pedal": 0.30605541737090214
+    },
+    {
+      "idx": 50,
+      "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.025159856669168725,
+      "jsd_velocity": 0.00948295390059204,
+      "jsd_duration": 0.01157507992108468,
+      "jsd_ioi": 0.017761235694670644,
+      "jsd_pedal": 0.06182015716032754
+    },
+    {
+      "idx": 51,
+      "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.03493013652266042,
+      "jsd_velocity": 0.011999709963828918,
+      "jsd_duration": 0.008124126232421255,
+      "jsd_ioi": 0.013152122418527448,
+      "jsd_pedal": 0.10644458747586406
+    },
+    {
+      "idx": 52,
+      "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.01941837263802928,
+      "jsd_velocity": 0.010127630895109213,
+      "jsd_duration": 0.008816515007158576,
+      "jsd_ioi": 0.010234682568586163,
+      "jsd_pedal": 0.04849466208126317
+    },
+    {
+      "idx": 53,
+      "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.0285931607521846,
+      "jsd_velocity": 0.013052298645093864,
+      "jsd_duration": 0.009536887256707415,
+      "jsd_ioi": 0.010860398331815202,
+      "jsd_pedal": 0.0809230587751219
+    },
+    {
+      "idx": 54,
+      "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.03818481604935926,
+      "jsd_velocity": 0.010398333007022168,
+      "jsd_duration": 0.009847233737146414,
+      "jsd_ioi": 0.008833850839574199,
+      "jsd_pedal": 0.12365984661369427
+    },
+    {
+      "idx": 55,
+      "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.02171295586996736,
+      "jsd_velocity": 0.012743361704612287,
+      "jsd_duration": 0.010463807560859373,
+      "jsd_ioi": 0.00977503300627437,
+      "jsd_pedal": 0.05386962120812343
+    },
+    {
+      "idx": 56,
+      "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.03003321014446865,
+      "jsd_velocity": 0.014068329415236093,
+      "jsd_duration": 0.006680066395667787,
+      "jsd_ioi": 0.01055997320747049,
+      "jsd_pedal": 0.08882447155950024
+    },
+    {
+      "idx": 57,
+      "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.02166574028234268,
+      "jsd_velocity": 0.011487474793071807,
+      "jsd_duration": 0.012236471049327954,
+      "jsd_ioi": 0.01086808352259501,
+      "jsd_pedal": 0.05207093176437594
+    },
+    {
+      "idx": 58,
+      "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+      "piece": "beethoven/piano_sonatas/4-1",
+      "mean_jsd": 0.02663577902697533,
+      "jsd_velocity": 0.01871552070386734,
+      "jsd_duration": 0.009743147434646061,
+      "jsd_ioi": 0.007117337991757823,
+      "jsd_pedal": 0.07096710997763009
+    },
+    {
+      "idx": 59,
+      "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+      "piece": "beethoven/piano_sonatas/5-1",
+      "mean_jsd": 0.07077763644554678,
+      "jsd_velocity": 0.0628950813597988,
+      "jsd_duration": 0.027549638008674087,
+      "jsd_ioi": 0.027397832407277577,
+      "jsd_pedal": 0.16526799400643666
+    },
+    {
+      "idx": 60,
+      "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+      "piece": "beethoven/piano_sonatas/5-1",
+      "mean_jsd": 0.08781277962265903,
+      "jsd_velocity": 0.03630285125226662,
+      "jsd_duration": 0.06222880529593203,
+      "jsd_ioi": 0.02742725402153235,
+      "jsd_pedal": 0.2252922079209051
+    },
+    {
+      "idx": 61,
+      "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+      "piece": "beethoven/piano_sonatas/5-1",
+      "mean_jsd": 0.11332957236849664,
+      "jsd_velocity": 0.05131002397851894,
+      "jsd_duration": 0.05441323122080029,
+      "jsd_ioi": 0.039915423164030406,
+      "jsd_pedal": 0.3076796111106369
+    },
+    {
+      "idx": 62,
+      "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+      "piece": "chopin/etudes_op_10/7",
+      "mean_jsd": 0.07091625061919186,
+      "jsd_velocity": 0.07160102228269719,
+      "jsd_duration": 0.12389583667628645,
+      "jsd_ioi": 0.013970535390459681,
+      "jsd_pedal": 0.07419760812732414
+    },
+    {
+      "idx": 63,
+      "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+      "piece": "chopin/etudes_op_10/7",
+      "mean_jsd": 0.06989375234951509,
+      "jsd_velocity": 0.046461445786130345,
+      "jsd_duration": 0.06267059016948973,
+      "jsd_ioi": 0.025329695080499294,
+      "jsd_pedal": 0.145113278361941
+    },
+    {
+      "idx": 64,
+      "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+      "piece": "chopin/etudes_op_10/7",
+      "mean_jsd": 0.0668702938477083,
+      "jsd_velocity": 0.03286363388221635,
+      "jsd_duration": 0.07564085355969752,
+      "jsd_ioi": 0.015562256768172838,
+      "jsd_pedal": 0.1434144311807465
+    },
+    {
+      "idx": 65,
+      "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.037971122316297984,
+      "jsd_velocity": 0.013762916873397929,
+      "jsd_duration": 0.03844062319840855,
+      "jsd_ioi": 0.011339633736130606,
+      "jsd_pedal": 0.08834131545725483
+    },
+    {
+      "idx": 66,
+      "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.03279599720137043,
+      "jsd_velocity": 0.02138836740254204,
+      "jsd_duration": 0.02615652789436653,
+      "jsd_ioi": 0.019924019074126446,
+      "jsd_pedal": 0.06371507443444667
+    },
+    {
+      "idx": 67,
+      "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.032755040199114634,
+      "jsd_velocity": 0.02466962539339584,
+      "jsd_duration": 0.03112711230568739,
+      "jsd_ioi": 0.01398280112700604,
+      "jsd_pedal": 0.06124062197036925
+    },
+    {
+      "idx": 68,
+      "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.040041338256574736,
+      "jsd_velocity": 0.013435346071172133,
+      "jsd_duration": 0.05157546196107401,
+      "jsd_ioi": 0.027100663197614314,
+      "jsd_pedal": 0.06805388179643847
+    },
+    {
+      "idx": 69,
+      "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.028360418668782937,
+      "jsd_velocity": 0.026468007162959106,
+      "jsd_duration": 0.02734103406468631,
+      "jsd_ioi": 0.01763748633171884,
+      "jsd_pedal": 0.04199514711576749
+    },
+    {
+      "idx": 70,
+      "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.044287679122691485,
+      "jsd_velocity": 0.020638303462520366,
+      "jsd_duration": 0.03778262608800341,
+      "jsd_ioi": 0.013220603765069823,
+      "jsd_pedal": 0.10550918317517234
+    },
+    {
+      "idx": 71,
+      "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.031039982737895225,
+      "jsd_velocity": 0.013434125962640259,
+      "jsd_duration": 0.025747142932838685,
+      "jsd_ioi": 0.014068603828122457,
+      "jsd_pedal": 0.0709100582279795
+    },
+    {
+      "idx": 72,
+      "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.03302362878125955,
+      "jsd_velocity": 0.019910630428465168,
+      "jsd_duration": 0.026926469548334334,
+      "jsd_ioi": 0.010408136341269138,
+      "jsd_pedal": 0.07484927880696955
+    },
+    {
+      "idx": 73,
+      "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.03250631928037659,
+      "jsd_velocity": 0.018375596039004686,
+      "jsd_duration": 0.026566419002822285,
+      "jsd_ioi": 0.013816166298028253,
+      "jsd_pedal": 0.07126709578165114
+    },
+    {
+      "idx": 74,
+      "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.02976223570275389,
+      "jsd_velocity": 0.02058524740965466,
+      "jsd_duration": 0.024765300704463197,
+      "jsd_ioi": 0.018833853898165193,
+      "jsd_pedal": 0.05486454079873251
+    },
+    {
+      "idx": 75,
+      "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.05543559347752249,
+      "jsd_velocity": 0.0144506592163341,
+      "jsd_duration": 0.028128952569565647,
+      "jsd_ioi": 0.01581016105763598,
+      "jsd_pedal": 0.16335260106655428
+    },
+    {
+      "idx": 76,
+      "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+      "piece": "chopin/etudes_op_25/10",
+      "mean_jsd": 0.035128155844149384,
+      "jsd_velocity": 0.01735154522290643,
+      "jsd_duration": 0.05818631836025872,
+      "jsd_ioi": 0.016557829960125888,
+      "jsd_pedal": 0.048416929833306484
+    },
+    {
+      "idx": 77,
+      "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+      "piece": "chopin/scherzos/39",
+      "mean_jsd": 0.017332120179302288,
+      "jsd_velocity": 0.005383621214928331,
+      "jsd_duration": 0.005699855789917789,
+      "jsd_ioi": 0.00585436227890381,
+      "jsd_pedal": 0.05239064143345923
+    },
+    {
+      "idx": 78,
+      "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+      "piece": "chopin/scherzos/39",
+      "mean_jsd": 0.017332120179302288,
+      "jsd_velocity": 0.005383621214928331,
+      "jsd_duration": 0.005699855789917789,
+      "jsd_ioi": 0.00585436227890381,
+      "jsd_pedal": 0.05239064143345923
+    },
+    {
+      "idx": 79,
+      "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+      "piece": "chopin/sonata_2/2nd",
+      "mean_jsd": 0.018075626712368738,
+      "jsd_velocity": 0.02508318753668235,
+      "jsd_duration": 0.011882581210359299,
+      "jsd_ioi": 0.00946386500943983,
+      "jsd_pedal": 0.02587287309299348
+    },
+    {
+      "idx": 80,
+      "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+      "piece": "chopin/sonata_2/2nd",
+      "mean_jsd": 0.019719374098311836,
+      "jsd_velocity": 0.032666034302995244,
+      "jsd_duration": 0.0093284255716534,
+      "jsd_ioi": 0.007981719595176108,
+      "jsd_pedal": 0.028901316923422606
+    },
+    {
+      "idx": 81,
+      "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+      "piece": "chopin/sonata_2/2nd",
+      "mean_jsd": 0.016966745795396667,
+      "jsd_velocity": 0.020555950364498227,
+      "jsd_duration": 0.009621245078496437,
+      "jsd_ioi": 0.012149012569398987,
+      "jsd_pedal": 0.025540775169193022
+    },
+    {
+      "idx": 82,
+      "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+      "piece": "haydn/keyboard_sonatas/48-1",
+      "mean_jsd": 0.02350342314839076,
+      "jsd_velocity": 0.0062838521189339585,
+      "jsd_duration": 0.019439469119692854,
+      "jsd_ioi": 0.03310393032534642,
+      "jsd_pedal": 0.0351864410295898
+    },
+    {
+      "idx": 83,
+      "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+      "piece": "haydn/keyboard_sonatas/48-1",
+      "mean_jsd": 0.02350342314839076,
+      "jsd_velocity": 0.0062838521189339585,
+      "jsd_duration": 0.019439469119692854,
+      "jsd_ioi": 0.03310393032534642,
+      "jsd_pedal": 0.0351864410295898
+    },
+    {
+      "idx": 84,
+      "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.05182342222150005,
+      "jsd_velocity": 0.008762153866267674,
+      "jsd_duration": 0.04764210799881476,
+      "jsd_ioi": 0.007171058303236247,
+      "jsd_pedal": 0.1437183687176815
+    },
+    {
+      "idx": 85,
+      "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.027860775705561336,
+      "jsd_velocity": 0.015237900674305842,
+      "jsd_duration": 0.015012698801728116,
+      "jsd_ioi": 0.007744549345097318,
+      "jsd_pedal": 0.07344795400111406
+    },
+    {
+      "idx": 86,
+      "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.05309513416297733,
+      "jsd_velocity": 0.010182153034641577,
+      "jsd_duration": 0.014697733660973633,
+      "jsd_ioi": 0.017647961376365078,
+      "jsd_pedal": 0.16985268857992905
+    },
+    {
+      "idx": 87,
+      "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.03047054110486353,
+      "jsd_velocity": 0.010074285449994022,
+      "jsd_duration": 0.016132017536625166,
+      "jsd_ioi": 0.00797978177427274,
+      "jsd_pedal": 0.08769607965856217
+    },
+    {
+      "idx": 88,
+      "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.03264884663709471,
+      "jsd_velocity": 0.015118739980670922,
+      "jsd_duration": 0.01537341994542756,
+      "jsd_ioi": 0.01421453569693186,
+      "jsd_pedal": 0.08588869092534852
+    },
+    {
+      "idx": 89,
+      "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.0335963092244541,
+      "jsd_velocity": 0.00928283806849762,
+      "jsd_duration": 0.020682263010887443,
+      "jsd_ioi": 0.009357419152977543,
+      "jsd_pedal": 0.09506271666545378
+    },
+    {
+      "idx": 90,
+      "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.031130327213892146,
+      "jsd_velocity": 0.010273400288923654,
+      "jsd_duration": 0.023995096498007025,
+      "jsd_ioi": 0.008381004814171705,
+      "jsd_pedal": 0.0818718072544662
+    },
+    {
+      "idx": 91,
+      "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.024406242424496023,
+      "jsd_velocity": 0.01308203532586881,
+      "jsd_duration": 0.01876393662777156,
+      "jsd_ioi": 0.008462299182113863,
+      "jsd_pedal": 0.05731669856222987
+    },
+    {
+      "idx": 92,
+      "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.029189738606569742,
+      "jsd_velocity": 0.018610245483056093,
+      "jsd_duration": 0.01489377455967809,
+      "jsd_ioi": 0.01264972051558876,
+      "jsd_pedal": 0.07060521386795601
+    },
+    {
+      "idx": 93,
+      "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.02415207188224827,
+      "jsd_velocity": 0.012539551206054591,
+      "jsd_duration": 0.021520163387430527,
+      "jsd_ioi": 0.006615611859692559,
+      "jsd_pedal": 0.0559329610758154
+    },
+    {
+      "idx": 94,
+      "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+      "piece": "liszt/transcendental_etudes/5",
+      "mean_jsd": 0.042848868675431376,
+      "jsd_velocity": 0.016916723466375003,
+      "jsd_duration": 0.04033903661320871,
+      "jsd_ioi": 0.019361131720521823,
+      "jsd_pedal": 0.09477858290161997
+    },
+    {
+      "idx": 95,
+      "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+      "piece": "mozart/piano_sonatas/12-2",
+      "mean_jsd": 0.027966472178231276,
+      "jsd_velocity": 0.026162335050707343,
+      "jsd_duration": 0.054813648124799774,
+      "jsd_ioi": 0.012438465123365515,
+      "jsd_pedal": 0.018451440414052472
+    },
+    {
+      "idx": 96,
+      "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+      "piece": "mozart/piano_sonatas/12-2",
+      "mean_jsd": 0.027966472178231276,
+      "jsd_velocity": 0.026162335050707343,
+      "jsd_duration": 0.054813648124799774,
+      "jsd_ioi": 0.012438465123365515,
+      "jsd_pedal": 0.018451440414052472
+    },
+    {
+      "idx": 97,
+      "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "mean_jsd": 0.027295143065080935,
+      "jsd_velocity": 0.030950074284374438,
+      "jsd_duration": 0.02742613490444607,
+      "jsd_ioi": 0.021983726082000304,
+      "jsd_pedal": 0.028820636989502924
+    },
+    {
+      "idx": 98,
+      "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "mean_jsd": 0.030183933947035425,
+      "jsd_velocity": 0.06510488049278733,
+      "jsd_duration": 0.021341605567636125,
+      "jsd_ioi": 0.013829731285056861,
+      "jsd_pedal": 0.020459518442661397
+    },
+    {
+      "idx": 99,
+      "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "mean_jsd": 0.02689945490414985,
+      "jsd_velocity": 0.04626500230226093,
+      "jsd_duration": 0.01755228511134753,
+      "jsd_ioi": 0.02300829229027227,
+      "jsd_pedal": 0.020772239912718662
+    },
+    {
+      "idx": 100,
+      "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+      "piece": "schumann/kreisleriana/1",
+      "mean_jsd": 0.04389562058046197,
+      "jsd_velocity": 0.028090299384593106,
+      "jsd_duration": 0.010211795198510893,
+      "jsd_ioi": 0.019231712903491308,
+      "jsd_pedal": 0.1180486748352526
+    },
+    {
+      "idx": 101,
+      "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+      "piece": "schumann/kreisleriana/1",
+      "mean_jsd": 0.04389562058046197,
+      "jsd_velocity": 0.028090299384593106,
+      "jsd_duration": 0.010211795198510893,
+      "jsd_ioi": 0.019231712903491308,
+      "jsd_pedal": 0.1180486748352526
+    },
+    {
+      "idx": 102,
+      "id": "Scriabin/Sonatas/5/FaB05M.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.07752405251599122,
+      "jsd_velocity": 0.014667335452767388,
+      "jsd_duration": 0.01748095271294773,
+      "jsd_ioi": 0.0032641135732509436,
+      "jsd_pedal": 0.27468380832499883
+    },
+    {
+      "idx": 103,
+      "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.034035396117817925,
+      "jsd_velocity": 0.009117785513337686,
+      "jsd_duration": 0.02626845696303953,
+      "jsd_ioi": 0.0039429556279107466,
+      "jsd_pedal": 0.09681238636698376
+    },
+    {
+      "idx": 104,
+      "id": "Scriabin/Sonatas/5/Na03.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.02743046354967546,
+      "jsd_velocity": 0.016532158624246326,
+      "jsd_duration": 0.022431175669048967,
+      "jsd_ioi": 0.004233379429969094,
+      "jsd_pedal": 0.06652514047543746
+    },
+    {
+      "idx": 105,
+      "id": "Scriabin/Sonatas/5/Na07M.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.025193240049072686,
+      "jsd_velocity": 0.011993727725566257,
+      "jsd_duration": 0.018399647903573506,
+      "jsd_ioi": 0.003740540375589345,
+      "jsd_pedal": 0.06663904419156165
+    },
+    {
+      "idx": 106,
+      "id": "Scriabin/Sonatas/5/TET02.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.02737443168193454,
+      "jsd_velocity": 0.009544731578040883,
+      "jsd_duration": 0.018500162479267713,
+      "jsd_ioi": 0.005397543686237638,
+      "jsd_pedal": 0.07605528898419193
+    },
+    {
+      "idx": 107,
+      "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.028355173973123107,
+      "jsd_velocity": 0.016452464325040276,
+      "jsd_duration": 0.014556381581518037,
+      "jsd_ioi": 0.003575291501400652,
+      "jsd_pedal": 0.07883655848453347
+    },
+    {
+      "idx": 108,
+      "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+      "piece": "scriabin/sonatas/5",
+      "mean_jsd": 0.03451456010275559,
+      "jsd_velocity": 0.00954306481874537,
+      "jsd_duration": 0.010714519173553004,
+      "jsd_ioi": 0.003308787379932048,
+      "jsd_pedal": 0.11449186903879194
+    }
+  ],
+  "pair_rows": [
+    {
+      "piece": "bach/fugue/bwv_875",
+      "ia": 1,
+      "ib": 2,
+      "mean_jsd": 0.2573109089530202,
+      "jsd_velocity": 0.07405170094922708,
+      "jsd_duration": 0.04517238189172806,
+      "jsd_ioi": 0.037575251319906355,
+      "jsd_pedal": 0.8724443016512193
+    },
+    {
+      "piece": "bach/fugue/bwv_876",
+      "ia": 3,
+      "ib": 4,
+      "mean_jsd": 0.28344228473974953,
+      "jsd_velocity": 0.11080533042965862,
+      "jsd_duration": 0.18828450073191233,
+      "jsd_ioi": 0.2495584762514525,
+      "jsd_pedal": 0.5851208315459746
+    },
+    {
+      "piece": "bach/fugue/bwv_892",
+      "ia": 6,
+      "ib": 7,
+      "mean_jsd": 0.06595858174556563,
+      "jsd_velocity": 0.03501976299730513,
+      "jsd_duration": 0.08522428344727384,
+      "jsd_ioi": 0.03310139045309851,
+      "jsd_pedal": 0.11048889008458503
+    },
+    {
+      "piece": "bach/fugue/bwv_893",
+      "ia": 8,
+      "ib": 9,
+      "mean_jsd": 0.13729018890291217,
+      "jsd_velocity": 0.21709803007304712,
+      "jsd_duration": 0.26242253554267314,
+      "jsd_ioi": 0.042426907651420216,
+      "jsd_pedal": 0.0272132823445081
+    },
+    {
+      "piece": "bach/fugue/bwv_893",
+      "ia": 8,
+      "ib": 10,
+      "mean_jsd": 0.06718182241012571,
+      "jsd_velocity": 0.06489516832731833,
+      "jsd_duration": 0.08057085719894846,
+      "jsd_ioi": 0.0869610620150356,
+      "jsd_pedal": 0.0363002020992004
+    },
+    {
+      "piece": "bach/fugue/bwv_893",
+      "ia": 9,
+      "ib": 10,
+      "mean_jsd": 0.14381999047389274,
+      "jsd_velocity": 0.10319850293146385,
+      "jsd_duration": 0.3263694290491195,
+      "jsd_ioi": 0.09935049641852961,
+      "jsd_pedal": 0.04636153349645812
+    },
+    {
+      "piece": "bach/prelude/bwv_880",
+      "ia": 11,
+      "ib": 12,
+      "mean_jsd": 0.16076474959608228,
+      "jsd_velocity": 0.0251458867557569,
+      "jsd_duration": 0.05872653767810278,
+      "jsd_ioi": 0.370456039083447,
+      "jsd_pedal": 0.18873053486702243
+    },
+    {
+      "piece": "bach/prelude/bwv_880",
+      "ia": 11,
+      "ib": 13,
+      "mean_jsd": 0.11327171254885342,
+      "jsd_velocity": 0.08044429823879712,
+      "jsd_duration": 0.18395715571988827,
+      "jsd_ioi": 0.09595058757590802,
+      "jsd_pedal": 0.09273480866082025
+    },
+    {
+      "piece": "bach/prelude/bwv_880",
+      "ia": 12,
+      "ib": 13,
+      "mean_jsd": 0.31495832058574363,
+      "jsd_velocity": 0.17060219481295114,
+      "jsd_duration": 0.3202000097020552,
+      "jsd_ioi": 0.6178102276852235,
+      "jsd_pedal": 0.15122085014274472
+    },
+    {
+      "piece": "bach/prelude/bwv_893",
+      "ia": 15,
+      "ib": 16,
+      "mean_jsd": 0.025819593435837927,
+      "jsd_velocity": 0.022269491576812475,
+      "jsd_duration": 0.0375983255834276,
+      "jsd_ioi": 0.010492736777213997,
+      "jsd_pedal": 0.03291781980589763
+    },
+    {
+      "piece": "bach/prelude/bwv_893",
+      "ia": 15,
+      "ib": 17,
+      "mean_jsd": 0.05787489808097402,
+      "jsd_velocity": 0.0680302313203813,
+      "jsd_duration": 0.0552347243265426,
+      "jsd_ioi": 0.07923996888934107,
+      "jsd_pedal": 0.02899466778763114
+    },
+    {
+      "piece": "bach/prelude/bwv_893",
+      "ia": 16,
+      "ib": 17,
+      "mean_jsd": 0.04514207596389727,
+      "jsd_velocity": 0.03356781150784144,
+      "jsd_duration": 0.012362228543516728,
+      "jsd_ioi": 0.08129617148601596,
+      "jsd_pedal": 0.05334209231821497
+    },
+    {
+      "piece": "beethoven/piano_sonatas/21-3",
+      "ia": 19,
+      "ib": 20,
+      "mean_jsd": 0.04158429885932922,
+      "jsd_velocity": 0.011407156307722552,
+      "jsd_duration": 0.02726371809605352,
+      "jsd_ioi": 0.0036895145649524464,
+      "jsd_pedal": 0.12397680646858836
+    },
+    {
+      "piece": "beethoven/piano_sonatas/21-3",
+      "ia": 19,
+      "ib": 21,
+      "mean_jsd": 0.015707359004031182,
+      "jsd_velocity": 0.004152531074733681,
+      "jsd_duration": 0.008660879562170536,
+      "jsd_ioi": 0.007365732737783719,
+      "jsd_pedal": 0.04265029264143679
+    },
+    {
+      "piece": "beethoven/piano_sonatas/21-3",
+      "ia": 20,
+      "ib": 21,
+      "mean_jsd": 0.0445814712283267,
+      "jsd_velocity": 0.013874456077170553,
+      "jsd_duration": 0.012527577128263002,
+      "jsd_ioi": 0.012779411805690352,
+      "jsd_pedal": 0.1391444399021829
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 22,
+      "ib": 23,
+      "mean_jsd": 0.04567760418793891,
+      "jsd_velocity": 0.018603619562064584,
+      "jsd_duration": 0.036937945848240665,
+      "jsd_ioi": 0.018064988708503277,
+      "jsd_pedal": 0.10910386263294714
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 22,
+      "ib": 24,
+      "mean_jsd": 0.06206228917907827,
+      "jsd_velocity": 0.06372623444946009,
+      "jsd_duration": 0.039428519959623334,
+      "jsd_ioi": 0.048849897436766564,
+      "jsd_pedal": 0.0962445048704631
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 22,
+      "ib": 25,
+      "mean_jsd": 0.0898268062459346,
+      "jsd_velocity": 0.03907268025477867,
+      "jsd_duration": 0.029756764649784342,
+      "jsd_ioi": 0.021431749839559908,
+      "jsd_pedal": 0.2690460302396155
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 22,
+      "ib": 26,
+      "mean_jsd": 0.05950503355280154,
+      "jsd_velocity": 0.017123796279593206,
+      "jsd_duration": 0.03616487609947437,
+      "jsd_ioi": 0.013025292731533855,
+      "jsd_pedal": 0.1717061691006047
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 23,
+      "ib": 24,
+      "mean_jsd": 0.06094441831933976,
+      "jsd_velocity": 0.03836222496176154,
+      "jsd_duration": 0.03149861146055166,
+      "jsd_ioi": 0.03336379887611414,
+      "jsd_pedal": 0.1405530379789317
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 23,
+      "ib": 25,
+      "mean_jsd": 0.07882518784850653,
+      "jsd_velocity": 0.011645149518667946,
+      "jsd_duration": 0.021692643612190546,
+      "jsd_ioi": 0.019326153934438154,
+      "jsd_pedal": 0.2626368043287295
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 23,
+      "ib": 26,
+      "mean_jsd": 0.05171577289073042,
+      "jsd_velocity": 0.01548619784046585,
+      "jsd_duration": 0.020087143529086735,
+      "jsd_ioi": 0.012900682609370355,
+      "jsd_pedal": 0.15838906758399873
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 24,
+      "ib": 25,
+      "mean_jsd": 0.1055655131076551,
+      "jsd_velocity": 0.045114079957123174,
+      "jsd_duration": 0.04303981514196882,
+      "jsd_ioi": 0.016843360685042146,
+      "jsd_pedal": 0.31726479664648627
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 24,
+      "ib": 26,
+      "mean_jsd": 0.06717845531823957,
+      "jsd_velocity": 0.07693655034052613,
+      "jsd_duration": 0.04169647270972053,
+      "jsd_ioi": 0.025766074085612913,
+      "jsd_pedal": 0.12431472413709871
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-2",
+      "ia": 25,
+      "ib": 26,
+      "mean_jsd": 0.03604770417399274,
+      "jsd_velocity": 0.019822334699679506,
+      "jsd_duration": 0.012760663425164256,
+      "jsd_ioi": 0.011467252492830548,
+      "jsd_pedal": 0.10014056607829663
+    },
+    {
+      "piece": "beethoven/piano_sonatas/26-3",
+      "ia": 27,
+      "ib": 28,
+      "mean_jsd": 0.09145942149531201,
+      "jsd_velocity": 0.10715308577457404,
+      "jsd_duration": 0.04403356760456753,
+      "jsd_ioi": 0.0070439403037745865,
+      "jsd_pedal": 0.2076070922983319
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 30,
+      "mean_jsd": 0.09831396256260405,
+      "jsd_velocity": 0.07500011507705484,
+      "jsd_duration": 0.03864406195434923,
+      "jsd_ioi": 0.020502304073632856,
+      "jsd_pedal": 0.2591093691453793
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 31,
+      "mean_jsd": 0.09036497172504296,
+      "jsd_velocity": 0.09433132814494724,
+      "jsd_duration": 0.017985337408683043,
+      "jsd_ioi": 0.025377760340446427,
+      "jsd_pedal": 0.22376546100609512
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 32,
+      "mean_jsd": 0.06526067857733743,
+      "jsd_velocity": 0.14096627487546498,
+      "jsd_duration": 0.029896707404135397,
+      "jsd_ioi": 0.01844407555596058,
+      "jsd_pedal": 0.07173565647378877
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 33,
+      "mean_jsd": 0.06286038329187157,
+      "jsd_velocity": 0.03533039700870479,
+      "jsd_duration": 0.0271651844575627,
+      "jsd_ioi": 0.01923136677219414,
+      "jsd_pedal": 0.16971458492902464
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 34,
+      "mean_jsd": 0.06144566977651782,
+      "jsd_velocity": 0.08842270829209531,
+      "jsd_duration": 0.01917996712576915,
+      "jsd_ioi": 0.019704487648890302,
+      "jsd_pedal": 0.11847551603931651
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 35,
+      "mean_jsd": 0.07730885625122852,
+      "jsd_velocity": 0.10752141614226776,
+      "jsd_duration": 0.01959515917286441,
+      "jsd_ioi": 0.0058952693669135125,
+      "jsd_pedal": 0.17622358032286836
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 36,
+      "mean_jsd": 0.0880634024263244,
+      "jsd_velocity": 0.06972727568448775,
+      "jsd_duration": 0.021485861725720326,
+      "jsd_ioi": 0.005293783538363088,
+      "jsd_pedal": 0.25574668875672646
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 37,
+      "mean_jsd": 0.06831106675158219,
+      "jsd_velocity": 0.06653580888606025,
+      "jsd_duration": 0.022738181549891316,
+      "jsd_ioi": 0.011118266589218249,
+      "jsd_pedal": 0.17285200998115896
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 38,
+      "mean_jsd": 0.040222044779045715,
+      "jsd_velocity": 0.04298276788207296,
+      "jsd_duration": 0.027670745820855675,
+      "jsd_ioi": 0.008901154684111514,
+      "jsd_pedal": 0.08133351072914272
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 39,
+      "mean_jsd": 0.16348564218068223,
+      "jsd_velocity": 0.04575601088275484,
+      "jsd_duration": 0.01646235104122546,
+      "jsd_ioi": 0.007749469830557217,
+      "jsd_pedal": 0.5839747369681914
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 40,
+      "mean_jsd": 0.07068490916786134,
+      "jsd_velocity": 0.07098845288094818,
+      "jsd_duration": 0.036325608634563675,
+      "jsd_ioi": 0.018733953609553773,
+      "jsd_pedal": 0.15669162154637972
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 41,
+      "mean_jsd": 0.04500387140704075,
+      "jsd_velocity": 0.0930356393205685,
+      "jsd_duration": 0.024362862870231747,
+      "jsd_ioi": 0.006716788358166328,
+      "jsd_pedal": 0.05590019507919641
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 42,
+      "mean_jsd": 0.13092146648062014,
+      "jsd_velocity": 0.05476708854026627,
+      "jsd_duration": 0.034807977499061435,
+      "jsd_ioi": 0.011345301739543482,
+      "jsd_pedal": 0.4227654981436094
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 43,
+      "mean_jsd": 0.0525890049171656,
+      "jsd_velocity": 0.06355749190811258,
+      "jsd_duration": 0.05273190971060165,
+      "jsd_ioi": 0.009122540045869454,
+      "jsd_pedal": 0.08494407800407872
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 44,
+      "mean_jsd": 0.07225889999288831,
+      "jsd_velocity": 0.09685128734402795,
+      "jsd_duration": 0.049866250609749224,
+      "jsd_ioi": 0.011342599907274386,
+      "jsd_pedal": 0.13097546211050168
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 45,
+      "mean_jsd": 0.042253029054575786,
+      "jsd_velocity": 0.05820656840559996,
+      "jsd_duration": 0.03501856140865271,
+      "jsd_ioi": 0.011749892419290243,
+      "jsd_pedal": 0.06403709398476022
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 46,
+      "mean_jsd": 0.05219633150698632,
+      "jsd_velocity": 0.03904743958441077,
+      "jsd_duration": 0.014247203101352472,
+      "jsd_ioi": 0.02622768218996436,
+      "jsd_pedal": 0.12926300115221767
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 47,
+      "mean_jsd": 0.044764596541263704,
+      "jsd_velocity": 0.06726267756378612,
+      "jsd_duration": 0.030809730199124766,
+      "jsd_ioi": 0.008492373493746989,
+      "jsd_pedal": 0.07249360490839693
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 48,
+      "mean_jsd": 0.036062426883570295,
+      "jsd_velocity": 0.03139709141859722,
+      "jsd_duration": 0.027456340205673148,
+      "jsd_ioi": 0.015783170372245362,
+      "jsd_pedal": 0.06961310553776545
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 29,
+      "ib": 49,
+      "mean_jsd": 0.15171486938161116,
+      "jsd_velocity": 0.0479253485297288,
+      "jsd_duration": 0.02860582421842945,
+      "jsd_ioi": 0.009518501520127114,
+      "jsd_pedal": 0.5208098032581593
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 31,
+      "mean_jsd": 0.04673279944587659,
+      "jsd_velocity": 0.020817549129506903,
+      "jsd_duration": 0.02506293367127954,
+      "jsd_ioi": 0.04671742691581842,
+      "jsd_pedal": 0.09433328806690151
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 32,
+      "mean_jsd": 0.05183975831728853,
+      "jsd_velocity": 0.02547161009931102,
+      "jsd_duration": 0.009114964474872807,
+      "jsd_ioi": 0.006386210309049923,
+      "jsd_pedal": 0.16638624838592037
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 33,
+      "mean_jsd": 0.05253546944279809,
+      "jsd_velocity": 0.012651653460577807,
+      "jsd_duration": 0.004724133246448587,
+      "jsd_ioi": 0.00859816577219551,
+      "jsd_pedal": 0.18416792529197046
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 34,
+      "mean_jsd": 0.05325444838948416,
+      "jsd_velocity": 0.011466957560066725,
+      "jsd_duration": 0.020724106871518835,
+      "jsd_ioi": 0.025198290595499037,
+      "jsd_pedal": 0.15562843853085206
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 35,
+      "mean_jsd": 0.02653803595672743,
+      "jsd_velocity": 0.018226074523490256,
+      "jsd_duration": 0.012051164859931927,
+      "jsd_ioi": 0.02165810649566407,
+      "jsd_pedal": 0.05421679794782347
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 36,
+      "mean_jsd": 0.015830383711333676,
+      "jsd_velocity": 0.019640260771692432,
+      "jsd_duration": 0.013560754062799241,
+      "jsd_ioi": 0.015310867782778646,
+      "jsd_pedal": 0.014809652228064393
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 37,
+      "mean_jsd": 0.04431379702420449,
+      "jsd_velocity": 0.023164344534820566,
+      "jsd_duration": 0.019302366232181352,
+      "jsd_ioi": 0.031391114889124966,
+      "jsd_pedal": 0.10339736244069106
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 38,
+      "mean_jsd": 0.03236688495997881,
+      "jsd_velocity": 0.009545371482754418,
+      "jsd_duration": 0.005066184810989647,
+      "jsd_ioi": 0.03488395223209984,
+      "jsd_pedal": 0.07997203131407134
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 39,
+      "mean_jsd": 0.05538490100711728,
+      "jsd_velocity": 0.009247554674596533,
+      "jsd_duration": 0.022704157988678475,
+      "jsd_ioi": 0.01629730604941844,
+      "jsd_pedal": 0.17329058531577568
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 40,
+      "mean_jsd": 0.022563003590072427,
+      "jsd_velocity": 0.004924662217738993,
+      "jsd_duration": 0.005926671668327374,
+      "jsd_ioi": 0.005022330639072339,
+      "jsd_pedal": 0.074378349835151
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 41,
+      "mean_jsd": 0.053223916552249624,
+      "jsd_velocity": 0.00999341210601732,
+      "jsd_duration": 0.011012543003506868,
+      "jsd_ioi": 0.00804130805436937,
+      "jsd_pedal": 0.18384840304510494
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 42,
+      "mean_jsd": 0.01984396026562845,
+      "jsd_velocity": 0.013436185858365661,
+      "jsd_duration": 0.006127477183514524,
+      "jsd_ioi": 0.006341011909108263,
+      "jsd_pedal": 0.053471166111525345
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 43,
+      "mean_jsd": 0.042542621007665316,
+      "jsd_velocity": 0.01235153338681111,
+      "jsd_duration": 0.011964653203060147,
+      "jsd_ioi": 0.027684781400729854,
+      "jsd_pedal": 0.11816951604006015
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 44,
+      "mean_jsd": 0.02158735788423092,
+      "jsd_velocity": 0.007475467028280987,
+      "jsd_duration": 0.009694039980697882,
+      "jsd_ioi": 0.008895765279217262,
+      "jsd_pedal": 0.06028415924872754
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 45,
+      "mean_jsd": 0.06955850630816138,
+      "jsd_velocity": 0.02162216414253925,
+      "jsd_duration": 0.014140977093140415,
+      "jsd_ioi": 0.009618011945101264,
+      "jsd_pedal": 0.23285287205186456
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 46,
+      "mean_jsd": 0.04031076704072142,
+      "jsd_velocity": 0.011375906164151774,
+      "jsd_duration": 0.028031316761541022,
+      "jsd_ioi": 0.028749722277887333,
+      "jsd_pedal": 0.09308612295930555
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 47,
+      "mean_jsd": 0.03204185501596388,
+      "jsd_velocity": 0.005748170355751036,
+      "jsd_duration": 0.006041968524919691,
+      "jsd_ioi": 0.017004471100275535,
+      "jsd_pedal": 0.09937281008290924
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 48,
+      "mean_jsd": 0.06340157282802716,
+      "jsd_velocity": 0.01733564921757779,
+      "jsd_duration": 0.01332907538517792,
+      "jsd_ioi": 0.011089750216073295,
+      "jsd_pedal": 0.21185181649327967
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 30,
+      "ib": 49,
+      "mean_jsd": 0.055295261332494544,
+      "jsd_velocity": 0.04129415800706512,
+      "jsd_duration": 0.021299781825441254,
+      "jsd_ioi": 0.03293809720478317,
+      "jsd_pedal": 0.12564900829268863
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 32,
+      "mean_jsd": 0.05163831280556532,
+      "jsd_velocity": 0.016321011969704334,
+      "jsd_duration": 0.019942112668831127,
+      "jsd_ioi": 0.05182112558465629,
+      "jsd_pedal": 0.11846900099906954
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 33,
+      "mean_jsd": 0.05430196983502823,
+      "jsd_velocity": 0.03063015131902723,
+      "jsd_duration": 0.016970973739192673,
+      "jsd_ioi": 0.058618435981463504,
+      "jsd_pedal": 0.11098831830042952
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 34,
+      "mean_jsd": 0.02759510543602571,
+      "jsd_velocity": 0.019626213499622548,
+      "jsd_duration": 0.017225805025039124,
+      "jsd_ioi": 0.008620086517716653,
+      "jsd_pedal": 0.0649083167017245
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 35,
+      "mean_jsd": 0.03771063060684349,
+      "jsd_velocity": 0.01795771986220667,
+      "jsd_duration": 0.011195008920201357,
+      "jsd_ioi": 0.012984613813715054,
+      "jsd_pedal": 0.10870517983125086
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 36,
+      "mean_jsd": 0.04479636965621038,
+      "jsd_velocity": 0.00653436616597238,
+      "jsd_duration": 0.012547003216450789,
+      "jsd_ioi": 0.021325258579220234,
+      "jsd_pedal": 0.13877885066319812
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 37,
+      "mean_jsd": 0.03000346891662208,
+      "jsd_velocity": 0.007583098918625941,
+      "jsd_duration": 0.01193758219089151,
+      "jsd_ioi": 0.0066765843266645,
+      "jsd_pedal": 0.09381661023030637
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 38,
+      "mean_jsd": 0.04284698527750233,
+      "jsd_velocity": 0.033522209068532115,
+      "jsd_duration": 0.020753998446823692,
+      "jsd_ioi": 0.02146936478624842,
+      "jsd_pedal": 0.0956423688084051
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 39,
+      "mean_jsd": 0.1187893026003539,
+      "jsd_velocity": 0.03222422211651164,
+      "jsd_duration": 0.012630082706199579,
+      "jsd_ioi": 0.022203375196153875,
+      "jsd_pedal": 0.40809953038255053
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 40,
+      "mean_jsd": 0.06617696968008904,
+      "jsd_velocity": 0.013116450225421857,
+      "jsd_duration": 0.026150060722986958,
+      "jsd_ioi": 0.05914054984045529,
+      "jsd_pedal": 0.1663008179314921
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 41,
+      "mean_jsd": 0.0480211232967602,
+      "jsd_velocity": 0.012703240758679017,
+      "jsd_duration": 0.014176127167744506,
+      "jsd_ioi": 0.03643369492338214,
+      "jsd_pedal": 0.12877143033723512
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 42,
+      "mean_jsd": 0.06404552305293507,
+      "jsd_velocity": 0.009892112731751761,
+      "jsd_duration": 0.015399377731900806,
+      "jsd_ioi": 0.048861747284383986,
+      "jsd_pedal": 0.18202885446370373
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 43,
+      "mean_jsd": 0.07593580723973664,
+      "jsd_velocity": 0.022511153963166865,
+      "jsd_duration": 0.038064174543857764,
+      "jsd_ioi": 0.040389700459790165,
+      "jsd_pedal": 0.20277819999213176
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 44,
+      "mean_jsd": 0.04226306112323621,
+      "jsd_velocity": 0.0140935148768658,
+      "jsd_duration": 0.03294935946883597,
+      "jsd_ioi": 0.027843365003831964,
+      "jsd_pedal": 0.09416600514341111
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 45,
+      "mean_jsd": 0.06414755757639645,
+      "jsd_velocity": 0.019665511932582924,
+      "jsd_duration": 0.03708685905310864,
+      "jsd_ioi": 0.05525188040813498,
+      "jsd_pedal": 0.14458597891175923
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 46,
+      "mean_jsd": 0.035071750119247805,
+      "jsd_velocity": 0.036928091827410775,
+      "jsd_duration": 0.007107469419622105,
+      "jsd_ioi": 0.013796059110834018,
+      "jsd_pedal": 0.08245538011912432
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 47,
+      "mean_jsd": 0.03868927301809741,
+      "jsd_velocity": 0.015434441750146962,
+      "jsd_duration": 0.016024406980283845,
+      "jsd_ioi": 0.02693248463971327,
+      "jsd_pedal": 0.09636575870224554
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 48,
+      "mean_jsd": 0.06225828778040436,
+      "jsd_velocity": 0.030011765843766927,
+      "jsd_duration": 0.022754254928528773,
+      "jsd_ioi": 0.041183802698746955,
+      "jsd_pedal": 0.1550833276505748
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 31,
+      "ib": 49,
+      "mean_jsd": 0.09399039131132741,
+      "jsd_velocity": 0.019921904490099528,
+      "jsd_duration": 0.015392386990963432,
+      "jsd_ioi": 0.017169204065429648,
+      "jsd_pedal": 0.32347806969881704
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 33,
+      "mean_jsd": 0.030411655279087575,
+      "jsd_velocity": 0.04731401232700806,
+      "jsd_duration": 0.008338088194839336,
+      "jsd_ioi": 0.0059901339290563925,
+      "jsd_pedal": 0.06000438666544651
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 34,
+      "mean_jsd": 0.023189853895625417,
+      "jsd_velocity": 0.0145099619251035,
+      "jsd_duration": 0.01841824129606319,
+      "jsd_ioi": 0.030017167812471553,
+      "jsd_pedal": 0.029814044548863418
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 35,
+      "mean_jsd": 0.047783621279434335,
+      "jsd_velocity": 0.016904636075915688,
+      "jsd_duration": 0.009324723399849386,
+      "jsd_ioi": 0.02355747606584261,
+      "jsd_pedal": 0.14134764957612966
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 36,
+      "mean_jsd": 0.05740068781791726,
+      "jsd_velocity": 0.022817697028634072,
+      "jsd_duration": 0.011803306350470798,
+      "jsd_ioi": 0.011410714389890882,
+      "jsd_pedal": 0.1835710335026733
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 37,
+      "mean_jsd": 0.034688365830201205,
+      "jsd_velocity": 0.028467899205433536,
+      "jsd_duration": 0.020800839621182912,
+      "jsd_ioi": 0.03204517500868162,
+      "jsd_pedal": 0.05743954948550675
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 38,
+      "mean_jsd": 0.02677456947571988,
+      "jsd_velocity": 0.043262229367616714,
+      "jsd_duration": 0.01008107406315861,
+      "jsd_ioi": 0.024869907740232615,
+      "jsd_pedal": 0.028885066731871592
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 39,
+      "mean_jsd": 0.141465599020629,
+      "jsd_velocity": 0.04475692430873824,
+      "jsd_duration": 0.013581512365489877,
+      "jsd_ioi": 0.011885409703144017,
+      "jsd_pedal": 0.4956385497051438
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 40,
+      "mean_jsd": 0.033754186305206366,
+      "jsd_velocity": 0.023035807184105805,
+      "jsd_duration": 0.016187508775768147,
+      "jsd_ioi": 0.00683343382503696,
+      "jsd_pedal": 0.08895999543591455
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 41,
+      "mean_jsd": 0.02417862896175322,
+      "jsd_velocity": 0.01614185438355388,
+      "jsd_duration": 0.013616316272922452,
+      "jsd_ioi": 0.00621105179820957,
+      "jsd_pedal": 0.06074529339232697
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 42,
+      "mean_jsd": 0.09337817906360378,
+      "jsd_velocity": 0.02627515860457541,
+      "jsd_duration": 0.01020887193781813,
+      "jsd_ioi": 0.0052727720624280335,
+      "jsd_pedal": 0.33175591364959356
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 43,
+      "mean_jsd": 0.03689667282442973,
+      "jsd_velocity": 0.02745280728329913,
+      "jsd_duration": 0.018036597286538763,
+      "jsd_ioi": 0.019864529126962214,
+      "jsd_pedal": 0.08223275760091882
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 44,
+      "mean_jsd": 0.034673183181531404,
+      "jsd_velocity": 0.015689431597485863,
+      "jsd_duration": 0.016803699446987487,
+      "jsd_ioi": 0.014906930633713518,
+      "jsd_pedal": 0.09129267104793876
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 45,
+      "mean_jsd": 0.020487495155845865,
+      "jsd_velocity": 0.035297602527477774,
+      "jsd_duration": 0.013382863674496365,
+      "jsd_ioi": 0.008689796470589144,
+      "jsd_pedal": 0.024579717950820184
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 46,
+      "mean_jsd": 0.03711713227307428,
+      "jsd_velocity": 0.05156032440368542,
+      "jsd_duration": 0.021341707325384436,
+      "jsd_ioi": 0.03485649447408014,
+      "jsd_pedal": 0.04071000288914714
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 47,
+      "mean_jsd": 0.021381238195409588,
+      "jsd_velocity": 0.027027152670435282,
+      "jsd_duration": 0.006765291353954027,
+      "jsd_ioi": 0.009518645962484102,
+      "jsd_pedal": 0.042213862794764946
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 48,
+      "mean_jsd": 0.023206961948233233,
+      "jsd_velocity": 0.052501296420903454,
+      "jsd_duration": 0.008139386316976822,
+      "jsd_ioi": 0.01896736064356613,
+      "jsd_pedal": 0.01321980441148653
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 32,
+      "ib": 49,
+      "mean_jsd": 0.1302048677708854,
+      "jsd_velocity": 0.050689725429043625,
+      "jsd_duration": 0.01985857109827635,
+      "jsd_ioi": 0.029546638755253096,
+      "jsd_pedal": 0.4207245358009686
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 34,
+      "mean_jsd": 0.042807592638975614,
+      "jsd_velocity": 0.01748308407775579,
+      "jsd_duration": 0.018686228673253272,
+      "jsd_ioi": 0.0414260534008169,
+      "jsd_pedal": 0.09363500440407647
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 35,
+      "mean_jsd": 0.0708653976646432,
+      "jsd_velocity": 0.03009256627536499,
+      "jsd_duration": 0.005013656030810464,
+      "jsd_ioi": 0.02619209509086974,
+      "jsd_pedal": 0.22216327326152763
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 36,
+      "mean_jsd": 0.0642544494734886,
+      "jsd_velocity": 0.01862804224628416,
+      "jsd_duration": 0.009882051659771227,
+      "jsd_ioi": 0.015564717449123164,
+      "jsd_pedal": 0.21294298653877586
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 37,
+      "mean_jsd": 0.022886584769587395,
+      "jsd_velocity": 0.019986951767534622,
+      "jsd_duration": 0.012591295240815214,
+      "jsd_ioi": 0.038531771495556574,
+      "jsd_pedal": 0.020436320574443168
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 38,
+      "mean_jsd": 0.03294222190182778,
+      "jsd_velocity": 0.003545909517835366,
+      "jsd_duration": 0.004248158652999268,
+      "jsd_ioi": 0.030257602670044945,
+      "jsd_pedal": 0.09371721676643155
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 39,
+      "mean_jsd": 0.15199976930540673,
+      "jsd_velocity": 0.006579302139501972,
+      "jsd_duration": 0.01237148496270725,
+      "jsd_ioi": 0.01797687465759698,
+      "jsd_pedal": 0.5710714154618207
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 40,
+      "mean_jsd": 0.02985227141370956,
+      "jsd_velocity": 0.011720665284905347,
+      "jsd_duration": 0.005978654289684594,
+      "jsd_ioi": 0.00365992211484453,
+      "jsd_pedal": 0.09804984396540377
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 41,
+      "mean_jsd": 0.053896003371502285,
+      "jsd_velocity": 0.020528360103225434,
+      "jsd_duration": 0.010881348533621393,
+      "jsd_ioi": 0.008485880031606597,
+      "jsd_pedal": 0.1756884248175557
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 42,
+      "mean_jsd": 0.08766443609285382,
+      "jsd_velocity": 0.010106974840609257,
+      "jsd_duration": 0.005353153828336462,
+      "jsd_ioi": 0.004021567132657226,
+      "jsd_pedal": 0.3311760485698123
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 43,
+      "mean_jsd": 0.05791585149581415,
+      "jsd_velocity": 0.008578504614333123,
+      "jsd_duration": 0.019811021758437443,
+      "jsd_ioi": 0.01558374470209323,
+      "jsd_pedal": 0.18769013490839281
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 44,
+      "mean_jsd": 0.056442145934188545,
+      "jsd_velocity": 0.020995522674429563,
+      "jsd_duration": 0.010655661451929054,
+      "jsd_ioi": 0.018312792803022684,
+      "jsd_pedal": 0.17580460680737287
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 45,
+      "mean_jsd": 0.03589814462990841,
+      "jsd_velocity": 0.014436194707571317,
+      "jsd_duration": 0.015395157398824386,
+      "jsd_ioi": 0.009359858082407082,
+      "jsd_pedal": 0.10440136833083086
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 46,
+      "mean_jsd": 0.03800186259223737,
+      "jsd_velocity": 0.0049559831696849915,
+      "jsd_duration": 0.020539171982062114,
+      "jsd_ioi": 0.04723871955703117,
+      "jsd_pedal": 0.0792735756601712
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 47,
+      "mean_jsd": 0.029466325173574386,
+      "jsd_velocity": 0.014911249764577134,
+      "jsd_duration": 0.00482406367410596,
+      "jsd_ioi": 0.016913632932158,
+      "jsd_pedal": 0.08121635432345645
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 48,
+      "mean_jsd": 0.026247773295321273,
+      "jsd_velocity": 0.003243356916255438,
+      "jsd_duration": 0.012357126341747687,
+      "jsd_ioi": 0.023474624217880803,
+      "jsd_pedal": 0.06591598570540116
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 33,
+      "ib": 49,
+      "mean_jsd": 0.1335904400718885,
+      "jsd_velocity": 0.023465440418206796,
+      "jsd_duration": 0.01322312353576889,
+      "jsd_ioi": 0.031232270713182485,
+      "jsd_pedal": 0.4664409256203958
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 35,
+      "mean_jsd": 0.038716796583851146,
+      "jsd_velocity": 0.009390833563345097,
+      "jsd_duration": 0.0177739034407998,
+      "jsd_ioi": 0.010752531651028206,
+      "jsd_pedal": 0.11694991768023148
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 36,
+      "mean_jsd": 0.05834335853731409,
+      "jsd_velocity": 0.014023528402857645,
+      "jsd_duration": 0.013926502381541568,
+      "jsd_ioi": 0.013614028440664984,
+      "jsd_pedal": 0.19180937492419214
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 37,
+      "mean_jsd": 0.03354154806158707,
+      "jsd_velocity": 0.020372118931459918,
+      "jsd_duration": 0.017265419537069216,
+      "jsd_ioi": 0.008418478304946055,
+      "jsd_pedal": 0.08811017547287311
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 38,
+      "mean_jsd": 0.026720278023030803,
+      "jsd_velocity": 0.014879900464276547,
+      "jsd_duration": 0.021262838725110634,
+      "jsd_ioi": 0.020039990810989897,
+      "jsd_pedal": 0.05069838209174614
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 39,
+      "mean_jsd": 0.12919964917516236,
+      "jsd_velocity": 0.014656667448349823,
+      "jsd_duration": 0.020256372074142014,
+      "jsd_ioi": 0.014508483573354167,
+      "jsd_pedal": 0.4673770736048034
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 40,
+      "mean_jsd": 0.05575749020545549,
+      "jsd_velocity": 0.009891752205630313,
+      "jsd_duration": 0.026481141416810475,
+      "jsd_ioi": 0.03919363743055736,
+      "jsd_pedal": 0.14746342976882382
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 41,
+      "mean_jsd": 0.028058706520372276,
+      "jsd_velocity": 0.006207468579924368,
+      "jsd_duration": 0.02540263177365062,
+      "jsd_ioi": 0.020281999136184413,
+      "jsd_pedal": 0.06034272659172969
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 42,
+      "mean_jsd": 0.09071064270040555,
+      "jsd_velocity": 0.011912147187523106,
+      "jsd_duration": 0.018538972098772546,
+      "jsd_ioi": 0.03238586275675688,
+      "jsd_pedal": 0.30000558875856964
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 43,
+      "mean_jsd": 0.05240748896418896,
+      "jsd_velocity": 0.006424041786167383,
+      "jsd_duration": 0.042513408574316375,
+      "jsd_ioi": 0.03754733060212008,
+      "jsd_pedal": 0.123145174894152
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 44,
+      "mean_jsd": 0.03275787958054516,
+      "jsd_velocity": 0.010352709229301111,
+      "jsd_duration": 0.02709078508689511,
+      "jsd_ioi": 0.014429190126386628,
+      "jsd_pedal": 0.07915883387959778
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 45,
+      "mean_jsd": 0.02797162787572957,
+      "jsd_velocity": 0.012691159887702568,
+      "jsd_duration": 0.03148682705694281,
+      "jsd_ioi": 0.03498726541136793,
+      "jsd_pedal": 0.03272125914690498
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 46,
+      "mean_jsd": 0.018137312980081772,
+      "jsd_velocity": 0.02075211392140274,
+      "jsd_duration": 0.011239734221045,
+      "jsd_ioi": 0.003853273322964676,
+      "jsd_pedal": 0.03670413045491468
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 47,
+      "mean_jsd": 0.03063587706325056,
+      "jsd_velocity": 0.013904454410055868,
+      "jsd_duration": 0.015501889684908163,
+      "jsd_ioi": 0.016608771185795436,
+      "jsd_pedal": 0.07652839297224277
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 48,
+      "mean_jsd": 0.029590181053964944,
+      "jsd_velocity": 0.02212936707341954,
+      "jsd_duration": 0.02878951680794804,
+      "jsd_ioi": 0.022275656356267257,
+      "jsd_pedal": 0.04516618397822494
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 34,
+      "ib": 49,
+      "mean_jsd": 0.12124929543438726,
+      "jsd_velocity": 0.0347343729331519,
+      "jsd_duration": 0.022104861363756716,
+      "jsd_ioi": 0.021298050432741727,
+      "jsd_pedal": 0.40685989700789865
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 36,
+      "mean_jsd": 0.025029759715482856,
+      "jsd_velocity": 0.01834916745339614,
+      "jsd_duration": 0.009321003382475369,
+      "jsd_ioi": 0.006400211707972752,
+      "jsd_pedal": 0.06604865631808716
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 37,
+      "mean_jsd": 0.04537869286045029,
+      "jsd_velocity": 0.018982717214308546,
+      "jsd_duration": 0.010963413026992446,
+      "jsd_ioi": 0.0040957030806143034,
+      "jsd_pedal": 0.14747293811988588
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 38,
+      "mean_jsd": 0.027938639580888748,
+      "jsd_velocity": 0.029146000848944885,
+      "jsd_duration": 0.007578479317202021,
+      "jsd_ioi": 0.009676772095619459,
+      "jsd_pedal": 0.06535330606178863
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 39,
+      "mean_jsd": 0.07262900156039993,
+      "jsd_velocity": 0.02566263945751053,
+      "jsd_duration": 0.009425703265022779,
+      "jsd_ioi": 0.010078465432894082,
+      "jsd_pedal": 0.24534919808617237
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 40,
+      "mean_jsd": 0.03919044778878459,
+      "jsd_velocity": 0.011699838207480459,
+      "jsd_duration": 0.010230283148674963,
+      "jsd_ioi": 0.027496254814942882,
+      "jsd_pedal": 0.10733541498404005
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 41,
+      "mean_jsd": 0.03520950461969749,
+      "jsd_velocity": 0.006989247252034283,
+      "jsd_duration": 0.011672262170445372,
+      "jsd_ioi": 0.013060000241806487,
+      "jsd_pedal": 0.10911650881450383
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 42,
+      "mean_jsd": 0.05011686140795618,
+      "jsd_velocity": 0.020664045529559825,
+      "jsd_duration": 0.009865308888954922,
+      "jsd_ioi": 0.018518481197662588,
+      "jsd_pedal": 0.15141961001564738
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 43,
+      "mean_jsd": 0.029451103661126157,
+      "jsd_velocity": 0.013899484854587935,
+      "jsd_duration": 0.02459367762921314,
+      "jsd_ioi": 0.014951157101267858,
+      "jsd_pedal": 0.06436009505943568
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 44,
+      "mean_jsd": 0.009772314432775955,
+      "jsd_velocity": 0.00822360504184661,
+      "jsd_duration": 0.01192333976790232,
+      "jsd_ioi": 0.008882363580135503,
+      "jsd_pedal": 0.010059949341219385
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 45,
+      "mean_jsd": 0.05371475971882986,
+      "jsd_velocity": 0.017326486231606153,
+      "jsd_duration": 0.021516072977753778,
+      "jsd_ioi": 0.019713456986730618,
+      "jsd_pedal": 0.15630302267922888
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 46,
+      "mean_jsd": 0.0341890233866856,
+      "jsd_velocity": 0.03354156598428098,
+      "jsd_duration": 0.013282873572670623,
+      "jsd_ioi": 0.014942644006460221,
+      "jsd_pedal": 0.07498900998333058
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 47,
+      "mean_jsd": 0.03556491540502518,
+      "jsd_velocity": 0.02074224078905937,
+      "jsd_duration": 0.008038677071392969,
+      "jsd_ioi": 0.011726383497845692,
+      "jsd_pedal": 0.10175236026180272
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 48,
+      "mean_jsd": 0.05505342569067339,
+      "jsd_velocity": 0.030225120489782896,
+      "jsd_duration": 0.009845449618103552,
+      "jsd_ioi": 0.014820034040678269,
+      "jsd_pedal": 0.16532309861412883
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 35,
+      "ib": 49,
+      "mean_jsd": 0.059881857397481295,
+      "jsd_velocity": 0.04090735125486023,
+      "jsd_duration": 0.010256682209074514,
+      "jsd_ioi": 0.005621652670550326,
+      "jsd_pedal": 0.1827417434554401
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 37,
+      "mean_jsd": 0.035723165611432434,
+      "jsd_velocity": 0.0038074737187753496,
+      "jsd_duration": 0.0035210400947114223,
+      "jsd_ioi": 0.00893415051699437,
+      "jsd_pedal": 0.12662999811524858
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 38,
+      "mean_jsd": 0.03176836658309364,
+      "jsd_velocity": 0.022167998435331814,
+      "jsd_duration": 0.010488642614737646,
+      "jsd_ioi": 0.008079914039694604,
+      "jsd_pedal": 0.0863369112426105
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 39,
+      "mean_jsd": 0.04963172237527553,
+      "jsd_velocity": 0.022600564492181993,
+      "jsd_duration": 0.008872586150153395,
+      "jsd_ioi": 0.003250203938422842,
+      "jsd_pedal": 0.16380353492034389
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 40,
+      "mean_jsd": 0.028527593733129422,
+      "jsd_velocity": 0.01022418806383502,
+      "jsd_duration": 0.021374733567777488,
+      "jsd_ioi": 0.016817735435477883,
+      "jsd_pedal": 0.0656937178654273
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 41,
+      "mean_jsd": 0.05680533077817741,
+      "jsd_velocity": 0.012349837366282933,
+      "jsd_duration": 0.014395121853848178,
+      "jsd_ioi": 0.006615960795551233,
+      "jsd_pedal": 0.1938604030970273
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 42,
+      "mean_jsd": 0.01820030769324018,
+      "jsd_velocity": 0.005117946853460396,
+      "jsd_duration": 0.007056380972594683,
+      "jsd_ioi": 0.010344895509895882,
+      "jsd_pedal": 0.050282007437009765
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 43,
+      "mean_jsd": 0.04198816975417829,
+      "jsd_velocity": 0.015721225849501357,
+      "jsd_duration": 0.03376484789414022,
+      "jsd_ioi": 0.011554737199778991,
+      "jsd_pedal": 0.10691186807329259
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 44,
+      "mean_jsd": 0.02833386630121452,
+      "jsd_velocity": 0.015024656698851592,
+      "jsd_duration": 0.019394110070701902,
+      "jsd_ioi": 0.009111034033480197,
+      "jsd_pedal": 0.0698056644018244
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 45,
+      "mean_jsd": 0.07781519412120529,
+      "jsd_velocity": 0.013310210566705309,
+      "jsd_duration": 0.021301196908524014,
+      "jsd_ioi": 0.0158243878627969,
+      "jsd_pedal": 0.2608249811467949
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 46,
+      "mean_jsd": 0.044936583101598954,
+      "jsd_velocity": 0.025262728287198628,
+      "jsd_duration": 0.012892301903174551,
+      "jsd_ioi": 0.018031761655112093,
+      "jsd_pedal": 0.12355954056091054
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 47,
+      "mean_jsd": 0.031256711125380775,
+      "jsd_velocity": 0.014400045832563456,
+      "jsd_duration": 0.00759492007010317,
+      "jsd_ioi": 0.002769720353123027,
+      "jsd_pedal": 0.10026215824573345
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 48,
+      "mean_jsd": 0.07128231924558803,
+      "jsd_velocity": 0.01664848305258863,
+      "jsd_duration": 0.019374136398410853,
+      "jsd_ioi": 0.017672648806457796,
+      "jsd_pedal": 0.23143400872489484
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 36,
+      "ib": 49,
+      "mean_jsd": 0.03390571894529672,
+      "jsd_velocity": 0.011431696940446733,
+      "jsd_duration": 0.006740970198953465,
+      "jsd_ioi": 0.010562218130685043,
+      "jsd_pedal": 0.10688799051110162
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 38,
+      "mean_jsd": 0.0268089562793839,
+      "jsd_velocity": 0.02624995748694288,
+      "jsd_duration": 0.014615566305739678,
+      "jsd_ioi": 0.009344829169569534,
+      "jsd_pedal": 0.05702547215528351
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 39,
+      "mean_jsd": 0.12046963181087011,
+      "jsd_velocity": 0.025450215549158717,
+      "jsd_duration": 0.010807510249043906,
+      "jsd_ioi": 0.011880745881977298,
+      "jsd_pedal": 0.43374005556330053
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 40,
+      "mean_jsd": 0.030258460137546253,
+      "jsd_velocity": 0.012568175115511334,
+      "jsd_duration": 0.024589861067388218,
+      "jsd_ioi": 0.039208167931135705,
+      "jsd_pedal": 0.04466763643614977
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 41,
+      "mean_jsd": 0.054545242370771116,
+      "jsd_velocity": 0.017508719161462113,
+      "jsd_duration": 0.017726659649073155,
+      "jsd_ioi": 0.020364702113182823,
+      "jsd_pedal": 0.16258088855936637
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 42,
+      "mean_jsd": 0.07248326386650852,
+      "jsd_velocity": 0.008858172377166842,
+      "jsd_duration": 0.011267876472087563,
+      "jsd_ioi": 0.028026258819730022,
+      "jsd_pedal": 0.2417807477970497
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 43,
+      "mean_jsd": 0.05190748591211718,
+      "jsd_velocity": 0.015922448830392417,
+      "jsd_duration": 0.04334051082282256,
+      "jsd_ioi": 0.021730381010527197,
+      "jsd_pedal": 0.12663660298472654
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 44,
+      "mean_jsd": 0.043159783558110947,
+      "jsd_velocity": 0.018014312992273795,
+      "jsd_duration": 0.021420919810422163,
+      "jsd_ioi": 0.018252714470976608,
+      "jsd_pedal": 0.11495118695877121
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 45,
+      "mean_jsd": 0.04674235774754691,
+      "jsd_velocity": 0.012899132462036389,
+      "jsd_duration": 0.029032649808527024,
+      "jsd_ioi": 0.0319433343388833,
+      "jsd_pedal": 0.11309431438074094
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 46,
+      "mean_jsd": 0.024815112907157412,
+      "jsd_velocity": 0.02984823891857579,
+      "jsd_duration": 0.013249148674067972,
+      "jsd_ioi": 0.012728230223201185,
+      "jsd_pedal": 0.04343483381278471
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 47,
+      "mean_jsd": 0.02671183237646996,
+      "jsd_velocity": 0.019107990452696164,
+      "jsd_duration": 0.013058952955258607,
+      "jsd_ioi": 0.014038746263145566,
+      "jsd_pedal": 0.06064163983477951
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 48,
+      "mean_jsd": 0.03508611225803936,
+      "jsd_velocity": 0.018760131786579887,
+      "jsd_duration": 0.02625045978165528,
+      "jsd_ioi": 0.02548361481130496,
+      "jsd_pedal": 0.06985024265261733
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 37,
+      "ib": 49,
+      "mean_jsd": 0.08979542030987459,
+      "jsd_velocity": 0.00948448547293396,
+      "jsd_duration": 0.005392079396053686,
+      "jsd_ioi": 0.00517437723352767,
+      "jsd_pedal": 0.339130739136983
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 39,
+      "mean_jsd": 0.0963150355637877,
+      "jsd_velocity": 0.004590384505054618,
+      "jsd_duration": 0.019517049341913797,
+      "jsd_ioi": 0.009136956796828088,
+      "jsd_pedal": 0.35201575161135434
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 40,
+      "mean_jsd": 0.025729984872823533,
+      "jsd_velocity": 0.010472850943549043,
+      "jsd_duration": 0.0071623239109885675,
+      "jsd_ioi": 0.0363795260038821,
+      "jsd_pedal": 0.04890523863287443
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 41,
+      "mean_jsd": 0.024465228713957784,
+      "jsd_velocity": 0.0209384158828569,
+      "jsd_duration": 0.007956013176442182,
+      "jsd_ioi": 0.016603278627247413,
+      "jsd_pedal": 0.05236320716928464
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 42,
+      "mean_jsd": 0.0632397643112476,
+      "jsd_velocity": 0.011016149126395255,
+      "jsd_duration": 0.007582949307006769,
+      "jsd_ioi": 0.023367777131097826,
+      "jsd_pedal": 0.21099218168049055
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 43,
+      "mean_jsd": 0.01880888349438308,
+      "jsd_velocity": 0.009855643062038066,
+      "jsd_duration": 0.016143374054834285,
+      "jsd_ioi": 0.012113570695768423,
+      "jsd_pedal": 0.037122946164891556
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 44,
+      "mean_jsd": 0.02312498307816839,
+      "jsd_velocity": 0.020556519766356727,
+      "jsd_duration": 0.012123368184876197,
+      "jsd_ioi": 0.02535039977610486,
+      "jsd_pedal": 0.034469644585335774
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 45,
+      "mean_jsd": 0.033078097900733044,
+      "jsd_velocity": 0.017456580816692997,
+      "jsd_duration": 0.017929570433930907,
+      "jsd_ioi": 0.02832024621820045,
+      "jsd_pedal": 0.06860599413410781
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 46,
+      "mean_jsd": 0.022382670894820208,
+      "jsd_velocity": 0.0026841247203816393,
+      "jsd_duration": 0.02510980968951513,
+      "jsd_ioi": 0.02612392570551516,
+      "jsd_pedal": 0.0356128234638689
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 47,
+      "mean_jsd": 0.01107658762626988,
+      "jsd_velocity": 0.011292433409058666,
+      "jsd_duration": 0.00640579843863822,
+      "jsd_ioi": 0.007965832576225912,
+      "jsd_pedal": 0.01864228608115672
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 48,
+      "mean_jsd": 0.02738325177646637,
+      "jsd_velocity": 0.006710434144374163,
+      "jsd_duration": 0.013735400511762096,
+      "jsd_ioi": 0.035394048435502215,
+      "jsd_pedal": 0.05369312401422701
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 38,
+      "ib": 49,
+      "mean_jsd": 0.084956182238552,
+      "jsd_velocity": 0.031175770197787257,
+      "jsd_duration": 0.01403283371093259,
+      "jsd_ioi": 0.00868486315507265,
+      "jsd_pedal": 0.2859312618904155
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 40,
+      "mean_jsd": 0.09550689478968855,
+      "jsd_velocity": 0.011021261577749592,
+      "jsd_duration": 0.02790932327915399,
+      "jsd_ioi": 0.01923357055871759,
+      "jsd_pedal": 0.323863423743133
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 41,
+      "mean_jsd": 0.125674906134015,
+      "jsd_velocity": 0.01613325398614225,
+      "jsd_duration": 0.019758158172656463,
+      "jsd_ioi": 0.006491084306733785,
+      "jsd_pedal": 0.4603171280705275
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 42,
+      "mean_jsd": 0.04137467562380716,
+      "jsd_velocity": 0.013155753572051758,
+      "jsd_duration": 0.01727826453611497,
+      "jsd_ioi": 0.011578955768039818,
+      "jsd_pedal": 0.1234857286190221
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 43,
+      "mean_jsd": 0.09712400907195706,
+      "jsd_velocity": 0.009907195335730123,
+      "jsd_duration": 0.04011241662712661,
+      "jsd_ioi": 0.011267814562566585,
+      "jsd_pedal": 0.3272086097624049
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 44,
+      "mean_jsd": 0.0864865183253332,
+      "jsd_velocity": 0.019105515296111632,
+      "jsd_duration": 0.0290500928911892,
+      "jsd_ioi": 0.013345046144849462,
+      "jsd_pedal": 0.2844454189691825
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 45,
+      "mean_jsd": 0.1593104388702014,
+      "jsd_velocity": 0.017704192779562138,
+      "jsd_duration": 0.019995368420414876,
+      "jsd_ioi": 0.017277391766822532,
+      "jsd_pedal": 0.5822648025140061
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 46,
+      "mean_jsd": 0.10678321935474558,
+      "jsd_velocity": 0.005230915045963864,
+      "jsd_duration": 0.013851306311647726,
+      "jsd_ioi": 0.01987128649107268,
+      "jsd_pedal": 0.388179369570298
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 47,
+      "mean_jsd": 0.10747735770400985,
+      "jsd_velocity": 0.008971945622687192,
+      "jsd_duration": 0.01735749277017541,
+      "jsd_ioi": 0.001651868171097736,
+      "jsd_pedal": 0.401928124252079
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 48,
+      "mean_jsd": 0.15226843863521608,
+      "jsd_velocity": 0.010383260986396367,
+      "jsd_duration": 0.014989545639033841,
+      "jsd_ioi": 0.023384938458714345,
+      "jsd_pedal": 0.5603160094567198
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 39,
+      "ib": 49,
+      "mean_jsd": 0.03044637405869316,
+      "jsd_velocity": 0.03553300785705541,
+      "jsd_duration": 0.014229970244916575,
+      "jsd_ioi": 0.01335274434500102,
+      "jsd_pedal": 0.05866977378779963
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 41,
+      "mean_jsd": 0.047817639505997205,
+      "jsd_velocity": 0.0070010048817618405,
+      "jsd_duration": 0.013376416740779573,
+      "jsd_ioi": 0.008841187157672816,
+      "jsd_pedal": 0.16205194924377458
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 42,
+      "mean_jsd": 0.05312076200285903,
+      "jsd_velocity": 0.008185641297540984,
+      "jsd_duration": 0.010562362167827286,
+      "jsd_ioi": 0.0036536414589576974,
+      "jsd_pedal": 0.19008140308711013
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 43,
+      "mean_jsd": 0.02717245437472601,
+      "jsd_velocity": 0.009927374629939346,
+      "jsd_duration": 0.012244631426453264,
+      "jsd_ioi": 0.02221152953241008,
+      "jsd_pedal": 0.06430628191010135
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 44,
+      "mean_jsd": 0.029270763438049643,
+      "jsd_velocity": 0.006098796996607148,
+      "jsd_duration": 0.009195973386396503,
+      "jsd_ioi": 0.01453839402066857,
+      "jsd_pedal": 0.08724988934852634
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 45,
+      "mean_jsd": 0.051227215388902694,
+      "jsd_velocity": 0.014430575062511757,
+      "jsd_duration": 0.024212448329693527,
+      "jsd_ioi": 0.00763421499104422,
+      "jsd_pedal": 0.15863162317236126
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 46,
+      "mean_jsd": 0.03906335416930013,
+      "jsd_velocity": 0.012007263184658518,
+      "jsd_duration": 0.03025239258866262,
+      "jsd_ioi": 0.04444261857002501,
+      "jsd_pedal": 0.06955114233385437
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 47,
+      "mean_jsd": 0.023435188414599087,
+      "jsd_velocity": 0.007696574087180292,
+      "jsd_duration": 0.011645269737601749,
+      "jsd_ioi": 0.01821293533766431,
+      "jsd_pedal": 0.05618597449595
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 48,
+      "mean_jsd": 0.0376377012169906,
+      "jsd_velocity": 0.012436197892722926,
+      "jsd_duration": 0.015827018944596878,
+      "jsd_ioi": 0.016929124127522066,
+      "jsd_pedal": 0.10535846390312055
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 40,
+      "ib": 49,
+      "mean_jsd": 0.08391465466756567,
+      "jsd_velocity": 0.027953926197418308,
+      "jsd_duration": 0.027046986861174394,
+      "jsd_ioi": 0.03424592622738282,
+      "jsd_pedal": 0.24641177938428716
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 42,
+      "mean_jsd": 0.08650213958245635,
+      "jsd_velocity": 0.01284836708920916,
+      "jsd_duration": 0.013335854830449162,
+      "jsd_ioi": 0.004134400444774632,
+      "jsd_pedal": 0.31568993596539247
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 43,
+      "mean_jsd": 0.03196840323971485,
+      "jsd_velocity": 0.010552142896637834,
+      "jsd_duration": 0.013353659101657802,
+      "jsd_ioi": 0.011687248864049139,
+      "jsd_pedal": 0.09228056209651464
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 44,
+      "mean_jsd": 0.027697024174085212,
+      "jsd_velocity": 0.0035175924161139635,
+      "jsd_duration": 0.024543094866722442,
+      "jsd_ioi": 0.010268145849855408,
+      "jsd_pedal": 0.07245926356364904
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 45,
+      "mean_jsd": 0.02638422216479204,
+      "jsd_velocity": 0.01699708861063927,
+      "jsd_duration": 0.018390444422460347,
+      "jsd_ioi": 0.006056930866708354,
+      "jsd_pedal": 0.0640924247593602
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 46,
+      "mean_jsd": 0.04478021253063095,
+      "jsd_velocity": 0.02415494417381623,
+      "jsd_duration": 0.020229345374331735,
+      "jsd_ioi": 0.02750172270274842,
+      "jsd_pedal": 0.10723483787162741
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 47,
+      "mean_jsd": 0.01998330586245405,
+      "jsd_velocity": 0.009668902537279964,
+      "jsd_duration": 0.010297375723040616,
+      "jsd_ioi": 0.006564284311154293,
+      "jsd_pedal": 0.05340266087834132
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 48,
+      "mean_jsd": 0.03348175601803186,
+      "jsd_velocity": 0.02319303442864358,
+      "jsd_duration": 0.012521982064710486,
+      "jsd_ioi": 0.013810053846174643,
+      "jsd_pedal": 0.08440195373259873
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 41,
+      "ib": 49,
+      "mean_jsd": 0.12087649537385563,
+      "jsd_velocity": 0.03817151984260759,
+      "jsd_duration": 0.018953211786732514,
+      "jsd_ioi": 0.020605674262214622,
+      "jsd_pedal": 0.4057755756038678
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 43,
+      "mean_jsd": 0.07542898005425383,
+      "jsd_velocity": 0.009612969917514385,
+      "jsd_duration": 0.023026028905432448,
+      "jsd_ioi": 0.012349324634102914,
+      "jsd_pedal": 0.2567275967599656
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 44,
+      "mean_jsd": 0.053189130677116565,
+      "jsd_velocity": 0.016282190415330033,
+      "jsd_duration": 0.011767363245437095,
+      "jsd_ioi": 0.014129701113372431,
+      "jsd_pedal": 0.1705772679343267
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 45,
+      "mean_jsd": 0.11502125516835503,
+      "jsd_velocity": 0.008367642251925713,
+      "jsd_duration": 0.025479157926999823,
+      "jsd_ioi": 0.005949675784687552,
+      "jsd_pedal": 0.42028854470980703
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 46,
+      "mean_jsd": 0.07902704802303796,
+      "jsd_velocity": 0.014515499763192979,
+      "jsd_duration": 0.019554902153626458,
+      "jsd_ioi": 0.03943200030559185,
+      "jsd_pedal": 0.24260578986974057
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 47,
+      "mean_jsd": 0.06092727560099245,
+      "jsd_velocity": 0.009456323774643206,
+      "jsd_duration": 0.004237341973925608,
+      "jsd_ioi": 0.011502226644801584,
+      "jsd_pedal": 0.21851321001059942
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 48,
+      "mean_jsd": 0.11159863759673755,
+      "jsd_velocity": 0.009058945455201,
+      "jsd_duration": 0.020031520545748287,
+      "jsd_ioi": 0.017381671298726885,
+      "jsd_pedal": 0.39992241308727405
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 42,
+      "ib": 49,
+      "mean_jsd": 0.03895784351513505,
+      "jsd_velocity": 0.011807074664587275,
+      "jsd_duration": 0.011971616896155515,
+      "jsd_ioi": 0.023861914441653705,
+      "jsd_pedal": 0.1081907680581437
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 44,
+      "mean_jsd": 0.027207416373179825,
+      "jsd_velocity": 0.013573927452364975,
+      "jsd_duration": 0.024004959168859853,
+      "jsd_ioi": 0.025523995609803327,
+      "jsd_pedal": 0.045726783261691155
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 45,
+      "mean_jsd": 0.039651690385447955,
+      "jsd_velocity": 0.007962533477386449,
+      "jsd_duration": 0.024252718767708382,
+      "jsd_ioi": 0.01691229595846394,
+      "jsd_pedal": 0.10947921333823303
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 46,
+      "mean_jsd": 0.04627843835194208,
+      "jsd_velocity": 0.01626731986503731,
+      "jsd_duration": 0.04817202368356853,
+      "jsd_ioi": 0.04631283091271718,
+      "jsd_pedal": 0.0743615789464453
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 47,
+      "mean_jsd": 0.030443741865016485,
+      "jsd_velocity": 0.015038772689096877,
+      "jsd_duration": 0.023034612732726965,
+      "jsd_ioi": 0.012281595493577524,
+      "jsd_pedal": 0.07141998654466457
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 48,
+      "mean_jsd": 0.039591141592488346,
+      "jsd_velocity": 0.013566057429488947,
+      "jsd_duration": 0.015333463986450947,
+      "jsd_ioi": 0.033589590333935465,
+      "jsd_pedal": 0.09587545462007804
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 43,
+      "ib": 49,
+      "mean_jsd": 0.08641902010931399,
+      "jsd_velocity": 0.02720677543821809,
+      "jsd_duration": 0.04690164838429978,
+      "jsd_ioi": 0.012160820751989963,
+      "jsd_pedal": 0.25940683586274815
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 44,
+      "ib": 45,
+      "mean_jsd": 0.0435791414687782,
+      "jsd_velocity": 0.02454848555280311,
+      "jsd_duration": 0.03224549021335355,
+      "jsd_ioi": 0.012240445750783896,
+      "jsd_pedal": 0.10528214435817225
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 44,
+      "ib": 46,
+      "mean_jsd": 0.030881140249213974,
+      "jsd_velocity": 0.023930111398151512,
+      "jsd_duration": 0.032381272212810175,
+      "jsd_ioi": 0.015214259765944397,
+      "jsd_pedal": 0.051998917619949805
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 44,
+      "ib": 47,
+      "mean_jsd": 0.026248810735176636,
+      "jsd_velocity": 0.01021803388645685,
+      "jsd_duration": 0.011932065221404296,
+      "jsd_ioi": 0.013994813792268038,
+      "jsd_pedal": 0.06885033004057736
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 44,
+      "ib": 48,
+      "mean_jsd": 0.042099445745156804,
+      "jsd_velocity": 0.024898968722795907,
+      "jsd_duration": 0.024474740892977055,
+      "jsd_ioi": 0.004333248911931971,
+      "jsd_pedal": 0.11469082445292228
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 44,
+      "ib": 49,
+      "mean_jsd": 0.0766845923237972,
+      "jsd_velocity": 0.041670682728100886,
+      "jsd_duration": 0.02049993449389586,
+      "jsd_ioi": 0.02139505876182675,
+      "jsd_pedal": 0.22317269331136527
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 45,
+      "ib": 46,
+      "mean_jsd": 0.03974852665101272,
+      "jsd_velocity": 0.021602558119453916,
+      "jsd_duration": 0.03848848089838042,
+      "jsd_ioi": 0.03885560901260452,
+      "jsd_pedal": 0.06004745857361206
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 45,
+      "ib": 47,
+      "mean_jsd": 0.03734635303708576,
+      "jsd_velocity": 0.020066385206583534,
+      "jsd_duration": 0.019011854064421678,
+      "jsd_ioi": 0.017038025357413868,
+      "jsd_pedal": 0.09326914751992395
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 45,
+      "ib": 48,
+      "mean_jsd": 0.012124809729850021,
+      "jsd_velocity": 0.013156999431495139,
+      "jsd_duration": 0.01026891803562221,
+      "jsd_ioi": 0.009798119176060764,
+      "jsd_pedal": 0.015275202276221967
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 45,
+      "ib": 49,
+      "mean_jsd": 0.14716524420607674,
+      "jsd_velocity": 0.016160637938997396,
+      "jsd_duration": 0.032722700695456075,
+      "jsd_ioi": 0.025855689942414113,
+      "jsd_pedal": 0.5139219482474394
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 46,
+      "ib": 47,
+      "mean_jsd": 0.02981144925001794,
+      "jsd_velocity": 0.012619090062054743,
+      "jsd_duration": 0.01572903150097418,
+      "jsd_ioi": 0.02130983096011655,
+      "jsd_pedal": 0.06958784447692629
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 46,
+      "ib": 48,
+      "mean_jsd": 0.025939693339251436,
+      "jsd_velocity": 0.006895273236552244,
+      "jsd_duration": 0.026268526568820113,
+      "jsd_ioi": 0.02206016579999942,
+      "jsd_pedal": 0.04853480775163396
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 46,
+      "ib": 49,
+      "mean_jsd": 0.09885263210933773,
+      "jsd_velocity": 0.03348440017471391,
+      "jsd_duration": 0.0160067289791092,
+      "jsd_ioi": 0.025668459626407424,
+      "jsd_pedal": 0.32025093965712037
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 47,
+      "ib": 48,
+      "mean_jsd": 0.032690921390459905,
+      "jsd_velocity": 0.017257238424131127,
+      "jsd_duration": 0.017025631446266634,
+      "jsd_ioi": 0.023216715612908875,
+      "jsd_pedal": 0.07326410007853298
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 47,
+      "ib": 49,
+      "mean_jsd": 0.09542444707403293,
+      "jsd_velocity": 0.033508445126575206,
+      "jsd_duration": 0.00980784201803673,
+      "jsd_ioi": 0.015542985190025045,
+      "jsd_pedal": 0.3228385159614947
+    },
+    {
+      "piece": "beethoven/piano_sonatas/31-1",
+      "ia": 48,
+      "ib": 49,
+      "mean_jsd": 0.14027430293522766,
+      "jsd_velocity": 0.019038073482372034,
+      "jsd_duration": 0.03024029645094315,
+      "jsd_ioi": 0.028003298936687446,
+      "jsd_pedal": 0.48381554287090806
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 51,
+      "mean_jsd": 0.031009325806479075,
+      "jsd_velocity": 0.003707139286682962,
+      "jsd_duration": 0.0063548367109528695,
+      "jsd_ioi": 0.003913192360673884,
+      "jsd_pedal": 0.11006213486760659
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 52,
+      "mean_jsd": 0.015317872031941805,
+      "jsd_velocity": 0.010002365358857568,
+      "jsd_duration": 0.009062837548805831,
+      "jsd_ioi": 0.02036060401627766,
+      "jsd_pedal": 0.021845681203826163
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 53,
+      "mean_jsd": 0.029289700698241578,
+      "jsd_velocity": 0.014994797259002792,
+      "jsd_duration": 0.01238243940091301,
+      "jsd_ioi": 0.023747686072412885,
+      "jsd_pedal": 0.06603388006063762
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 54,
+      "mean_jsd": 0.02603231612788125,
+      "jsd_velocity": 0.008589086670527957,
+      "jsd_duration": 0.010049239864972796,
+      "jsd_ioi": 0.009998088408802286,
+      "jsd_pedal": 0.07549284956722196
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 55,
+      "mean_jsd": 0.021188821819522148,
+      "jsd_velocity": 0.012445017770492051,
+      "jsd_duration": 0.014887092665269568,
+      "jsd_ioi": 0.022504634336488433,
+      "jsd_pedal": 0.03491854250583854
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 56,
+      "mean_jsd": 0.03691567973485751,
+      "jsd_velocity": 0.014697029164907807,
+      "jsd_duration": 0.006114219174842695,
+      "jsd_ioi": 0.020080629775881854,
+      "jsd_pedal": 0.10677084082379767
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 57,
+      "mean_jsd": 0.022158300772220453,
+      "jsd_velocity": 0.004758568427084869,
+      "jsd_duration": 0.020256108166930895,
+      "jsd_ioi": 0.02298877836637781,
+      "jsd_pedal": 0.04062974812848824
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 50,
+      "ib": 58,
+      "mean_jsd": 0.01936683636220598,
+      "jsd_velocity": 0.0066696272671803135,
+      "jsd_duration": 0.01349386583598978,
+      "jsd_ioi": 0.01849627222045034,
+      "jsd_pedal": 0.03880758012520348
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 52,
+      "mean_jsd": 0.02152531281678341,
+      "jsd_velocity": 0.014208165428850138,
+      "jsd_duration": 0.007407764176167103,
+      "jsd_ioi": 0.012968741606148615,
+      "jsd_pedal": 0.05151658005596779
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 53,
+      "mean_jsd": 0.0523343443068951,
+      "jsd_velocity": 0.0176032924627093,
+      "jsd_duration": 0.009255210511409628,
+      "jsd_ioi": 0.017522232563162002,
+      "jsd_pedal": 0.16495664169029947
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 54,
+      "mean_jsd": 0.06287142941117875,
+      "jsd_velocity": 0.005737011048392177,
+      "jsd_duration": 0.008431541641866868,
+      "jsd_ioi": 0.006429289871854621,
+      "jsd_pedal": 0.23088787508260133
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 55,
+      "mean_jsd": 0.035079214042981505,
+      "jsd_velocity": 0.01854124889235497,
+      "jsd_duration": 0.009082941907602485,
+      "jsd_ioi": 0.018426383731165133,
+      "jsd_pedal": 0.09426628164080345
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 56,
+      "mean_jsd": 0.017081695927473,
+      "jsd_velocity": 0.01574555783003135,
+      "jsd_duration": 0.0037295534215993154,
+      "jsd_ioi": 0.01566978779422639,
+      "jsd_pedal": 0.03318188466403494
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 57,
+      "mean_jsd": 0.0200284503944229,
+      "jsd_velocity": 0.01203138240532424,
+      "jsd_duration": 0.011724571807510707,
+      "jsd_ioi": 0.018579025252818758,
+      "jsd_pedal": 0.0377788221120379
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 51,
+      "ib": 58,
+      "mean_jsd": 0.039511319475069646,
+      "jsd_velocity": 0.008423882356286216,
+      "jsd_duration": 0.00900658968226107,
+      "jsd_ioi": 0.011708326168170177,
+      "jsd_pedal": 0.12890647969356112
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 53,
+      "mean_jsd": 0.020621513009713287,
+      "jsd_velocity": 0.0055576946020048125,
+      "jsd_duration": 0.006117940774045575,
+      "jsd_ioi": 0.004650427427644776,
+      "jsd_pedal": 0.06615998923515798
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 54,
+      "mean_jsd": 0.034013837497342624,
+      "jsd_velocity": 0.008588149929789742,
+      "jsd_duration": 0.010827384254694705,
+      "jsd_ioi": 0.009336728838710204,
+      "jsd_pedal": 0.10730308696617585
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 55,
+      "mean_jsd": 0.011035688925845336,
+      "jsd_velocity": 0.004691952544371061,
+      "jsd_duration": 0.01036148506812894,
+      "jsd_ioi": 0.0056399835673627535,
+      "jsd_pedal": 0.023449334523518592
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 56,
+      "mean_jsd": 0.020414908283920844,
+      "jsd_velocity": 0.008874995677621445,
+      "jsd_duration": 0.0037427731566297235,
+      "jsd_ioi": 0.011618806708816473,
+      "jsd_pedal": 0.057423057592615734
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 57,
+      "mean_jsd": 0.011696361917695656,
+      "jsd_velocity": 0.00724512668834992,
+      "jsd_duration": 0.014542017042076874,
+      "jsd_ioi": 0.013067850530537967,
+      "jsd_pedal": 0.011930453409817863
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 52,
+      "ib": 58,
+      "mean_jsd": 0.02072148662099128,
+      "jsd_velocity": 0.021852596931029016,
+      "jsd_duration": 0.008469918036719861,
+      "jsd_ioi": 0.004234317853190856,
+      "jsd_pedal": 0.04832911366302539
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 53,
+      "ib": 54,
+      "mean_jsd": 0.023182937711283665,
+      "jsd_velocity": 0.007725869215318872,
+      "jsd_duration": 0.011665745972347114,
+      "jsd_ioi": 0.011725267471388206,
+      "jsd_pedal": 0.061614868186080474
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 53,
+      "ib": 55,
+      "mean_jsd": 0.016843726246630955,
+      "jsd_velocity": 0.008582616222241352,
+      "jsd_duration": 0.008723888465106317,
+      "jsd_ioi": 0.00701631398332021,
+      "jsd_pedal": 0.04305208631585595
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 53,
+      "ib": 56,
+      "mean_jsd": 0.03525493137388492,
+      "jsd_velocity": 0.007446277595334754,
+      "jsd_duration": 0.00876052952624739,
+      "jsd_ioi": 0.009256188067041423,
+      "jsd_pedal": 0.1155567303069161
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 53,
+      "ib": 57,
+      "mean_jsd": 0.02921569622250715,
+      "jsd_velocity": 0.015335141917886326,
+      "jsd_duration": 0.01077239497716935,
+      "jsd_ioi": 0.008726027336001793,
+      "jsd_pedal": 0.08202922065897114
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 53,
+      "ib": 58,
+      "mean_jsd": 0.022002436448320124,
+      "jsd_velocity": 0.027172699886252698,
+      "jsd_duration": 0.008616948426420934,
+      "jsd_ioi": 0.004239043733550321,
+      "jsd_pedal": 0.04798105374705654
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 54,
+      "ib": 55,
+      "mean_jsd": 0.03176821778735525,
+      "jsd_velocity": 0.013686144316093286,
+      "jsd_duration": 0.008867290796369576,
+      "jsd_ioi": 0.007811891229794362,
+      "jsd_pedal": 0.09670754480716379
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 54,
+      "ib": 56,
+      "mean_jsd": 0.05287946926559611,
+      "jsd_velocity": 0.01071112643052543,
+      "jsd_duration": 0.006853523668139367,
+      "jsd_ioi": 0.011645238890364496,
+      "jsd_pedal": 0.18230798807335516
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 54,
+      "ib": 57,
+      "mean_jsd": 0.03847834477361916,
+      "jsd_velocity": 0.014424485750456316,
+      "jsd_duration": 0.011929726232568251,
+      "jsd_ioi": 0.00909319485188401,
+      "jsd_pedal": 0.11846597225956806
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 54,
+      "ib": 58,
+      "mean_jsd": 0.03625197582061727,
+      "jsd_velocity": 0.013724790695073567,
+      "jsd_duration": 0.010153417466212632,
+      "jsd_ioi": 0.004631107153795412,
+      "jsd_pedal": 0.11649858796738746
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 55,
+      "ib": 56,
+      "mean_jsd": 0.0250646181392641,
+      "jsd_velocity": 0.004091061237104739,
+      "jsd_duration": 0.006907040242868194,
+      "jsd_ioi": 0.00702308673046162,
+      "jsd_pedal": 0.08223728434662185
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 55,
+      "ib": 57,
+      "mean_jsd": 0.012978696836579935,
+      "jsd_velocity": 0.010384617881659628,
+      "jsd_duration": 0.010065525787859207,
+      "jsd_ioi": 0.006649691329458218,
+      "jsd_pedal": 0.024814952347342694
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 55,
+      "ib": 58,
+      "mean_jsd": 0.01974466316155967,
+      "jsd_velocity": 0.029524234772581193,
+      "jsd_duration": 0.014815195553670706,
+      "jsd_ioi": 0.0031282791421442385,
+      "jsd_pedal": 0.03151094317784254
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 56,
+      "ib": 57,
+      "mean_jsd": 0.01796846772270511,
+      "jsd_velocity": 0.01817236446882034,
+      "jsd_duration": 0.011272535939815222,
+      "jsd_ioi": 0.003262395271945969,
+      "jsd_pedal": 0.039166575210238905
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 56,
+      "ib": 58,
+      "mean_jsd": 0.03468591070804762,
+      "jsd_velocity": 0.03280822291754287,
+      "jsd_duration": 0.006060356035200391,
+      "jsd_ioi": 0.005923652421025696,
+      "jsd_pedal": 0.09395141145842154
+    },
+    {
+      "piece": "beethoven/piano_sonatas/4-1",
+      "ia": 57,
+      "ib": 58,
+      "mean_jsd": 0.02080160361899106,
+      "jsd_velocity": 0.009548110804992821,
+      "jsd_duration": 0.007328888440693118,
+      "jsd_ioi": 0.004577705241735544,
+      "jsd_pedal": 0.061751709988542756
+    },
+    {
+      "piece": "beethoven/piano_sonatas/5-1",
+      "ia": 59,
+      "ib": 60,
+      "mean_jsd": 0.045260843699709175,
+      "jsd_velocity": 0.047887908633546486,
+      "jsd_duration": 0.03536521208380583,
+      "jsd_ioi": 0.014909663264779523,
+      "jsd_pedal": 0.08288059081670485
+    },
+    {
+      "piece": "beethoven/piano_sonatas/5-1",
+      "ia": 59,
+      "ib": 61,
+      "mean_jsd": 0.0962944291913844,
+      "jsd_velocity": 0.07790225408605111,
+      "jsd_duration": 0.019734063933542344,
+      "jsd_ioi": 0.03988600154977563,
+      "jsd_pedal": 0.24765539719616844
+    },
+    {
+      "piece": "beethoven/piano_sonatas/5-1",
+      "ia": 60,
+      "ib": 61,
+      "mean_jsd": 0.13036471554560888,
+      "jsd_velocity": 0.024717793870986764,
+      "jsd_duration": 0.08909239850805822,
+      "jsd_ioi": 0.03994484477828518,
+      "jsd_pedal": 0.36770382502510535
+    },
+    {
+      "piece": "chopin/etudes_op_10/7",
+      "ia": 62,
+      "ib": 63,
+      "mean_jsd": 0.07393970912099865,
+      "jsd_velocity": 0.08519883418661117,
+      "jsd_duration": 0.11092557328607867,
+      "jsd_ioi": 0.023737973702786137,
+      "jsd_pedal": 0.0758964553085186
+    },
+    {
+      "piece": "chopin/etudes_op_10/7",
+      "ia": 62,
+      "ib": 64,
+      "mean_jsd": 0.06789279211738508,
+      "jsd_velocity": 0.058003210378783185,
+      "jsd_duration": 0.13686610006649425,
+      "jsd_ioi": 0.004203097078133227,
+      "jsd_pedal": 0.07249876094612967
+    },
+    {
+      "piece": "chopin/etudes_op_10/7",
+      "ia": 63,
+      "ib": 64,
+      "mean_jsd": 0.06584779557803153,
+      "jsd_velocity": 0.007724057385649524,
+      "jsd_duration": 0.014415607052900783,
+      "jsd_ioi": 0.026921416458212447,
+      "jsd_pedal": 0.21433010141536335
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 66,
+      "mean_jsd": 0.02022146129471391,
+      "jsd_velocity": 0.018185194825141117,
+      "jsd_duration": 0.011054334399447245,
+      "jsd_ioi": 0.018243578565384444,
+      "jsd_pedal": 0.033402737388882824
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 67,
+      "mean_jsd": 0.019749112432885615,
+      "jsd_velocity": 0.025357243925766132,
+      "jsd_duration": 0.01910842314749637,
+      "jsd_ioi": 0.005323481246753881,
+      "jsd_pedal": 0.02920730141152609
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 68,
+      "mean_jsd": 0.054673753206859424,
+      "jsd_velocity": 0.008463210208271715,
+      "jsd_duration": 0.0680610406108906,
+      "jsd_ioi": 0.025866658538024515,
+      "jsd_pedal": 0.11630410347025084
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 69,
+      "mean_jsd": 0.029773205081604318,
+      "jsd_velocity": 0.011899985038324151,
+      "jsd_duration": 0.04663323145490657,
+      "jsd_ioi": 0.01486018348957216,
+      "jsd_pedal": 0.0456994203436144
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 70,
+      "mean_jsd": 0.05906977119565003,
+      "jsd_velocity": 0.00484832414201029,
+      "jsd_duration": 0.02841079475914416,
+      "jsd_ioi": 0.010487976724035505,
+      "jsd_pedal": 0.19253198915741015
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 71,
+      "mean_jsd": 0.020866474822930817,
+      "jsd_velocity": 0.011671024736092715,
+      "jsd_duration": 0.04334643994373792,
+      "jsd_ioi": 0.014667410649794349,
+      "jsd_pedal": 0.013781023962098272
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 72,
+      "mean_jsd": 0.013858953402944026,
+      "jsd_velocity": 0.019163450920023285,
+      "jsd_duration": 0.010903195562838142,
+      "jsd_ioi": 0.005889481534297261,
+      "jsd_pedal": 0.019479685594617414
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 73,
+      "mean_jsd": 0.04809080953951444,
+      "jsd_velocity": 0.02024686958214224,
+      "jsd_duration": 0.027545572849117714,
+      "jsd_ioi": 0.007926843295447215,
+      "jsd_pedal": 0.13664395243135058
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 74,
+      "mean_jsd": 0.02567501189332265,
+      "jsd_velocity": 0.007227273245897026,
+      "jsd_duration": 0.039107632862270605,
+      "jsd_ioi": 0.006926096376773975,
+      "jsd_pedal": 0.049439045088348996
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 75,
+      "mean_jsd": 0.08742692877263424,
+      "jsd_velocity": 0.008566756003471959,
+      "jsd_duration": 0.04933052748892697,
+      "jsd_ioi": 0.007591924218662989,
+      "jsd_pedal": 0.284218507379475
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 65,
+      "ib": 76,
+      "mean_jsd": 0.03827686383621835,
+      "jsd_velocity": 0.015762752980236577,
+      "jsd_duration": 0.07934566210371774,
+      "jsd_ioi": 0.006952336458690384,
+      "jsd_pedal": 0.05104670380222873
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 67,
+      "mean_jsd": 0.015064546391154567,
+      "jsd_velocity": 0.01553693090120787,
+      "jsd_duration": 0.010235770229988696,
+      "jsd_ioi": 0.026496056597757778,
+      "jsd_pedal": 0.007989427835663927
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 68,
+      "mean_jsd": 0.03516599904113524,
+      "jsd_velocity": 0.013509181652854581,
+      "jsd_duration": 0.058198873467698406,
+      "jsd_ioi": 0.006350726265022842,
+      "jsd_pedal": 0.06260521477896513
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 69,
+      "mean_jsd": 0.02631705586137173,
+      "jsd_velocity": 0.03910895603607566,
+      "jsd_duration": 0.025195211839980882,
+      "jsd_ioi": 0.021706941200023686,
+      "jsd_pedal": 0.01925711436940669
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 70,
+      "mean_jsd": 0.050147320965467534,
+      "jsd_velocity": 0.024915701510820884,
+      "jsd_duration": 0.02332724044235293,
+      "jsd_ioi": 0.019216764498091593,
+      "jsd_pedal": 0.13312957741060474
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 71,
+      "mean_jsd": 0.021148600348427152,
+      "jsd_velocity": 0.015831813431914733,
+      "jsd_duration": 0.023681075977682986,
+      "jsd_ioi": 0.01152892365424263,
+      "jsd_pedal": 0.03355258832986825
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 72,
+      "mean_jsd": 0.017427346839749003,
+      "jsd_velocity": 0.01371954369174534,
+      "jsd_duration": 0.0059552086133434785,
+      "jsd_ioi": 0.007864754719704103,
+      "jsd_pedal": 0.04216988033420308
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 73,
+      "mean_jsd": 0.029906705857813486,
+      "jsd_velocity": 0.012367626435918239,
+      "jsd_duration": 0.011188320013580718,
+      "jsd_ioi": 0.023391994276500523,
+      "jsd_pedal": 0.07267888270525447
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 74,
+      "mean_jsd": 0.031629521653126734,
+      "jsd_velocity": 0.031552264173548214,
+      "jsd_duration": 0.016050875680192613,
+      "jsd_ioi": 0.027509522036861758,
+      "jsd_pedal": 0.05140542472190435
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 75,
+      "mean_jsd": 0.07176078417002514,
+      "jsd_velocity": 0.02109449507191306,
+      "jsd_duration": 0.03191193091558385,
+      "jsd_ioi": 0.029097495778799425,
+      "jsd_pedal": 0.20493921491380424
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 66,
+      "ib": 76,
+      "mean_jsd": 0.041966626792090164,
+      "jsd_velocity": 0.029450333696822747,
+      "jsd_duration": 0.07092296525818007,
+      "jsd_ioi": 0.027757452223002153,
+      "jsd_pedal": 0.03973575599035569
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 68,
+      "mean_jsd": 0.04775554784677501,
+      "jsd_velocity": 0.024963884610348607,
+      "jsd_duration": 0.07929264118754152,
+      "jsd_ioi": 0.027676308557860664,
+      "jsd_pedal": 0.05908935703134925
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 69,
+      "mean_jsd": 0.027885119587891492,
+      "jsd_velocity": 0.05575953503078088,
+      "jsd_duration": 0.021901869309894715,
+      "jsd_ioi": 0.017641893604931784,
+      "jsd_pedal": 0.016237180405958597
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 70,
+      "mean_jsd": 0.05116405607334791,
+      "jsd_velocity": 0.04029385789843252,
+      "jsd_duration": 0.016398144806435484,
+      "jsd_ioi": 0.010270797235624348,
+      "jsd_pedal": 0.13769342435289927
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 71,
+      "mean_jsd": 0.018772907903188696,
+      "jsd_velocity": 0.010693413334210844,
+      "jsd_duration": 0.028730408128800775,
+      "jsd_ioi": 0.01465638268693745,
+      "jsd_pedal": 0.021011427462805717
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 72,
+      "mean_jsd": 0.017407048950937754,
+      "jsd_velocity": 0.007145032966546781,
+      "jsd_duration": 0.009071271705944559,
+      "jsd_ioi": 0.011882493833755533,
+      "jsd_pedal": 0.04152939729750414
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 73,
+      "mean_jsd": 0.0240421559645194,
+      "jsd_velocity": 0.003166134507777812,
+      "jsd_duration": 0.011754272723940003,
+      "jsd_ioi": 0.007379098211985213,
+      "jsd_pedal": 0.07386911841437457
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 74,
+      "mean_jsd": 0.028638769058380288,
+      "jsd_velocity": 0.04447889344889027,
+      "jsd_duration": 0.017100314691919825,
+      "jsd_ioi": 0.008517491726511967,
+      "jsd_pedal": 0.0444583763661991
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 75,
+      "mean_jsd": 0.07159402360903569,
+      "jsd_velocity": 0.024211334251586225,
+      "jsd_duration": 0.04011221289611927,
+      "jsd_ioi": 0.013182261781326001,
+      "jsd_pedal": 0.20887028550711126
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 67,
+      "ib": 76,
+      "mean_jsd": 0.03823215437214453,
+      "jsd_velocity": 0.019759618451806314,
+      "jsd_duration": 0.08869290653448011,
+      "jsd_ioi": 0.010784546913621816,
+      "jsd_pedal": 0.03369154558866986
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 69,
+      "mean_jsd": 0.03379625956166166,
+      "jsd_velocity": 0.016632372631737294,
+      "jsd_duration": 0.052428660090872284,
+      "jsd_ioi": 0.031591029504215114,
+      "jsd_pedal": 0.034532976019821957
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 70,
+      "mean_jsd": 0.04611756390958158,
+      "jsd_velocity": 0.013298586399799892,
+      "jsd_duration": 0.07287154349602584,
+      "jsd_ioi": 0.026371962124248964,
+      "jsd_pedal": 0.0719281636182516
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 71,
+      "mean_jsd": 0.034326474425729295,
+      "jsd_velocity": 0.008285053512183801,
+      "jsd_duration": 0.02633469960851072,
+      "jsd_ioi": 0.014763958966894633,
+      "jsd_pedal": 0.08792218561532802
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 72,
+      "mean_jsd": 0.04188240325790412,
+      "jsd_velocity": 0.012889123443011626,
+      "jsd_duration": 0.06230513458940415,
+      "jsd_ioi": 0.01663936781762624,
+      "jsd_pedal": 0.07569598718157447
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 73,
+      "mean_jsd": 0.03642067240034478,
+      "jsd_velocity": 0.015537710747813849,
+      "jsd_duration": 0.05969065760510415,
+      "jsd_ioi": 0.0304612014297928,
+      "jsd_pedal": 0.03999311981866833
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 74,
+      "mean_jsd": 0.0385535797206145,
+      "jsd_velocity": 0.011685498184666151,
+      "jsd_duration": 0.05002343564941504,
+      "jsd_ioi": 0.03649814034490947,
+      "jsd_pedal": 0.056007244703467365
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 75,
+      "mean_jsd": 0.045093813024957914,
+      "jsd_velocity": 0.010056037939966832,
+      "jsd_duration": 0.024864822246330093,
+      "jsd_ioi": 0.04335306656488374,
+      "jsd_pedal": 0.10210132534865099
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 68,
+      "ib": 76,
+      "mean_jsd": 0.02666865442675851,
+      "jsd_velocity": 0.012468147452239117,
+      "jsd_duration": 0.013258573020021243,
+      "jsd_ioi": 0.038534875060278445,
+      "jsd_pedal": 0.042413022174495246
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 70,
+      "mean_jsd": 0.031116333833732905,
+      "jsd_velocity": 0.007673269195585811,
+      "jsd_duration": 0.030097248718473725,
+      "jsd_ioi": 0.006512391745937564,
+      "jsd_pedal": 0.08018242567493453
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 71,
+      "mean_jsd": 0.020203859407861458,
+      "jsd_velocity": 0.027339940668498812,
+      "jsd_duration": 0.012591329002218002,
+      "jsd_ioi": 0.01366012906062084,
+      "jsd_pedal": 0.02722403890010818
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 72,
+      "mean_jsd": 0.029342799651979484,
+      "jsd_velocity": 0.04719725002182573,
+      "jsd_duration": 0.022739225895469974,
+      "jsd_ioi": 0.008926023986680347,
+      "jsd_pedal": 0.03850869870394187
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 73,
+      "mean_jsd": 0.02956180739369187,
+      "jsd_velocity": 0.043893468521461865,
+      "jsd_duration": 0.017714819076337887,
+      "jsd_ioi": 0.019733776769634677,
+      "jsd_pedal": 0.03690516520733304
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 74,
+      "mean_jsd": 0.012611918366238649,
+      "jsd_velocity": 0.003919886524233625,
+      "jsd_duration": 0.005208289891755451,
+      "jsd_ioi": 0.025200957501698113,
+      "jsd_pedal": 0.016118539547267406
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 75,
+      "mean_jsd": 0.04464015467517841,
+      "jsd_velocity": 0.012550284652138734,
+      "jsd_duration": 0.012468128139801776,
+      "jsd_ioi": 0.013554429253423116,
+      "jsd_pedal": 0.13998777665535
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 69,
+      "ib": 76,
+      "mean_jsd": 0.026716091935400307,
+      "jsd_velocity": 0.025173130471887573,
+      "jsd_duration": 0.053773361291838136,
+      "jsd_ioi": 0.02062459353216986,
+      "jsd_pedal": 0.007293282445705663
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 71,
+      "mean_jsd": 0.05363991481840026,
+      "jsd_velocity": 0.02075936788197203,
+      "jsd_duration": 0.028351051686628423,
+      "jsd_ioi": 0.00678084293199162,
+      "jsd_pedal": 0.15866839677300898
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 72,
+      "mean_jsd": 0.05502680312728628,
+      "jsd_velocity": 0.034525140611326444,
+      "jsd_duration": 0.022591406326138687,
+      "jsd_ioi": 0.007121965198085953,
+      "jsd_pedal": 0.15586870037359404
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 73,
+      "mean_jsd": 0.026215964546383173,
+      "jsd_velocity": 0.03422106498110818,
+      "jsd_duration": 0.028522250930280706,
+      "jsd_ioi": 0.011870497812639776,
+      "jsd_pedal": 0.030250044461504023
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 74,
+      "mean_jsd": 0.038114446079597686,
+      "jsd_velocity": 0.006556850223670442,
+      "jsd_duration": 0.031597838847821774,
+      "jsd_ioi": 0.019645687931641252,
+      "jsd_pedal": 0.09465740731525729
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 75,
+      "mean_jsd": 0.02274109784138109,
+      "jsd_velocity": 0.01435313039436994,
+      "jsd_duration": 0.04885670778813149,
+      "jsd_ioi": 0.009322362919545683,
+      "jsd_pedal": 0.018432190263477255
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 70,
+      "ib": 76,
+      "mean_jsd": 0.05381119795877784,
+      "jsd_velocity": 0.02557604484862755,
+      "jsd_duration": 0.08458465916660429,
+      "jsd_ioi": 0.017825392293925782,
+      "jsd_pedal": 0.08725869552595372
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 71,
+      "ib": 72,
+      "mean_jsd": 0.017571113258522324,
+      "jsd_velocity": 0.007425362730991227,
+      "jsd_duration": 0.025312818736492687,
+      "jsd_ioi": 0.0076288406168301195,
+      "jsd_pedal": 0.02991743094977526
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 71,
+      "ib": 73,
+      "mean_jsd": 0.03652282464607133,
+      "jsd_velocity": 0.0062364108747058,
+      "jsd_duration": 0.022444843863442653,
+      "jsd_ioi": 0.010268274305085541,
+      "jsd_pedal": 0.10714176954105131
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 71,
+      "ib": 74,
+      "mean_jsd": 0.021982545799399417,
+      "jsd_velocity": 0.022086782530293333,
+      "jsd_duration": 0.015302795114950248,
+      "jsd_ioi": 0.02470190205759793,
+      "jsd_pedal": 0.025838703494756157
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 71,
+      "ib": 75,
+      "mean_jsd": 0.07173181813056141,
+      "jsd_velocity": 0.012414872426901893,
+      "jsd_duration": 0.014267291934341335,
+      "jsd_ioi": 0.01598477786802125,
+      "jsd_pedal": 0.24426033029298116
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 71,
+      "ib": 76,
+      "mean_jsd": 0.02467327655575529,
+      "jsd_velocity": 0.005031343461277635,
+      "jsd_duration": 0.04285581826441977,
+      "jsd_ioi": 0.020113199311330696,
+      "jsd_pedal": 0.03069274518599306
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 72,
+      "ib": 73,
+      "mean_jsd": 0.0359197031467168,
+      "jsd_velocity": 0.004125126212788174,
+      "jsd_duration": 0.015061150137700843,
+      "jsd_ioi": 0.008686069008658924,
+      "jsd_pedal": 0.11580646722771926
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 72,
+      "ib": 74,
+      "mean_jsd": 0.02773587818647189,
+      "jsd_velocity": 0.036575343041150184,
+      "jsd_duration": 0.0180413285577694,
+      "jsd_ioi": 0.017190178790753144,
+      "jsd_pedal": 0.039136662356214824
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 72,
+      "ib": 75,
+      "mean_jsd": 0.07172981892456218,
+      "jsd_velocity": 0.020261956346507584,
+      "jsd_duration": 0.031287574540317234,
+      "jsd_ioi": 0.009525044756215401,
+      "jsd_pedal": 0.2258447000552085
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 72,
+      "ib": 76,
+      "mean_jsd": 0.035358047846781177,
+      "jsd_velocity": 0.01598960472720046,
+      "jsd_duration": 0.07292285036625855,
+      "jsd_ioi": 0.01313527949135348,
+      "jsd_pedal": 0.03938445680231223
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 73,
+      "ib": 74,
+      "mean_jsd": 0.030674991338128055,
+      "jsd_velocity": 0.033941955092819165,
+      "jsd_duration": 0.013805396702677634,
+      "jsd_ioi": 0.01604089467228871,
+      "jsd_pedal": 0.05891171888472671
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 73,
+      "ib": 75,
+      "mean_jsd": 0.02780488306412062,
+      "jsd_velocity": 0.016315094593283484,
+      "jsd_duration": 0.022998761114494067,
+      "jsd_ioi": 0.007692911441161048,
+      "jsd_pedal": 0.06421276510754388
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 73,
+      "ib": 76,
+      "mean_jsd": 0.03240899418683851,
+      "jsd_velocity": 0.012080094879232726,
+      "jsd_duration": 0.061504564014368754,
+      "jsd_ioi": 0.008526268055116335,
+      "jsd_pedal": 0.04752504979863624
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 74,
+      "ib": 75,
+      "mean_jsd": 0.04936916515021259,
+      "jsd_velocity": 0.008985169128964087,
+      "jsd_duration": 0.013656389504270727,
+      "jsd_ioi": 0.015833416135421066,
+      "jsd_pedal": 0.15900168583219448
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 74,
+      "ib": 76,
+      "mean_jsd": 0.022398765484800284,
+      "jsd_velocity": 0.019427805912068732,
+      "jsd_duration": 0.052524010246051814,
+      "jsd_ioi": 0.009108105305359736,
+      "jsd_pedal": 0.008535140475720846
+    },
+    {
+      "piece": "chopin/etudes_op_25/10",
+      "ia": 75,
+      "ib": 76,
+      "mean_jsd": 0.04589904089007817,
+      "jsd_velocity": 0.010148120570571302,
+      "jsd_duration": 0.019664131696905347,
+      "jsd_ioi": 0.008774080916536052,
+      "jsd_pedal": 0.1450098303763
+    },
+    {
+      "piece": "chopin/scherzos/39",
+      "ia": 77,
+      "ib": 78,
+      "mean_jsd": 0.017332120179302288,
+      "jsd_velocity": 0.005383621214928331,
+      "jsd_duration": 0.005699855789917789,
+      "jsd_ioi": 0.00585436227890381,
+      "jsd_pedal": 0.05239064143345923
+    },
+    {
+      "piece": "chopin/sonata_2/2nd",
+      "ia": 79,
+      "ib": 80,
+      "mean_jsd": 0.02082825501528391,
+      "jsd_velocity": 0.03719327147517937,
+      "jsd_duration": 0.01158976170351626,
+      "jsd_ioi": 0.005296572035216952,
+      "jsd_pedal": 0.029233414847223062
+    },
+    {
+      "piece": "chopin/sonata_2/2nd",
+      "ia": 79,
+      "ib": 81,
+      "mean_jsd": 0.015322998409453567,
+      "jsd_velocity": 0.01297310359818533,
+      "jsd_duration": 0.012175400717202337,
+      "jsd_ioi": 0.013631157983662708,
+      "jsd_pedal": 0.022512331338763895
+    },
+    {
+      "piece": "chopin/sonata_2/2nd",
+      "ia": 80,
+      "ib": 81,
+      "mean_jsd": 0.018610493181339765,
+      "jsd_velocity": 0.02813879713081112,
+      "jsd_duration": 0.0070670894397905385,
+      "jsd_ioi": 0.010666867155135264,
+      "jsd_pedal": 0.028569218999622146
+    },
+    {
+      "piece": "haydn/keyboard_sonatas/48-1",
+      "ia": 82,
+      "ib": 83,
+      "mean_jsd": 0.02350342314839076,
+      "jsd_velocity": 0.0062838521189339585,
+      "jsd_duration": 0.019439469119692854,
+      "jsd_ioi": 0.03310393032534642,
+      "jsd_pedal": 0.0351864410295898
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 85,
+      "mean_jsd": 0.03188732542096491,
+      "jsd_velocity": 0.01170431719944665,
+      "jsd_duration": 0.039217625393716246,
+      "jsd_ioi": 0.0026784374125251196,
+      "jsd_pedal": 0.07394892167817162
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 86,
+      "mean_jsd": 0.05560851508561092,
+      "jsd_velocity": 0.008423997396410882,
+      "jsd_duration": 0.04788088331917479,
+      "jsd_ioi": 0.01588913070832397,
+      "jsd_pedal": 0.15024004891853404
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 87,
+      "mean_jsd": 0.033519947596119655,
+      "jsd_velocity": 0.008718776686175572,
+      "jsd_duration": 0.022505972180798382,
+      "jsd_ioi": 0.00251869646871003,
+      "jsd_pedal": 0.10033634504879463
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 88,
+      "mean_jsd": 0.06561797267467855,
+      "jsd_velocity": 0.00694718201710332,
+      "jsd_duration": 0.04855257891312396,
+      "jsd_ioi": 0.006994923511769477,
+      "jsd_pedal": 0.19997720625671744
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 89,
+      "mean_jsd": 0.07068958962712948,
+      "jsd_velocity": 0.008144687560773784,
+      "jsd_duration": 0.058184601275037315,
+      "jsd_ioi": 0.007043844723617949,
+      "jsd_pedal": 0.2093852249490889
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 90,
+      "mean_jsd": 0.054363011447674546,
+      "jsd_velocity": 0.004910878840580167,
+      "jsd_duration": 0.013951440583412914,
+      "jsd_ioi": 0.0043605986098146435,
+      "jsd_pedal": 0.19422912775689047
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 91,
+      "mean_jsd": 0.038470529200718515,
+      "jsd_velocity": 0.004749453833887283,
+      "jsd_duration": 0.0368245889038307,
+      "jsd_ioi": 0.006270036331895888,
+      "jsd_pedal": 0.10603803773326018
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 92,
+      "mean_jsd": 0.05083390803362769,
+      "jsd_velocity": 0.006558695811910049,
+      "jsd_duration": 0.029416455387290256,
+      "jsd_ioi": 0.006497903384628608,
+      "jsd_pedal": 0.16086257755068184
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 93,
+      "mean_jsd": 0.05155833730995163,
+      "jsd_velocity": 0.011841971340556774,
+      "jsd_duration": 0.06856858613337165,
+      "jsd_ioi": 0.003541612332466949,
+      "jsd_pedal": 0.12228117943341116
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 84,
+      "ib": 94,
+      "mean_jsd": 0.06568508581852464,
+      "jsd_velocity": 0.015621577975832242,
+      "jsd_duration": 0.11131834789839143,
+      "jsd_ioi": 0.015915399548609842,
+      "jsd_pedal": 0.11988501785126503
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 86,
+      "mean_jsd": 0.029239035019832417,
+      "jsd_velocity": 0.010503904661590959,
+      "jsd_duration": 0.007471590960218222,
+      "jsd_ioi": 0.01638301628874337,
+      "jsd_pedal": 0.08259762816877711
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 87,
+      "mean_jsd": 0.012004579060785985,
+      "jsd_velocity": 0.012110032310584036,
+      "jsd_duration": 0.005899940991900683,
+      "jsd_ioi": 0.005006237118304479,
+      "jsd_pedal": 0.025002105822354747
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 88,
+      "mean_jsd": 0.030775229243326947,
+      "jsd_velocity": 0.009587275962370679,
+      "jsd_duration": 0.00477704067091054,
+      "jsd_ioi": 0.011580778436628292,
+      "jsd_pedal": 0.09715582190339828
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 89,
+      "mean_jsd": 0.03789557289418388,
+      "jsd_velocity": 0.00834876557044344,
+      "jsd_duration": 0.013835067710701924,
+      "jsd_ioi": 0.008604867875179884,
+      "jsd_pedal": 0.12079359042041027
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 90,
+      "mean_jsd": 0.03433391345073267,
+      "jsd_velocity": 0.01672367185843429,
+      "jsd_duration": 0.018549560417056313,
+      "jsd_ioi": 0.007557829570293093,
+      "jsd_pedal": 0.09450459195714699
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 91,
+      "mean_jsd": 0.017248879915564244,
+      "jsd_velocity": 0.022277094149774405,
+      "jsd_duration": 0.008889603562617875,
+      "jsd_ioi": 0.006332602761487954,
+      "jsd_pedal": 0.03149621918837674
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 92,
+      "mean_jsd": 0.029123816356613964,
+      "jsd_velocity": 0.02538659994178758,
+      "jsd_duration": 0.006366952491434541,
+      "jsd_ioi": 0.006785496784291013,
+      "jsd_pedal": 0.07795621620894272
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 93,
+      "mean_jsd": 0.018737776228203905,
+      "jsd_velocity": 0.007724569401069704,
+      "jsd_duration": 0.01388119127933098,
+      "jsd_ioi": 0.003272002647735959,
+      "jsd_pedal": 0.050073341584678986
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 85,
+      "ib": 94,
+      "mean_jsd": 0.03736162946540442,
+      "jsd_velocity": 0.028012775687556668,
+      "jsd_duration": 0.03123841453939384,
+      "jsd_ioi": 0.009244224555784004,
+      "jsd_pedal": 0.08095110307888316
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 87,
+      "mean_jsd": 0.026397091511002592,
+      "jsd_velocity": 0.0013802944004840936,
+      "jsd_duration": 0.009330156009755737,
+      "jsd_ioi": 0.017086208661609342,
+      "jsd_pedal": 0.0777917069721612
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 88,
+      "mean_jsd": 0.06745187032286964,
+      "jsd_velocity": 0.01822367500136435,
+      "jsd_duration": 0.005774204988921634,
+      "jsd_ioi": 0.019260848227821488,
+      "jsd_pedal": 0.2265487530733711
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 89,
+      "mean_jsd": 0.06890591998153278,
+      "jsd_velocity": 0.0019243491202850225,
+      "jsd_duration": 0.009772199447785596,
+      "jsd_ioi": 0.0061979926242899126,
+      "jsd_pedal": 0.25772913873377057
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 90,
+      "mean_jsd": 0.05420307629378081,
+      "jsd_velocity": 0.010805021076304946,
+      "jsd_duration": 0.021072000077931197,
+      "jsd_ioi": 0.01733579713681088,
+      "jsd_pedal": 0.1675994868840762
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 91,
+      "mean_jsd": 0.04043843160690933,
+      "jsd_velocity": 0.014451656488949798,
+      "jsd_duration": 0.010711274043165069,
+      "jsd_ioi": 0.008788363003818647,
+      "jsd_pedal": 0.12780243289170382
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 92,
+      "mean_jsd": 0.061526956940765855,
+      "jsd_velocity": 0.02335895912907828,
+      "jsd_duration": 0.009883374668318168,
+      "jsd_ioi": 0.032803971952478486,
+      "jsd_pedal": 0.18006152201318848
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 93,
+      "mean_jsd": 0.04597227870681964,
+      "jsd_velocity": 0.0055267830850777135,
+      "jsd_duration": 0.005517297606534205,
+      "jsd_ioi": 0.010879364548274185,
+      "jsd_pedal": 0.16196566958739247
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 86,
+      "ib": 94,
+      "mean_jsd": 0.08120816616064934,
+      "jsd_velocity": 0.007222889986869716,
+      "jsd_duration": 0.019564355487931714,
+      "jsd_ioi": 0.031854920611480514,
+      "jsd_pedal": 0.26619049855631544
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 88,
+      "mean_jsd": 0.04197558649134334,
+      "jsd_velocity": 0.01915789852558753,
+      "jsd_duration": 0.008959141075235844,
+      "jsd_ioi": 0.010285227577078955,
+      "jsd_pedal": 0.12950007878747105
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 89,
+      "mean_jsd": 0.039669076783147975,
+      "jsd_velocity": 0.0022145472282659507,
+      "jsd_duration": 0.018468214733195563,
+      "jsd_ioi": 0.00805212529117344,
+      "jsd_pedal": 0.12994141987995694
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 90,
+      "mean_jsd": 0.035214944354728626,
+      "jsd_velocity": 0.010102319912340403,
+      "jsd_duration": 0.011954598974588712,
+      "jsd_ioi": 0.0040118939572341685,
+      "jsd_pedal": 0.11479096457475121
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 91,
+      "mean_jsd": 0.014844367099038785,
+      "jsd_velocity": 0.012485244733060563,
+      "jsd_duration": 0.012543374574656516,
+      "jsd_ioi": 0.006238253347509221,
+      "jsd_pedal": 0.02811059574092884
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 92,
+      "mean_jsd": 0.034584210384109665,
+      "jsd_velocity": 0.02295862909813984,
+      "jsd_duration": 0.006797858822626079,
+      "jsd_ioi": 0.007178815907619523,
+      "jsd_pedal": 0.10140153770805321
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 93,
+      "mean_jsd": 0.02584484413126182,
+      "jsd_velocity": 0.006353244046712696,
+      "jsd_duration": 0.02175881811929714,
+      "jsd_ioi": 0.0032025869647607868,
+      "jsd_pedal": 0.07206472739427665
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 87,
+      "ib": 94,
+      "mean_jsd": 0.04065076363709684,
+      "jsd_velocity": 0.005261867558589541,
+      "jsd_duration": 0.04310209988419703,
+      "jsd_ioi": 0.016217772448727446,
+      "jsd_pedal": 0.09802131465687333
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 89,
+      "mean_jsd": 0.015218820395645236,
+      "jsd_velocity": 0.015481814013300784,
+      "jsd_duration": 0.011971934479377049,
+      "jsd_ioi": 0.007183208028260665,
+      "jsd_pedal": 0.026238325061642448
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 90,
+      "mean_jsd": 0.015108226657409227,
+      "jsd_velocity": 0.010731896368190764,
+      "jsd_duration": 0.02200874650013412,
+      "jsd_ioi": 0.007739718164100127,
+      "jsd_pedal": 0.019952545597211897
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 91,
+      "mean_jsd": 0.02484506711773061,
+      "jsd_velocity": 0.015228912440794275,
+      "jsd_duration": 0.007895683774069498,
+      "jsd_ioi": 0.015004483327702604,
+      "jsd_pedal": 0.061251188928356064
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 92,
+      "mean_jsd": 0.01221677096058085,
+      "jsd_velocity": 0.010544806900885887,
+      "jsd_duration": 0.010384329284297052,
+      "jsd_ioi": 0.016340354311866655,
+      "jsd_pedal": 0.011597593345273799
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 93,
+      "mean_jsd": 0.01481876176099439,
+      "jsd_velocity": 0.013224312947500011,
+      "jsd_duration": 0.011775223584483886,
+      "jsd_ioi": 0.012172598396450603,
+      "jsd_pedal": 0.022102912115543064
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 88,
+      "ib": 94,
+      "mean_jsd": 0.0384601607463684,
+      "jsd_velocity": 0.03205962562961162,
+      "jsd_duration": 0.021635316183722022,
+      "jsd_ioi": 0.03558321698763973,
+      "jsd_pedal": 0.06456248418450022
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 89,
+      "ib": 90,
+      "mean_jsd": 0.017947326215154547,
+      "jsd_velocity": 0.008416309456897463,
+      "jsd_duration": 0.024092305834287883,
+      "jsd_ioi": 0.00475675459949889,
+      "jsd_pedal": 0.034523934969933945
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 89,
+      "ib": 91,
+      "mean_jsd": 0.02311433976206401,
+      "jsd_velocity": 0.013687344889784857,
+      "jsd_duration": 0.024441213585464264,
+      "jsd_ioi": 0.0057046795362087925,
+      "jsd_pedal": 0.048624121036798126
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 89,
+      "ib": 92,
+      "mean_jsd": 0.022281552034843465,
+      "jsd_velocity": 0.022497727772591795,
+      "jsd_duration": 0.013269108674595378,
+      "jsd_ioi": 0.016720200113757203,
+      "jsd_pedal": 0.03663917157842949
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 89,
+      "ib": 93,
+      "mean_jsd": 0.012379135196217299,
+      "jsd_velocity": 0.0040547435303362085,
+      "jsd_duration": 0.00943881085726007,
+      "jsd_ioi": 0.00528794319868384,
+      "jsd_pedal": 0.03073504319858908
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 89,
+      "ib": 94,
+      "mean_jsd": 0.027861759354622293,
+      "jsd_velocity": 0.008058091542296903,
+      "jsd_duration": 0.023349173511169403,
+      "jsd_ioi": 0.02402257553910486,
+      "jsd_pedal": 0.056017196825918006
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 90,
+      "ib": 91,
+      "mean_jsd": 0.021109261398183705,
+      "jsd_velocity": 0.005967906958872185,
+      "jsd_duration": 0.01824882338451595,
+      "jsd_ioi": 0.006584168932837302,
+      "jsd_pedal": 0.053636146316509384
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 90,
+      "ib": 92,
+      "mean_jsd": 0.010404062956941709,
+      "jsd_velocity": 0.009422122410584752,
+      "jsd_duration": 0.01071866740378136,
+      "jsd_ioi": 0.006607218841603157,
+      "jsd_pedal": 0.014868243171797564
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 90,
+      "ib": 93,
+      "mean_jsd": 0.01711158071981622,
+      "jsd_velocity": 0.011365787934563502,
+      "jsd_duration": 0.03244498457780556,
+      "jsd_ioi": 0.004326889386574792,
+      "jsd_pedal": 0.02030866098032102
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 90,
+      "ib": 94,
+      "mean_jsd": 0.051507868644499404,
+      "jsd_velocity": 0.014288088072468065,
+      "jsd_duration": 0.06690983722655622,
+      "jsd_ioi": 0.020529178942950012,
+      "jsd_pedal": 0.10430437033602333
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 91,
+      "ib": 92,
+      "mean_jsd": 0.01934022905496542,
+      "jsd_velocity": 0.006578702279743617,
+      "jsd_duration": 0.011718352315997785,
+      "jsd_ioi": 0.012287433466763788,
+      "jsd_pedal": 0.046776428157356505
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 91,
+      "ib": 93,
+      "mean_jsd": 0.016416473861486706,
+      "jsd_velocity": 0.021568733385588287,
+      "jsd_duration": 0.019720881314907974,
+      "jsd_ioi": 0.003038484995425738,
+      "jsd_pedal": 0.021337795750024823
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 91,
+      "ib": 94,
+      "mean_jsd": 0.028234845228298923,
+      "jsd_velocity": 0.013825304098232814,
+      "jsd_duration": 0.03664557081848996,
+      "jsd_ioi": 0.014374486117488698,
+      "jsd_pedal": 0.04809401987898422
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 92,
+      "ib": 93,
+      "mean_jsd": 0.016374501276065184,
+      "jsd_velocity": 0.028857281881343837,
+      "jsd_duration": 0.016425618183759334,
+      "jsd_ioi": 0.007920452032999382,
+      "jsd_pedal": 0.012294653006158176
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 92,
+      "ib": 94,
+      "mean_jsd": 0.03521137806718362,
+      "jsd_velocity": 0.029938929604495276,
+      "jsd_duration": 0.03395702836468097,
+      "jsd_ioi": 0.013355358359879796,
+      "jsd_pedal": 0.06359419593967847
+    },
+    {
+      "piece": "liszt/transcendental_etudes/5",
+      "ia": 93,
+      "ib": 94,
+      "mean_jsd": 0.02230702963166589,
+      "jsd_velocity": 0.014878084507797176,
+      "jsd_duration": 0.015670222217554486,
+      "jsd_ioi": 0.012514184093553352,
+      "jsd_pedal": 0.04616562770775854
+    },
+    {
+      "piece": "mozart/piano_sonatas/12-2",
+      "ia": 95,
+      "ib": 96,
+      "mean_jsd": 0.027966472178231276,
+      "jsd_velocity": 0.026162335050707343,
+      "jsd_duration": 0.054813648124799774,
+      "jsd_ioi": 0.012438465123365515,
+      "jsd_pedal": 0.018451440414052472
+    },
+    {
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "ia": 97,
+      "ib": 98,
+      "mean_jsd": 0.030579622107966515,
+      "jsd_velocity": 0.04978995247490083,
+      "jsd_duration": 0.031215455360734667,
+      "jsd_ioi": 0.012805165076784896,
+      "jsd_pedal": 0.028507915519445662
+    },
+    {
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "ia": 97,
+      "ib": 99,
+      "mean_jsd": 0.024010664022195358,
+      "jsd_velocity": 0.012110196093848044,
+      "jsd_duration": 0.02363681444815748,
+      "jsd_ioi": 0.03116228708721571,
+      "jsd_pedal": 0.029133358459560187
+    },
+    {
+      "piece": "rachmaninoff/preludes_op_23/4",
+      "ia": 98,
+      "ib": 99,
+      "mean_jsd": 0.02978824578610434,
+      "jsd_velocity": 0.08041980851067382,
+      "jsd_duration": 0.01146775577453758,
+      "jsd_ioi": 0.014854297493328828,
+      "jsd_pedal": 0.012411121365877135
+    },
+    {
+      "piece": "schumann/kreisleriana/1",
+      "ia": 100,
+      "ib": 101,
+      "mean_jsd": 0.04389562058046197,
+      "jsd_velocity": 0.028090299384593106,
+      "jsd_duration": 0.010211795198510893,
+      "jsd_ioi": 0.019231712903491308,
+      "jsd_pedal": 0.1180486748352526
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 103,
+      "mean_jsd": 0.10481921446853827,
+      "jsd_velocity": 0.015082064118696375,
+      "jsd_duration": 0.03682997979862917,
+      "jsd_ioi": 0.0035534874255427635,
+      "jsd_pedal": 0.3638113265312848
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 104,
+      "mean_jsd": 0.049815749311613644,
+      "jsd_velocity": 0.028643159046688623,
+      "jsd_duration": 0.01542399204409101,
+      "jsd_ioi": 0.004072826101184661,
+      "jsd_pedal": 0.1511230200544903
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 105,
+      "mean_jsd": 0.06486199419057968,
+      "jsd_velocity": 0.017981017844102068,
+      "jsd_duration": 0.010929366167590266,
+      "jsd_ioi": 0.0016417437421780263,
+      "jsd_pedal": 0.2288958490084484
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 106,
+      "mean_jsd": 0.05961165243584952,
+      "jsd_velocity": 0.011486081558313795,
+      "jsd_duration": 0.012081291611026362,
+      "jsd_ioi": 0.004670887193194843,
+      "jsd_pedal": 0.21020834938086308
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 107,
+      "mean_jsd": 0.07711689574119951,
+      "jsd_velocity": 0.006556621470826278,
+      "jsd_duration": 0.018846256896500435,
+      "jsd_ioi": 0.003311725844519671,
+      "jsd_pedal": 0.27975297875295163
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 102,
+      "ib": 108,
+      "mean_jsd": 0.1089188089481667,
+      "jsd_velocity": 0.00825506867797718,
+      "jsd_duration": 0.010774829759849123,
+      "jsd_ioi": 0.002334011132885694,
+      "jsd_pedal": 0.4143113262219548
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 103,
+      "ib": 104,
+      "mean_jsd": 0.03159760138206781,
+      "jsd_velocity": 0.005674925415064008,
+      "jsd_duration": 0.04275507685636007,
+      "jsd_ioi": 0.005230778356542244,
+      "jsd_pedal": 0.07272962490030493
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 103,
+      "ib": 105,
+      "mean_jsd": 0.022202003107219023,
+      "jsd_velocity": 0.0042613511953799345,
+      "jsd_duration": 0.037202343135717075,
+      "jsd_ioi": 0.004104847557143937,
+      "jsd_pedal": 0.04323947054063514
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 103,
+      "ib": 106,
+      "mean_jsd": 0.020173640316569347,
+      "jsd_velocity": 0.004653539877411735,
+      "jsd_duration": 0.021916619743758997,
+      "jsd_ioi": 0.006500190705016213,
+      "jsd_pedal": 0.04762421094009045
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 103,
+      "ib": 107,
+      "mean_jsd": 0.017427040925318056,
+      "jsd_velocity": 0.017665541406889487,
+      "jsd_duration": 0.00814476638392014,
+      "jsd_ioi": 0.0028305021589191204,
+      "jsd_pedal": 0.04106735375154348
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 103,
+      "ib": 108,
+      "mean_jsd": 0.007992876507195079,
+      "jsd_velocity": 0.007369291066584572,
+      "jsd_duration": 0.010761955859851707,
+      "jsd_ioi": 0.0014379275643002002,
+      "jsd_pedal": 0.012402331538043838
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 104,
+      "ib": 105,
+      "mean_jsd": 0.005960898437781059,
+      "jsd_velocity": 0.004253172601368854,
+      "jsd_duration": 0.002171355331026829,
+      "jsd_ioi": 0.0032315696364664352,
+      "jsd_pedal": 0.014187496182262116
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 104,
+      "ib": 106,
+      "mean_jsd": 0.019552316385620064,
+      "jsd_velocity": 0.012804701608084076,
+      "jsd_duration": 0.03108770174719525,
+      "jsd_ioi": 0.004456285207477298,
+      "jsd_pedal": 0.029860576979723635
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 104,
+      "ib": 107,
+      "mean_jsd": 0.025491920170353524,
+      "jsd_velocity": 0.031772709866664625,
+      "jsd_duration": 0.02503568577882187,
+      "jsd_ioi": 0.003537704318061758,
+      "jsd_pedal": 0.04162158071786585
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 104,
+      "ib": 108,
+      "mean_jsd": 0.03216429561061667,
+      "jsd_velocity": 0.01604428320760776,
+      "jsd_duration": 0.01811324225679877,
+      "jsd_ioi": 0.004871112960082165,
+      "jsd_pedal": 0.08962854401797798
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 105,
+      "ib": 106,
+      "mean_jsd": 0.0205475325505783,
+      "jsd_velocity": 0.00757543573795413,
+      "jsd_duration": 0.025193970051842953,
+      "jsd_ioi": 0.005908400683365008,
+      "jsd_pedal": 0.043512323729151106
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 105,
+      "ib": 107,
+      "mean_jsd": 0.018743125943461666,
+      "jsd_velocity": 0.024649746332678732,
+      "jsd_duration": 0.02128477380141057,
+      "jsd_ioi": 0.004247055539559496,
+      "jsd_pedal": 0.024790928100197864
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 105,
+      "ib": 108,
+      "mean_jsd": 0.01884388606481642,
+      "jsd_velocity": 0.013241642641913826,
+      "jsd_duration": 0.013616078933853349,
+      "jsd_ioi": 0.0033096250948231676,
+      "jsd_pedal": 0.04520819758867534
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 106,
+      "ib": 107,
+      "mean_jsd": 0.018273007987828625,
+      "jsd_velocity": 0.013235347120637609,
+      "jsd_duration": 0.011863595059636418,
+      "jsd_ioi": 0.005237105974107637,
+      "jsd_pedal": 0.042755983796932844
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 106,
+      "ib": 108,
+      "mean_jsd": 0.026088440415161392,
+      "jsd_velocity": 0.007513283565843955,
+      "jsd_duration": 0.008857796662146296,
+      "jsd_ioi": 0.005612392354264832,
+      "jsd_pedal": 0.08237028907839049
+    },
+    {
+      "piece": "scriabin/sonatas/5",
+      "ia": 107,
+      "ib": 108,
+      "mean_jsd": 0.013079053070577272,
+      "jsd_velocity": 0.004834819752544927,
+      "jsd_duration": 0.0021632115688187833,
+      "jsd_ioi": 0.0022876551732362296,
+      "jsd_pedal": 0.04303052578770915
+    }
+  ]
+}

@@ -2,13 +2,57 @@
 
 A score to performance model for solo piano, and the benchmark used to score it. You give it the notes of a score, as MIDI or MusicXML, and it writes back the performance: onset, offset, velocity and sustain pedal for every note, under an emotion condition (valence, arousal, tension) and an optional text condition. The model is a conditional flow-matching transformer with 1,328,837 parameters. It runs on CPU in seconds. Alongside it sits a seven-test benchmark that scores a symbolic performance against human performances, a human mistake channel that adds wrong notes, wrong octaves and timing slips at human rates, an affect-state variant that was built and is not recommended, and a self-evolution loop that was tested and did not work. Those negatives are part of the contribution. Every number below comes from a checkpoint on a frozen, piece-level (n)ASAP test split, at a stated cfg scale and seed, and every raw result file is in `outputs/`.
 
+
+## Correction and continuation, 2026-12-13
+
+The original published human floors were weighted incorrectly. Equal-pair weighting counts every human-human pair once, so pieces with more performances dominate quadratically, while the model metric is a plain per-performance mean. The matched leave-one-performance-out floor is the right comparison: each performance is compared with the other performances of the same piece, then averaged per performance. Both weightings are shown here because the older weighting is already public.
+
+| Metric | old equal-pair floor | matched leave-one-out floor | change |
+| --- | ---: | ---: | ---: |
+| Mean expressive JSD | 0.0483 | **0.0591** | **+0.0107 upward** |
+| Velocity JSD | 0.0221 | **0.0318** | **+0.0097 upward** |
+| Duration JSD | 0.0248 | **0.0400** | **+0.0152 upward** |
+| IOI JSD | 0.0196 | **0.0332** | **+0.0136 upward** |
+| Pooled pedal JSD | 0.1268 | **0.1313** | **+0.0044 upward** |
+
+The published 0.0499 floor is superseded. The old-weighting column above is the recomputed equal-pair value on the currently aligned corpus; the already-public card value was 0.0499. The published backbone's 0.1111 mean JSD is **1.88x** the corrected floor, not about 2.2x.
+
+The published explanation that pedal error came from mixing continuous half-pedal Disklavier capture with binary switch capture is falsified by measurement. Among active captures there are **zero strict endpoint-only binary performances** in both ASAP (1020 active) and MAESTRO (1250 active). Using a lenient binary-like dwell-ratio diagnostic, 1002/1020 ASAP and 1214/1250 MAESTRO active performances are continuous. Low-cardinality files are zero-pedal or absent-pedal files, not switch-pedal files. Sensor depth range mismatch is real but small: 31/1020 active ASAP performances (3.04%) and 15/1250 active MAESTRO performances (1.20%) never reach CC64 127.
+
+Pedal is now modeled as explicit segments with start beat, length, and depth, rather than only as a smoothed per-note scalar. Frozen ASAP test, validation-selected decode, checkpoint `stage3_pedal_segment_head_v1.pt` SHA256 `e95777b234c86a69c6bfe2fd2afafb0e1188691f80377c86e5d0890a40d82110`, script `scripts/24_evaluate_pedal_segment_test.py`:
+
+| Metric | published interval head | explicit segments | matched human floor | absolute old gate | relative gate reading |
+| --- | ---: | ---: | ---: | --- | --- |
+| Active-only depth JSD | 0.2507 | **0.1745** | 0.1426 | ≤0.16: misses by **0.0145** | **1.22x, passes a 1.25x rule** |
+| Dwell-duration JSD | 0.4335 | **0.2496** | 0.2394 | ≤0.26: **passes** | **1.04x, passes** |
+| Interval IoU | 0.6218 | **0.6558** | 0.6744 | ≥0.55: **passes** | **97.2% of floor, passes** |
+| Start/end boundary error | 1.6436 / 1.6344 | **0.9620 / 0.9779** | 1.0466 / 1.0593 | — | better than floor |
+
+All three primary metrics strictly improve over the published head. The absolute 0.16 depth gate was written before the floor-weighting error was known, so both columns stay visible.
+
+Depth is not merely performer-style variance. Comparing each human and the explicit-segment model to the piece-level average human depth distribution gives human-to-piece-mean **0.1749** versus model-to-piece-mean **0.2952**. The model mean sits at the 95th percentile of the per-piece human spread on average and inside the widest human in only 5/22 multi-human pieces. Real depth error remains.
+
+A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters, fp16 with GradScaler on a Tesla T4, zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is regenerable from that script and can be released through HuggingFace after approval.
+
+| Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | 1.33M baseline | 14.09M scale | delta |
+| --- | ---: | ---: | ---: |
+| Mean expressive JSD | 0.1085 | **0.1003** | **−0.0081** |
+| Velocity JSD | 0.0427 | 0.0468 | +0.0041, worse |
+| Duration JSD | 0.0989 | 0.1018 | +0.0028, worse |
+| IOI JSD | 0.0961 | **0.0895** | **−0.0067** |
+| Pedal JSD | 0.1960 | **0.1632** | **−0.0328** |
+| Matched velocity r | 0.2436 | **0.2969** | **+0.0533** |
+| Active-depth JSD, secondary | 0.1662 | **0.1446** | **−0.0216** |
+
+Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and pedal/depth move too. It is not a complete solution: velocity and duration JSD slightly worsen, and scaled depth is still outside the piece-level human spread in half the multi-human pieces. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
+
 ## Headline numbers
 
-Human floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499, velocity MAE 10.37, matched velocity r 0.6525. The model below is `checkpoints/stage2_cfm_v2.pt` at cfg 1.60, source token 0.
+Original publication floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499 under the superseded equal-pair weighting, velocity MAE 10.37, matched velocity r 0.6525. The corrected matched floor is 0.0591, shown above. The table below preserves the original baseline rows; the model is `checkpoints/stage2_cfm_v2.pt` at cfg 1.60, source token 0.
 
 | What | Value | Note |
 | --- | --- | --- |
-| Mean expressive JSD | 0.1111 | passes the 0.119 gate, human 0.0499 |
+| Mean expressive JSD | 0.1111 | passes the 0.119 gate, human 0.0499 equal-pair / 0.0591 matched |
 | Duration JSD | 0.1017 | was 0.2381 before the duration fix, human 0.0320 |
 | Velocity JSD | 0.0408 | human 0.0263 |
 | IOI JSD | 0.096 | |
@@ -46,15 +90,15 @@ src/piano_perf/     models (stage 1 to 5), midi_io, evaluation, emotion, dataset
 scripts/            25 pipeline scripts, numbered in run order
 harness/            the 7-test benchmark, the frozen split, the blind A/B app and generator
 outputs/            measured result JSONs from every pass, including the closing pass
-checkpoints/        stage2_cfm_v2.pt (6.6 MB) and stage3_pedal_interval_head.pt (2.5 MB)
+checkpoints/        stage2_cfm_v2.pt (6.6 MB), stage3_pedal_interval_head.pt (2.5 MB), stage3_pedal_segment_head_v1.pt (2.5 MB)
 data/processed/     dataset audit JSONs, no raw corpora
 infer.py            score in, performance out
 qualia.py           display shim, see Reproduce
 ```
 
-The other 20 checkpoints from the original run are not here. Each is regenerable from the numbered scripts, and the set is on HuggingFace next to the paper model. The two included here are the one that produced the published numbers and the pedal interval head, so the paper's results can be re-scored without retraining.
+The other 20 checkpoints from the original run are not here. Each is regenerable from the numbered scripts, and the set is on HuggingFace next to the paper model. The included files are the backbone that produced the published numbers, the original pedal interval head, and the corrected explicit pedal segment head, so the paper's results and the correction can be re-scored without retraining.
 
-`checkpoints/stage2_cfm_v2.pt` is the paper's model, `sha256` `355f18f90e5b464b0...`. `checkpoints/stage3_pedal_interval_head.pt` is the pedal interval head, `sha256` `08a7118ae97aa727...`. Both full hashes are in `checkpoints/SHA256SUMS.txt`, which is what a clone should check against.
+`checkpoints/stage2_cfm_v2.pt` is the paper's backbone, `sha256` `355f18f90e5b464b0...`. `checkpoints/stage3_pedal_interval_head.pt` is the original pedal interval head, `sha256` `08a7118ae97aa727...`. `checkpoints/stage3_pedal_segment_head_v1.pt` is the explicit segment pedal head, `sha256` `e95777b234c86a...`. Full hashes are in `checkpoints/SHA256SUMS.txt`, which is what a clone should check against.
 
 ## The benchmark
 
@@ -82,13 +126,13 @@ Pre-rendered takes with the inputs behind each one: [zeyadhost-piano-performer.s
 
 ## Limits
 
-- **Pedal is unsolved.** Pedal JSD 0.2052 against a human 0.1155, on a 0.16 gate. Two recording types overlap in the training data, continuous half-pedalling Disklavier sensors and binary switch captures, and a Gaussian flow cannot represent a bimodal on/off control. Separate the capture types before trying another sampler. The pedal interval head reaches IoU 0.6303, which is a partial fix, not a solution.
+- **Pedal is improved but not solved.** The capture-mixing explanation originally printed here is falsified: active ASAP and MAESTRO captures contain no strict endpoint-only binary pedal performances. The explicit segment head improves active-depth JSD 0.2507→0.1745, dwell JSD 0.4335→0.2496, and IoU 0.6218→0.6558, with matched floors 0.1426, 0.2394 and 0.6744. Depth still misses the old absolute 0.16 gate by 0.0145 and remains outside the piece-level human spread.
 - **Emotion reduces to loudness and tempo.** After normalising every take to the same mean velocity and tempo, 4Q accuracy drops from 0.4952 to 0.3125, near chance. The condition mostly moves global dynamics and speed. Making emotion mean more needs phrase-level supervision, and EMOPIA quadrants are the only labelled data that exists.
 - **Stage 3 affect is not recommended.** It buys a performer ID of 0.410 at a cost of 9.45 points of note fidelity. Freezing the backbone removes the cost and removes the effect as well, performer ID falls to 0.180 against 0.10 chance. Keep it out of the model.
 - **Stage 5 self-evolution is a negative result.** With a 1,100-sample mistake log, a Bradley-Terry critic at 0.6939 held-out accuracy and rank-8 LoRA, the composite score fell every round, 0.7699 to 0.7618. Rejection-based self evolution does not work at this scale.
 - **Zero listeners.** The blind A/B study is built and verified, with 4 human-control pairs inside it, but nobody has listened yet. 0 of 30.
 - **Distribution is not intent.** The model matches the marginal distribution of a human performance at JSD 0.1111 while reaching only r 0.48 on per-note velocity under a deterministic decode, against 0.65 for two humans. Distributional similarity and musical intent are different things.
-- **Small model, small data.** 741k to 1.33M parameters across stages, 555 training performances. Data scaling saturated at three corpora. The next real gain needs a larger model on real MIDI capture only, which is a GPU conversation this project did not have.
+- **Small model, small data.** 741k to 1.33M parameters across the original stages, 555 training performances. Data scaling saturated at three corpora. A controlled 14.09M scale-up on the same real-capture pool improves mean JSD, matched velocity correlation, pedal and depth, but velocity correlation remains 0.5309 mean-ODE against human 0.6525 and depth is not solved.
 
 ## Reproduce
 

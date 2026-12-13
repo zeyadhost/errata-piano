@@ -1,0 +1,11 @@
+{
+  "script": "scripts/34_human_floor_weighting.py",
+  "split": "harness/asap_split_v1.json frozen ASAP test",
+  "weighting": "leave-one-performance-out human pairs, averaged per performance to match metric row weighting",
+  "summary": {
+    "active_depth_jsd_mean": 0.14260342239029744,
+    "dwell_jsd_mean": 0.23939357439974512,
+    "pedal_interval_iou_mean": 0.6743507170550394
+  },
+  "rows_file": "outputs/human_floor_loo_rows.json"
+}
