@@ -48,6 +48,22 @@ A single controlled capacity test was also run: same real-capture pool, frozen s
 
 The raw-backbone pedal gate reading is mixed rather than uniformly solved: active depth 0.1446 is **1.01x** the matched floor 0.1426 and passes the old absolute ≤0.16 gate as a marginal depth-distribution comparison only; dwell 0.2849 is **1.19x** the floor 0.2394 but misses the old absolute ≤0.26 gate by 0.0249; interval IoU 0.6217 is **92.2%** of the floor 0.6744 and passes the old absolute ≥0.55 gate. These raw continuous-output rows are not a replacement for the better explicit-segment head above, and the marginal depth row must not be read as human-like depth control. Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and the marginal pedal/depth rows move too. Depth spread improved from the 77.7th to the 68.8th percentile but the model still sits inside the widest human in only 11 of 22 pieces: scaling helps, it does not solve piece-level depth structure. Velocity and duration JSD also slightly worsen. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
 
+## What didn't work: 109M
+
+A short controlled programme then tried 109,042,949-parameter variants on the same frozen split and metric scripts. Row A changed capacity only; row B kept that capacity and added an endpoint batch 1D sliced-Wasserstein marginal term on velocity and duration at λ=0.10.
+
+| Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | Errata-14M | row A capacity109 | row B distloss109 |
+| --- | ---: | ---: | ---: |
+| Mean expressive JSD | **0.1003** | 0.1649 | 0.1659 |
+| Velocity JSD | **0.0468** | 0.0688 | 0.0553 |
+| Duration JSD | **0.1018** | 0.1760 | 0.1785 |
+| IOI JSD | **0.0895** | 0.1729 | 0.1877 |
+| Pedal JSD | **0.1632** | 0.2417 | 0.2420 |
+| Matched velocity r, stochastic | **0.2969** | 0.0474 | 0.0024 |
+| Matched velocity r, mean ODE | **0.5309** | 0.1328 | 0.0611 |
+
+Capacity alone at 109M never optimized under the inherited 14M recipe: validation turned at epoch 1 for row A and epoch 7 for row B, against 0.71467 validation CFM for the 14M run. The sliced-Wasserstein term did move the velocity marginal in the intended direction at λ=0.10, but inside a run too broken to count as an improvement. **Errata-14M remains the best published size.** Full curves, checkpoint hashes, seed variance, and the failure reading are in `outputs/quality109_controlled_report.md`.
+
 ## Headline numbers
 
 Original publication floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499 under the superseded equal-pair weighting, velocity MAE 10.37, matched velocity r 0.6525. The corrected matched floor is 0.0591, shown above. The table below preserves the original baseline rows; the model is `checkpoints/errata-1.3m.pt` at cfg 1.60, source token 0.
@@ -86,6 +102,8 @@ python infer.py --score score.mid --out performance.mid --quadrant 2
 ```
 
 Torch CPU is enough for inference. No GPU is needed at any point in this repo. `infer.py` reads a score MIDI or MusicXML and writes a performance MIDI with CC64 pedal. `--quadrant` picks an EMOPIA mood: 0 joyful, 1 stormy, 2 melancholic, 3 calm. Without it, the valence, arousal and tension sliders default to 0. `--sigma0 0.0` gives the deterministic mean ODE, which is the decode behind the 0.4801 velocity correlation. `--text "hushed and hesitant"` adds the text condition and pulls in `sentence-transformers`.
+
+A fixed listening pack is indexed in `outputs/listening-pack/index.md`: twelve MP3s and twelve performance MIDIs for three frozen-test excerpts, comparing Errata-1.3M and Errata-14M at seeds 42 and 7 with identical Salamander rendering and loudness normalization.
 
 ## Repository layout
 
