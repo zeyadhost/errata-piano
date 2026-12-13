@@ -140,11 +140,11 @@ Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 
 
 ## Model card
 
-The HuggingFace model repository target is [zeyadhost/errata-piano](https://huggingface.co/zeyadhost/errata-piano). It holds the weights, the normaliser, the imperfection parameters and the architecture config. `errata-14m.pt` is Errata-14M, the best-scoring 14,092,037-parameter model; `errata-1.3m.pt` is Errata-1.3M, the CPU-sized 1,328,837-parameter model. Short version for Errata-1.3M: `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
+The HuggingFace weights are split by size: [zeyadhost/errata-1.3m](https://huggingface.co/zeyadhost/errata-1.3m) holds `errata-1.3m.pt` and `pedal_interval_head.pt`, and [zeyadhost/errata-14m](https://huggingface.co/zeyadhost/errata-14m) holds `errata-14m.pt`. `errata-14m.pt` is Errata-14M, the best-scoring 14,092,037-parameter model; `errata-1.3m.pt` is Errata-1.3M, the CPU-sized 1,328,837-parameter model. Their configs differ: Errata-14M uses `d_model` 384, 6 heads, 6 transformer blocks and feed-forward width 960; Errata-1.3M uses `d_model` 160, 4 heads, 3 transformer blocks and feed-forward width 384. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The model weights are MIT; the training datasets keep their own terms and most forbid commercial use.
 
 ## Demo
 
-Pre-rendered takes with the inputs behind each one: [zeyadhost-piano-performer.static.hf.space](https://zeyadhost-piano-performer.static.hf.space/). The page is static, so it plays the three fixed takes rather than running your own score. For your own score, use `infer.py` above.
+Pre-rendered takes with the inputs behind each one: [zeyadhost-errata-demo.static.hf.space](https://zeyadhost-errata-demo.static.hf.space/). The page is static, so it plays the three fixed takes rather than running your own score. For your own score, use `infer.py` above.
 
 ## Limits
 
@@ -194,4 +194,4 @@ To re-score the published checkpoint without retraining, run `python infer.py` o
 
 ## Licences
 
-The code in this repository is MIT, see `LICENSE`. The datasets are not redistributed here and keep their own licences: ASAP, MAESTRO, PianoCoRe and EMOPIA each carry their own terms and most forbid commercial use. Train on them only under those terms. The published checkpoints inherit the licence on the HuggingFace model page.
+The code in this repository is MIT, see `LICENSE`. The published model weights are also MIT, matching `LICENSE`, `CITATION.cff` and both HuggingFace model cards. The datasets are not redistributed here and keep their own licences: ASAP, MAESTRO, PianoCoRe and EMOPIA each carry their own terms and most forbid commercial use. Train on them only under those terms.
