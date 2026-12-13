@@ -1,0 +1,55 @@
+{
+  "stage": "stage4_imperfection_v2",
+  "checkpoint": "checkpoints/stage4_imperfection_v2.pt",
+  "checkpoint_sha256": "93ec174fb690aa9f",
+  "never_minimized_in_loss": true,
+  "wrong_octave_before_pct": 2.06,
+  "wrong_octave_after_pct": 0.37,
+  "human_test_wrong_octave_pct": 0.44,
+  "type_mix_jsd": 0.0077,
+  "model_type_mix": {
+    "wrong_note": 0.0476,
+    "wrong_octave": 0.0037,
+    "missed_note": 0.3745,
+    "extra_note": 0.3919,
+    "timing_slip": 0.1101,
+    "dynamic_slip": 0.0477,
+    "pedal_blur": 0.0246
+  },
+  "human_test_type_mix": {
+    "wrong_note": 0.0478,
+    "wrong_octave": 0.0044,
+    "missed_note": 0.3679,
+    "extra_note": 0.3196,
+    "timing_slip": 0.1602,
+    "dynamic_slip": 0.0655,
+    "pedal_blur": 0.0345
+  },
+  "model_error_rate_median": 6.465,
+  "model_error_rate_pct_in_human": 43.1,
+  "human_error_rate_p05_p95": [
+    2.696,
+    23.032
+  ],
+  "pct_pieces_in_human_rate_band": 100.0,
+  "model_recovery_beats_median": 0.339,
+  "model_recovery_beats_pct_in_human": 62.3,
+  "human_recovery_beats_p05_p95": [
+    0.051,
+    1.698
+  ],
+  "hard_to_easy_ratio": 2.16,
+  "spearman_difficulty": 0.0737,
+  "score_fidelity_copy": 0.9568,
+  "note_count_delta_median": 2.0,
+  "note_count_delta_iqr": 19.0,
+  "vel_mae": 15.427,
+  "jsd_velocity": 0.0389,
+  "jsd_duration": 0.1054,
+  "jsd_ioi": 0.0944,
+  "jsd_pedal": 0.2062,
+  "mean_jsd": 0.1112,
+  "model_jsd_pct_in_human": 87.7,
+  "wall_clock_sec": 169.7,
+  "human_recovery_beats_median": 0.253
+}

@@ -1,0 +1,74 @@
+{
+  "wall_clock_sec": 632.39,
+  "gpu_hours": 0.0,
+  "seed": 42,
+  "quantization_settings": {
+    "grid_beats": 0.25,
+    "min_dur_beats": 0.25,
+    "tie_merge_gap_beats": 0.05,
+    "beat_tracker": "pretty_midi.get_beats() with 120 BPM fallback when <4 beats detected",
+    "window_len": 128
+  },
+  "maestro_quantization_stats": {
+    "notes_before": 4402542,
+    "notes_after": 4379454,
+    "notes_quant_shifted": 3712778,
+    "notes_tie_merged": 23088
+  },
+  "train_pool": {
+    "asap_train_performances": 555,
+    "asap_train_pieces": 121,
+    "asap_train_windows": 4415,
+    "maestro_performances": 822,
+    "maestro_pieces": 596,
+    "maestro_hours": 125.99,
+    "maestro_windows": 3286,
+    "maestro_excluded_test_overlap": 332,
+    "maestro_excluded_val_overlap": 122,
+    "pianocore_performances": 7300,
+    "pianocore_pieces": 679,
+    "pianocore_hours": 478.28,
+    "pianocore_windows": 21855,
+    "pianocore_excluded_test_overlap": 9021,
+    "pianocore_excluded_val_overlap": 4787,
+    "total_train_performances": 8677,
+    "total_train_pieces": 1396,
+    "total_train_windows": 29556,
+    "passes_8k_gate": true
+  },
+  "asap_eval_splits": {
+    "val_performances": 154,
+    "val_pieces": 25,
+    "test_performances": 109,
+    "test_pieces": 26
+  },
+  "emotion_leakage_audit": {
+    "old_step0_heuristic_circularity_diagnosis": "Step-0 R^2=0.9598 was definitional circularity (Ridge regressing tanh(linear(perf_feats)) on perf_feats). It stays artificially high under piece, composer, and dataset splits for synthetic pseudo-labels, but drops sharply when evaluated against real human-annotated EMOPIA 4-quadrant ground truth.",
+    "heuristic_piece_split_4q_acc": 0.9054,
+    "heuristic_piece_split_vat_r2": 0.9648,
+    "heuristic_composer_split_4q_acc": 0.8908,
+    "heuristic_composer_split_vat_r2": 0.95,
+    "heuristic_maestro_to_pianocore_4q_acc": 0.7041,
+    "heuristic_maestro_to_pianocore_vat_r2": 0.9025,
+    "heuristic_pianocore_to_maestro_4q_acc": 0.753,
+    "heuristic_pianocore_to_maestro_vat_r2": 0.9457,
+    "heuristic_formula_vs_real_emopia_human_4q_acc": 0.487,
+    "heuristic_clf_vs_real_emopia_human_4q_acc": 0.436,
+    "emopia_song_split_counts": {
+      "n_songs_train": 271,
+      "n_songs_val": 58,
+      "n_songs_test": 58,
+      "n_clips_train": 755,
+      "n_clips_val": 148,
+      "n_clips_test": 175,
+      "n_train_windows": 1290,
+      "n_val_windows": 249
+    },
+    "real_emopia_perf_only_clf_val_acc": 0.5811,
+    "real_emopia_perf_only_clf_test_acc": 0.56,
+    "real_emopia_perf_only_clf_test_macro_f1": 0.5604,
+    "real_emopia_full_clf_val_acc": 0.6081,
+    "real_emopia_full_clf_test_acc": 0.6,
+    "real_emopia_full_clf_test_macro_f1": 0.597
+  }
+}

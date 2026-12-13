@@ -1,0 +1,131 @@
+# piano-performer
+
+A score to performance model for solo piano, and the benchmark used to score it. You give it the notes of a score, as MIDI or MusicXML, and it writes back the performance: onset, offset, velocity and sustain pedal for every note, under an emotion condition (valence, arousal, tension) and an optional text condition. The model is a conditional flow-matching transformer with 1,328,837 parameters. It runs on CPU in seconds. Alongside it sits a seven-test benchmark that scores a symbolic performance against human performances, a human mistake channel that adds wrong notes, wrong octaves and timing slips at human rates, an affect-state variant that was built and is not recommended, and a self-evolution loop that was tested and did not work. Those negatives are part of the contribution. Every number below comes from a checkpoint on a frozen, piece-level (n)ASAP test split, at a stated cfg scale and seed, and every raw result file is in `outputs/`.
+
+## Headline numbers
+
+Human floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499, velocity MAE 10.37, matched velocity r 0.6525. The model below is `checkpoints/stage2_cfm_v2.pt` at cfg 1.60, source token 0.
+
+| What | Value | Note |
+| --- | --- | --- |
+| Mean expressive JSD | 0.1111 | passes the 0.119 gate, human 0.0499 |
+| Duration JSD | 0.1017 | was 0.2381 before the duration fix, human 0.0320 |
+| Velocity JSD | 0.0408 | human 0.0263 |
+| IOI JSD | 0.096 | |
+| Pedal JSD | 0.2052 | misses the 0.16 gate, human 0.1155, unsolved |
+| Pedal interval IoU | 0.6303 | passes the 0.50 gate, human ceiling 0.7525 |
+| Pedal boundary error | 1.63 and 1.61 beats | cut 32 percent from 2.39 |
+| Matched velocity r, stochastic decode | 0.2398 | above the 0.15 floor |
+| Matched velocity r, mean ODE decode | 0.4801 | human 0.6525 |
+| Velocity contour direction, mean ODE | 72.8 percent | human 69.5 |
+| Emotion 4Q accuracy, conditioned | 0.4952 | chance 0.2644 |
+| Emotion 4Q accuracy, after loudness and tempo normalisation | 0.3125 | near chance |
+| Error rate | 6.47 per 100 notes | 43rd human percentile |
+| Error type-mix JSD | 0.0077 | 7 Morsi-2024 error types |
+| Wrong octave | 0.37 percent | human 0.44 |
+| Error recovery | 0.339 beats | 62nd human percentile |
+| Difficulty ratio, hard over easy | 2.16x | |
+| Data scaling, ASAP then plus MAESTRO then plus PianoCoRe | 0.1102, 0.1118, 0.1130 | saturated |
+| GPU spend | $0.00 of a $4.00 budget | trained on 4 CPU vCPU |
+| Blind A/B listeners | 0 of 30 | study built, not yet run |
+
+## Install and run
+
+```bash
+python -m venv .venv && . .venv/bin/activate && pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python infer.py --score score.mid --out performance.mid --quadrant 2
+```
+
+Torch CPU is enough for inference. No GPU is needed at any point in this repo. `infer.py` reads a score MIDI or MusicXML and writes a performance MIDI with CC64 pedal. `--quadrant` picks an EMOPIA mood: 0 joyful, 1 stormy, 2 melancholic, 3 calm. Without it, the valence, arousal and tension sliders default to 0. `--sigma0 0.0` gives the deterministic mean ODE, which is the decode behind the 0.4801 velocity correlation. `--text "hushed and hesitant"` adds the text condition and pulls in `sentence-transformers`.
+
+## Repository layout
+
+```
+src/piano_perf/     models (stage 1 to 5), midi_io, evaluation, emotion, datasets, config
+scripts/            25 pipeline scripts, numbered in run order
+harness/            the 7-test benchmark, the frozen split, the blind A/B app and generator
+outputs/            measured result JSONs from every pass, including the closing pass
+checkpoints/        stage2_cfm_v2.pt (6.6 MB) and stage3_pedal_interval_head.pt (2.5 MB)
+data/processed/     dataset audit JSONs, no raw corpora
+infer.py            score in, performance out
+qualia.py           display shim, see Reproduce
+```
+
+The other 20 checkpoints from the original run are not here. Each is regenerable from the numbered scripts, and the set is on HuggingFace next to the paper model. The two included here are the one that produced the published numbers and the pedal interval head, so the paper's results can be re-scored without retraining.
+
+`checkpoints/stage2_cfm_v2.pt` is the paper's model, `sha256` `355f18f90e5b464b0...`. `checkpoints/stage3_pedal_interval_head.pt` is the pedal interval head, `sha256` `08a7118ae97aa727...`. Both full hashes are in `checkpoints/SHA256SUMS.txt`, which is what a clone should check against.
+
+## The benchmark
+
+Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 834 performances, 122 train, 25 validation, 27 test, with zero test piece in train, validation, MAESTRO or PianoCoRe. The split is `harness/asap_split_v1.json`, SHA256 `738e0d811e80b3b3...`, and `harness/test_invariants.py` checks the zero-leakage invariant.
+
+| Test | What it measures |
+| --- | --- |
+| `score_fidelity` | Whether the model reads MusicXML and MIDI scores, and lands the right notes: score-anchored note F1, median and p90 beat error, same-hand inter-onset error, onset error in milliseconds. |
+| `expressive_distance` | How far the performance sits from human performances: velocity MAE, beat timing error, 20-bin JSD per expressive dimension, and interval agreement, for stages 1 to 5 against the human floor. |
+| `blind_ab` | Whether a listener can tell the model from a human. Forced-choice web form, 12 model-versus-human pairs plus 4 blinded human-control pairs that must read near 50 percent, 30 unique listeners minimum. |
+| `emotion_controllability` | Whether the emotion condition changes the performance in the intended direction, scored by a song-split EMOPIA quadrant classifier, including the ablation that holds the score, seed and checkpoint fixed and moves only the condition. |
+| `personality_consistency` | Whether a performer identity stays stable across sessions while affect drifts inside one piece, measured by within-piece affect drift, cross-session identity stability and a removal ablation. |
+| `error_realism` | Whether the mistake channel sounds human: error rate per 100 notes, the 7-type Morsi-2024 mix as a JSD, difficulty conditioning by piece difficulty, and recovery time against the human 5th to 95th percentile. |
+| `self_evolution` | Whether rejection-based self evolution improves the composite score across rounds, and whether it catastrophically forgets held-out pieces. |
+
+`harness/run_harness.py --all` runs all seven. `harness/README.md` has the per-test commands and the blind A/B server. `harness/harness_results.json` is the pass-one record and its numbers are older and worse than the table above, which is expected: it ran before the duration fix, before the data policy change and before the closing pass. The final numbers are the closing-pass rows in `outputs/cpass_step3_pedal_interval_head.json` and `outputs/cpass_step1_matched_agreement.json`, with the per-dimension values in `outputs/step2_3_duration_and_data_policy.json`. The table above is copied from the project handoff summary; the JSON records the same runs and can differ in the third decimal with the decode and the seed (for example mean JSD 0.1118 for the Gaussian pedal row, 0.1114 with the interval head).
+
+## Model card
+
+[zeyadhost/piano-performer-cfm](https://huggingface.co/zeyadhost/piano-performer-cfm) holds the weights, the normaliser, the imperfection parameters and the architecture config. Short version: 1,328,837 parameters, `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
+
+## Demo
+
+Pre-rendered takes with the inputs behind each one: [zeyadhost-piano-performer.static.hf.space](https://zeyadhost-piano-performer.static.hf.space/). The page is static, so it plays the three fixed takes rather than running your own score. For your own score, use `infer.py` above.
+
+## Limits
+
+- **Pedal is unsolved.** Pedal JSD 0.2052 against a human 0.1155, on a 0.16 gate. Two recording types overlap in the training data, continuous half-pedalling Disklavier sensors and binary switch captures, and a Gaussian flow cannot represent a bimodal on/off control. Separate the capture types before trying another sampler. The pedal interval head reaches IoU 0.6303, which is a partial fix, not a solution.
+- **Emotion reduces to loudness and tempo.** After normalising every take to the same mean velocity and tempo, 4Q accuracy drops from 0.4952 to 0.3125, near chance. The condition mostly moves global dynamics and speed. Making emotion mean more needs phrase-level supervision, and EMOPIA quadrants are the only labelled data that exists.
+- **Stage 3 affect is not recommended.** It buys a performer ID of 0.410 at a cost of 9.45 points of note fidelity. Freezing the backbone removes the cost and removes the effect as well, performer ID falls to 0.180 against 0.10 chance. Keep it out of the model.
+- **Stage 5 self-evolution is a negative result.** With a 1,100-sample mistake log, a Bradley-Terry critic at 0.6939 held-out accuracy and rank-8 LoRA, the composite score fell every round, 0.7699 to 0.7618. Rejection-based self evolution does not work at this scale.
+- **Zero listeners.** The blind A/B study is built and verified, with 4 human-control pairs inside it, but nobody has listened yet. 0 of 30.
+- **Distribution is not intent.** The model matches the marginal distribution of a human performance at JSD 0.1111 while reaching only r 0.48 on per-note velocity under a deterministic decode, against 0.65 for two humans. Distributional similarity and musical intent are different things.
+- **Small model, small data.** 741k to 1.33M parameters across stages, 555 training performances. Data scaling saturated at three corpora. The next real gain needs a larger model on real MIDI capture only, which is a GPU conversation this project did not have.
+
+## Reproduce
+
+Data: ASAP at CPJKU commit `4097b457`, MAESTRO v3.0.0 MIDI only, PianoCoRe v1.0, EMOPIA v1.0. None of them are redistributed here. See Licences. Put them under `data/raw/` and run the scripts in this order:
+
+```
+00_audit_and_split.py
+00b_scale_data_and_audit_emotion.py
+01_train_stage1.py
+01b_fix_metrics_and_rescore.py
+01c_retrain_stage1_8k.py
+02_train_stage2.py
+03_train_stage3.py
+04_fit_stage4.py
+05_run_stage5.py
+06_render_and_plot.py
+07_step1_honest_note_column.py
+08_step2_3_duration_and_data_policy.py
+09_step4_stage5_pairwise_lora.py
+10_step6_tune_stage4_octave.py
+11_step5_render_audio_and_ab_site.py
+12_update_pass2_figures.py
+13_cpass_step1_matched_agreement.py
+14_cpass_step2_counterfactual_emotion.py
+15_cpass_step3_pedal_interval_head.py
+15b_cpass_step3_eval_and_calibrate.py
+16_cpass_step4_stage3_frozen_fix.py
+17_cpass_plot_fig7.py
+18_cpass_step6_package_and_verify_zips.py
+19_build_three_flat_zips_and_manifest.py
+run_harness.py --all
+```
+
+The whole pipeline is about 3.5 hours of CPU across the numbered scripts, plus 5 GB of raw data. Every training script fits in under an hour on 4 vCPU. `qualia.py` at the repo root stands in for the notebook display module the scripts import from the original sandbox. It prints the tables to stdout and saves figures; nothing numeric depends on it.
+
+To re-score the published checkpoint without retraining, run `python infer.py` on a score from the test split and compare with `outputs/cpass_step1_matched_agreement.json`, or run `python harness/run_harness.py --test expressive_distance`. The rule for every number in this repo: it comes from a checkpoint whose SHA is listed, on the frozen ASAP split, at a stated cfg and seed. A number that cannot be reproduced from a command here does not belong in a claim.
+
+## Licences
+
+The code in this repository is MIT, see `LICENSE`. The datasets are not redistributed here and keep their own licences: ASAP, MAESTRO, PianoCoRe and EMOPIA each carry their own terms and most forbid commercial use. Train on them only under those terms. The published checkpoints inherit the licence on the HuggingFace model page.

@@ -1,0 +1,393 @@
+{
+  "stage": "stage2_cfm",
+  "checkpoint": "checkpoints/stage2_cfm.pt",
+  "n_params": 1328837,
+  "n_train_performances": 8677,
+  "hyperparams": {
+    "stage": "stage2_cfm",
+    "seed": 42,
+    "d_model": 160,
+    "nhead": 4,
+    "num_layers": 3,
+    "dim_ff": 384,
+    "dropout": 0.12,
+    "window_len": 128,
+    "stride": 96,
+    "batch_size": 64,
+    "epochs": 12,
+    "windows_per_epoch": 16000,
+    "emopia_epoch_fraction": 0.2,
+    "lr": 0.0014,
+    "weight_decay": 0.0003,
+    "grad_clip": 1.0,
+    "p_drop_emo": 0.2,
+    "p_drop_text": 0.2,
+    "p_drop_both": 0.15,
+    "ode_steps": 14,
+    "cfg_scale": 1.8,
+    "sentence_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_wall_clock_sec": 2400.0
+  },
+  "selected_sigma_0": 0.85,
+  "val_sigma_selection": {
+    "0.7": {
+      "val_mean_jsd": 0.2247,
+      "val_vel_mae": 11.796,
+      "val_mean_ia": 0.5812
+    },
+    "0.85": {
+      "val_mean_jsd": 0.2169,
+      "val_vel_mae": 12.526,
+      "val_mean_ia": 0.5825
+    },
+    "1.0": {
+      "val_mean_jsd": 0.2108,
+      "val_vel_mae": 13.462,
+      "val_mean_ia": 0.5853
+    }
+  },
+  "best_val_cfm": 0.6173,
+  "best_epoch": 11,
+  "wall_clock_sec": 2869.9,
+  "gpu_hours": 0.0,
+  "ablations": {
+    "stage2_cfm_both_on": {
+      "mode": "both_on",
+      "test_metrics": {
+        "n_performances": 109,
+        "note_f1": 0.9677972812038449,
+        "note_f1_std": 0.0202561375709194,
+        "score_fidelity_f1": 1.0,
+        "beat_err_median": 0.09982404227389163,
+        "beat_err_p90": 0.3693854433601456,
+        "same_hand_ioi_err_median_beats": 0.023497255129575054,
+        "same_hand_ioi_err_mean_beats": 0.048194347130486585,
+        "onset_error_ms": 63.31433992893547,
+        "vel_mae": 14.671627517140239,
+        "vel_mae_std": 2.749406035350119,
+        "jsd_velocity": 0.09132121226985371,
+        "jsd_duration": 0.23811189699031887,
+        "jsd_ioi": 0.10550354712728713,
+        "jsd_pedal": 0.19573680152271267,
+        "mean_jsd": 0.1576683644775431,
+        "ia_velocity": 0.7391065015336276,
+        "ia_duration": 0.5438923456532496,
+        "ia_ioi": 0.7241135628160804,
+        "ia_pedal": 0.5947951419540232,
+        "mean_ia": 0.6504768879892452,
+        "pooled_jsd_velocity": 0.009327584698421168,
+        "pooled_jsd_duration": 0.1952419831100074,
+        "pooled_jsd_ioi": 0.029461233619805308,
+        "pooled_jsd_pedal": 0.04812356685430934,
+        "pooled_ia_velocity": 0.9451493207092126,
+        "pooled_ia_duration": 0.5662992712412867,
+        "pooled_ia_ioi": 0.8255547105364277,
+        "pooled_ia_pedal": 0.7875178290783493,
+        "pooled_mean_jsd": 0.0705385920706358,
+        "pooled_mean_ia": 0.7811302828913191
+      },
+      "emotion_separation": {
+        "mode": "both_on",
+        "n_per_quadrant": 52,
+        "total_generated": 208,
+        "emopia_perf_4q_acc": 0.5962,
+        "emopia_perf_4q_ci95": [
+          0.5283,
+          0.6605
+        ],
+        "emopia_perf_4q_macro_f1": 0.5489,
+        "valence_binary_acc": 0.649,
+        "arousal_binary_acc": 0.8846,
+        "emopia_full_4q_acc": 0.5673,
+        "emopia_full_4q_ci95": [
+          0.4994,
+          0.6328
+        ],
+        "per_quadrant_acc": {
+          "Q1": 0.4615,
+          "Q2": 0.9038,
+          "Q3": 0.1538,
+          "Q4": 0.8654
+        }
+      }
+    },
+    "stage2_cfm_text_off": {
+      "mode": "text_off",
+      "test_metrics": {
+        "n_performances": 109,
+        "note_f1": 0.9677972812038449,
+        "note_f1_std": 0.0202561375709194,
+        "score_fidelity_f1": 1.0,
+        "beat_err_median": 0.09939402337697656,
+        "beat_err_p90": 0.364023856153825,
+        "same_hand_ioi_err_median_beats": 0.02319380971638485,
+        "same_hand_ioi_err_mean_beats": 0.04831207283657682,
+        "onset_error_ms": 64.69538454933671,
+        "vel_mae": 14.630819416921073,
+        "vel_mae_std": 2.653314384853757,
+        "jsd_velocity": 0.08161170542404511,
+        "jsd_duration": 0.2292581131407526,
+        "jsd_ioi": 0.09476762336676739,
+        "jsd_pedal": 0.19014280170079356,
+        "mean_jsd": 0.14894506090808965,
+        "ia_velocity": 0.755176524316392,
+        "ia_duration": 0.5514601781501316,
+        "ia_ioi": 0.7376734167528964,
+        "ia_pedal": 0.5982415968013484,
+        "mean_ia": 0.6606379290051922,
+        "pooled_jsd_velocity": 0.007861275658242467,
+        "pooled_jsd_duration": 0.19017252225435174,
+        "pooled_jsd_ioi": 0.027719889027933764,
+        "pooled_jsd_pedal": 0.047657994264020946,
+        "pooled_ia_velocity": 0.9505159668805073,
+        "pooled_ia_duration": 0.5720647116986702,
+        "pooled_ia_ioi": 0.8297146546691607,
+        "pooled_ia_pedal": 0.7900728616321844,
+        "pooled_mean_jsd": 0.06835292030113722,
+        "pooled_mean_ia": 0.7855920487201307
+      },
+      "emotion_separation": {
+        "mode": "text_off",
+        "n_per_quadrant": 52,
+        "total_generated": 208,
+        "emopia_perf_4q_acc": 0.5577,
+        "emopia_perf_4q_ci95": [
+          0.4898,
+          0.6235
+        ],
+        "emopia_perf_4q_macro_f1": 0.5092,
+        "valence_binary_acc": 0.625,
+        "arousal_binary_acc": 0.8894,
+        "emopia_full_4q_acc": 0.5673,
+        "emopia_full_4q_ci95": [
+          0.4994,
+          0.6328
+        ],
+        "per_quadrant_acc": {
+          "Q1": 0.4038,
+          "Q2": 0.8846,
+          "Q3": 0.1346,
+          "Q4": 0.8077
+        }
+      }
+    },
+    "stage2_cfm_emotion_off": {
+      "mode": "emotion_off",
+      "test_metrics": {
+        "n_performances": 109,
+        "note_f1": 0.9677972812038449,
+        "note_f1_std": 0.0202561375709194,
+        "score_fidelity_f1": 1.0,
+        "beat_err_median": 0.09839003613393249,
+        "beat_err_p90": 0.35805671416776247,
+        "same_hand_ioi_err_median_beats": 0.022375851233632588,
+        "same_hand_ioi_err_mean_beats": 0.04756520245517922,
+        "onset_error_ms": 64.03392595526913,
+        "vel_mae": 14.520638588371627,
+        "vel_mae_std": 2.5818814112950625,
+        "jsd_velocity": 0.07650012462439547,
+        "jsd_duration": 0.22996996073688197,
+        "jsd_ioi": 0.0976796627412971,
+        "jsd_pedal": 0.18444638430297303,
+        "mean_jsd": 0.14714903310138688,
+        "ia_velocity": 0.7638663828329542,
+        "ia_duration": 0.5508757514109215,
+        "ia_ioi": 0.7314563193922471,
+        "ia_pedal": 0.6048770722451898,
+        "mean_ia": 0.6627688814703282,
+        "pooled_jsd_velocity": 0.008872431619677006,
+        "pooled_jsd_duration": 0.1971361143825639,
+        "pooled_jsd_ioi": 0.03203934883695122,
+        "pooled_jsd_pedal": 0.048963513617784976,
+        "pooled_ia_velocity": 0.942297828015426,
+        "pooled_ia_duration": 0.5623031830745823,
+        "pooled_ia_ioi": 0.8190047550857571,
+        "pooled_ia_pedal": 0.780980658228208,
+        "pooled_mean_jsd": 0.07175285211424429,
+        "pooled_mean_ia": 0.7761466061009933
+      },
+      "emotion_separation": {
+        "mode": "emotion_off",
+        "n_per_quadrant": 52,
+        "total_generated": 208,
+        "emopia_perf_4q_acc": 0.5288,
+        "emopia_perf_4q_ci95": [
+          0.4611,
+          0.5955
+        ],
+        "emopia_perf_4q_macro_f1": 0.48,
+        "valence_binary_acc": 0.625,
+        "arousal_binary_acc": 0.8606,
+        "emopia_full_4q_acc": 0.5288,
+        "emopia_full_4q_ci95": [
+          0.4611,
+          0.5955
+        ],
+        "per_quadrant_acc": {
+          "Q1": 0.3462,
+          "Q2": 0.8846,
+          "Q3": 0.1346,
+          "Q4": 0.75
+        }
+      }
+    },
+    "stage2_cfm_both_off": {
+      "mode": "both_off",
+      "test_metrics": {
+        "n_performances": 109,
+        "note_f1": 0.9677972812038449,
+        "note_f1_std": 0.0202561375709194,
+        "score_fidelity_f1": 1.0,
+        "beat_err_median": 0.08909517775757436,
+        "beat_err_p90": 0.37654260466856204,
+        "same_hand_ioi_err_median_beats": 0.02175986564779829,
+        "same_hand_ioi_err_mean_beats": 0.04850633832225252,
+        "onset_error_ms": 66.64032998156593,
+        "vel_mae": 15.136519922028988,
+        "vel_mae_std": 2.6160425170324064,
+        "jsd_velocity": 0.08220734238656356,
+        "jsd_duration": 0.22767862231605596,
+        "jsd_ioi": 0.11239119142967136,
+        "jsd_pedal": 0.18436197816281144,
+        "mean_jsd": 0.15165978357377558,
+        "ia_velocity": 0.7585006192066358,
+        "ia_duration": 0.5586023776416842,
+        "ia_ioi": 0.7127681147500452,
+        "ia_pedal": 0.593967740331333,
+        "mean_ia": 0.6559597129824246,
+        "pooled_jsd_velocity": 0.03124060148767178,
+        "pooled_jsd_duration": 0.2075381901485613,
+        "pooled_jsd_ioi": 0.02715563874091868,
+        "pooled_jsd_pedal": 0.06312388062475846,
+        "pooled_ia_velocity": 0.8473476516164009,
+        "pooled_ia_duration": 0.5483250713831821,
+        "pooled_ia_ioi": 0.8378460894568472,
+        "pooled_ia_pedal": 0.7381720485817496,
+        "pooled_mean_jsd": 0.08226457775047755,
+        "pooled_mean_ia": 0.742922715259545
+      },
+      "emotion_separation": {
+        "mode": "both_off",
+        "n_per_quadrant": 52,
+        "total_generated": 208,
+        "emopia_perf_4q_acc": 0.25,
+        "emopia_perf_4q_ci95": [
+          0.196,
+          0.313
+        ],
+        "emopia_perf_4q_macro_f1": 0.2125,
+        "valence_binary_acc": 0.5,
+        "arousal_binary_acc": 0.5,
+        "emopia_full_4q_acc": 0.25,
+        "emopia_full_4q_ci95": [
+          0.196,
+          0.313
+        ],
+        "per_quadrant_acc": {
+          "Q1": 0.3077,
+          "Q2": 0.5385,
+          "Q3": 0.0577,
+          "Q4": 0.0962
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 1,
+      "train_loss": 1.095508573293686,
+      "val_loss": 0.8135781943798065,
+      "lr": 0.0013761480784023478,
+      "elapsed_sec": 182.9776895046234
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 2,
+      "train_loss": 0.8837848112583161,
+      "val_loss": 0.7617395877838135,
+      "lr": 0.0013062177826491071,
+      "elapsed_sec": 326.76188707351685
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 3,
+      "train_loss": 0.8379092195034027,
+      "val_loss": 0.7402008473873138,
+      "lr": 0.0011949747468305832,
+      "elapsed_sec": 448.2162470817566
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 4,
+      "train_loss": 0.8033718934059143,
+      "val_loss": 0.7046974837779999,
+      "lr": 0.00105,
+      "elapsed_sec": 567.4798927307129
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 5,
+      "train_loss": 0.7856540396213532,
+      "val_loss": 0.6843892216682435,
+      "lr": 0.0008811733315717645,
+      "elapsed_sec": 683.8000710010529
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 6,
+      "train_loss": 0.7648207578659058,
+      "val_loss": 0.6780290901660919,
+      "lr": 0.0006999999999999999,
+      "elapsed_sec": 798.964035987854
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 7,
+      "train_loss": 0.7469738216400147,
+      "val_loss": 0.66433185338974,
+      "lr": 0.0005188266684282355,
+      "elapsed_sec": 914.2976429462433
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 8,
+      "train_loss": 0.7379392182826996,
+      "val_loss": 0.6314446240663528,
+      "lr": 0.0003500000000000001,
+      "elapsed_sec": 1029.8180556297302
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 9,
+      "train_loss": 0.7296846451759338,
+      "val_loss": 0.6378744840621948,
+      "lr": 0.00020502525316941676,
+      "elapsed_sec": 1156.214231967926
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 10,
+      "train_loss": 0.7197539067268371,
+      "val_loss": 0.6327562421560288,
+      "lr": 9.378221735089289e-05,
+      "elapsed_sec": 1280.8706374168396
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 11,
+      "train_loss": 0.6943576760292053,
+      "val_loss": 0.6172676086425781,
+      "lr": 2.3851921597652257e-05,
+      "elapsed_sec": 1398.6699919700623
+    },
+    {
+      "stage": "stage2_cfm_both_on",
+      "epoch": 12,
+      "train_loss": 0.6911955561637878,
+      "val_loss": 0.6328655064105988,
+      "lr": 0.0,
+      "elapsed_sec": 1526.923820734024
+    }
+  ]
+}

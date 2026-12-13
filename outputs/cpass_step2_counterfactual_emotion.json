@@ -1,0 +1,48 @@
+{
+  "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+  "cfg_scale": 1.6,
+  "sigma_0": 1.0,
+  "source_id": 0,
+  "n_counterfactual_pieces": 8,
+  "n_seeds_per_condition": 16,
+  "opposed_conditions": "Q1 (High-Arousal Positive) vs Q3 (Low-Arousal Negative)",
+  "global_delta_vel_midi_mean": 11.84,
+  "global_delta_vel_midi_std": 2.22,
+  "global_delta_tempo_pct_mean": -28.76,
+  "global_delta_tempo_pct_std": 8.11,
+  "phrase_var_ratio_vel": 1.5776,
+  "phrase_var_ratio_dur": 0.2251,
+  "phrase_var_ratio_ped": 1.3699,
+  "seed_consistency_cos_vel": 0.9494,
+  "seed_consistency_cos_dur": 0.4593,
+  "seed_consistency_cos_all5d": 0.8105,
+  "survival_n_total": 208,
+  "survival_n_per_quad": 52,
+  "perf_4q_before_acc": 0.5192,
+  "perf_4q_before_ci95": [
+    0.4516,
+    0.5862
+  ],
+  "perf_4q_after_acc": 0.3125,
+  "perf_4q_after_ci95": [
+    0.2534,
+    0.3784
+  ],
+  "perf_arousal_before": 0.8317,
+  "perf_arousal_after": 0.5865,
+  "perf_valence_before": 0.6298,
+  "perf_valence_after": 0.5433,
+  "full_4q_before_acc": 0.5481,
+  "full_4q_before_ci95": [
+    0.4802,
+    0.6142
+  ],
+  "full_4q_after_acc": 0.2933,
+  "full_4q_after_ci95": [
+    0.2356,
+    0.3584
+  ],
+  "drops_to_chance_after_norm": false,
+  "honest_headline": "emotion control partially survives global velocity and tempo normalization",
+  "wall_clock_sec": 105.6
+}

@@ -1,0 +1,57 @@
+{
+  "wall_clock_sec": 23.6,
+  "manifest_sha256": "c790aeb29b3023384e746b59b3a269e776ef5cf8a1efb36a9472c1d31f6da03c",
+  "manifest_model_pairs": 12,
+  "manifest_control_pairs": 4,
+  "answer_key_excluded_verified": true,
+  "blind_ab_static_zip": {
+    "path": "deliverables/blind_ab_static.zip",
+    "bytes": 26963419,
+    "mb": 25.71,
+    "file_count": 34
+  },
+  "deliverables_zip": {
+    "path": "deliverables/piano_performance_deliverables.zip",
+    "bytes": 54531969,
+    "mb": 52.01,
+    "file_count": 22
+  },
+  "browser_verifications": [
+    {
+      "protocol": "file:",
+      "pairCount": 16,
+      "srcA": "file:///tmp/blind_ab_file_verify_zecjslee/blind_ab_static/audio/stim_13_x.mp3",
+      "srcB": "file:///tmp/blind_ab_file_verify_zecjslee/blind_ab_static/audio/stim_13_y.mp3",
+      "durA": 44.63,
+      "durB": 47.61,
+      "readyA": 4,
+      "readyB": 4,
+      "ctA": 0.377,
+      "ctB": 0.381,
+      "playedA": true,
+      "playedB": true,
+      "errA": null,
+      "errB": null,
+      "jsErrors": [],
+      "browser": "Linux Chromium 158.0.8127.2"
+    },
+    {
+      "protocol": "file:",
+      "pairCount": 16,
+      "srcA": "file:///tmp/blind_ab_file_verify_zecjslee/blind_ab_static/audio/stim_13_x.mp3",
+      "srcB": "file:///tmp/blind_ab_file_verify_zecjslee/blind_ab_static/audio/stim_13_y.mp3",
+      "durA": 44.63,
+      "durB": 47.61,
+      "readyA": 4,
+      "readyB": 4,
+      "ctA": 0.42,
+      "ctB": 0.409,
+      "playedA": true,
+      "playedB": true,
+      "errA": 3,
+      "errB": 3,
+      "jsErrors": [],
+      "browser": "Linux Mozilla Firefox 153.9.0esr"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "n_audio_files_verified": 37,
+  "all_verified_ok": true,
+  "min_duration_sec": 17.375,
+  "max_duration_diff_vs_midi_sec": 0.4,
+  "lufs_range": [
+    -16.0,
+    -16.0
+  ],
+  "peak_dbfs_range": [
+    -1.95,
+    -1.17
+  ],
+  "manifest_path": "harness/blind_ab_app/pairs_manifest.json",
+  "manifest_sha256": "2742263097bf3fc9ab8bded02341f092ab4223cb1ff1c31eacafae6315848dff",
+  "static_html_path": "harness/blind_ab_static/index.html",
+  "human_control_audio_audit": {
+    "n_control_pairs": 4,
+    "max_lufs_diff_lu": 0.0,
+    "max_peak_diff_db": 0.02,
+    "acoustic_side_balance_rate": 0.3333,
+    "randomized_display_side_a_rate_1000_listeners": 0.5022,
+    "per_pair": [
+      {
+        "pair_id": "pair_hc_01",
+        "lufs_diff": 0.0,
+        "peak_diff_db": 0.0,
+        "rms_diff_db": 0.54,
+        "centroid_diff_hz": 33.6
+      },
+      {
+        "pair_id": "pair_hc_02",
+        "lufs_diff": 0.0,
+        "peak_diff_db": 0.01,
+        "rms_diff_db": 0.4,
+        "centroid_diff_hz": 59.5
+      },
+      {
+        "pair_id": "pair_hc_03",
+        "lufs_diff": 0.0,
+        "peak_diff_db": 0.01,
+        "rms_diff_db": 0.56,
+        "centroid_diff_hz": 78.8
+      },
+      {
+        "pair_id": "pair_hc_04",
+        "lufs_diff": 0.0,
+        "peak_diff_db": 0.02,
+        "rms_diff_db": 0.03,
+        "centroid_diff_hz": 0.9
+      }
+    ]
+  },
+  "wall_clock_sec": 206.6
+}

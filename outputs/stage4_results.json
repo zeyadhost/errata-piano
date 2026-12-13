@@ -1,0 +1,225 @@
+{
+  "stage": "stage4_imperfection",
+  "checkpoint": "checkpoints/stage4_imperfection.pt",
+  "never_minimized_in_loss": true,
+  "wall_clock_sec": 564.67,
+  "gpu_hours": 0.0,
+  "seed": 42,
+  "calibrated_params": {
+    "base_rate_per_note": 0.04631432545201669,
+    "density_weight": 0.55,
+    "leap_weight": 0.45,
+    "hand_span_weight": 0.4,
+    "inner_voice_boost": 0.35,
+    "chain_prob": 0.18,
+    "recovery_decay": 0.48,
+    "type_priors": {
+      "wrong_note": 0.05839592697505768,
+      "wrong_octave": 0.019689707885923134,
+      "missed_note": 0.41557376017966385,
+      "extra_note": 0.3125714608516024,
+      "timing_slip": 0.11270309066101797,
+      "dynamic_slip": 0.056558141967288415,
+      "pedal_blur": 0.024507911479446535
+    },
+    "timing_slip_mean_sec": 0.095,
+    "timing_slip_std_sec": 0.045,
+    "dynamic_ghost_scale": 0.42,
+    "dynamic_accent_scale": 1.38,
+    "pedal_blur_extra_sec": 0.42,
+    "extra_note_vel_scale": 0.62
+  },
+  "test_metrics": {
+    "n_performances": 109,
+    "note_f1": 0.9576399045242271,
+    "note_f1_std": 0.015277073371608775,
+    "score_fidelity_f1": 0.9728920958753253,
+    "beat_err_median": 0.08666962963543445,
+    "beat_err_p90": 0.3247378749582681,
+    "same_hand_ioi_err_median_beats": 0.023425741300734493,
+    "same_hand_ioi_err_mean_beats": 0.05281478269011012,
+    "onset_error_ms": 61.0515473772457,
+    "vel_mae": 15.937078799676458,
+    "vel_mae_std": 2.76605781119193,
+    "jsd_velocity": 0.06174180305298302,
+    "jsd_duration": 0.3613050988248304,
+    "jsd_ioi": 0.13562610601983174,
+    "jsd_pedal": 0.2345566256225777,
+    "mean_jsd": 0.19830740838005573,
+    "ia_velocity": 0.7992643260307569,
+    "ia_duration": 0.42276884259986935,
+    "ia_ioi": 0.7173611847541326,
+    "ia_pedal": 0.5598891798248752,
+    "mean_ia": 0.6248208833024085,
+    "pooled_jsd_velocity": 0.009239500353920464,
+    "pooled_jsd_duration": 0.30415065936896946,
+    "pooled_jsd_ioi": 0.023293330901565573,
+    "pooled_jsd_pedal": 0.06196129521300057,
+    "pooled_ia_velocity": 0.9211258589707947,
+    "pooled_ia_duration": 0.44900672459586904,
+    "pooled_ia_ioi": 0.8764236104600892,
+    "pooled_ia_pedal": 0.7520930295161555,
+    "pooled_mean_jsd": 0.09966119645936401,
+    "pooled_mean_ia": 0.7496623058857271
+  },
+  "human_train_reference": {
+    "n_performances": 555,
+    "error_rate_per_100_notes": {
+      "mean": 8.329698923108745,
+      "median": 6.432545201668985,
+      "p05": 2.163085564195658,
+      "p95": 20.469965226030798
+    },
+    "type_mix": {
+      "wrong_note": 0.05931619434212834,
+      "wrong_octave": 0.004240898043047934,
+      "missed_note": 0.4221228294369691,
+      "extra_note": 0.3174973063719963,
+      "timing_slip": 0.11447919015760856,
+      "dynamic_slip": 0.05744944749304668,
+      "pedal_blur": 0.02489413415520309
+    },
+    "type_counts": {
+      "wrong_note": 9469,
+      "wrong_octave": 677,
+      "missed_note": 67386,
+      "extra_note": 50684,
+      "timing_slip": 18275,
+      "dynamic_slip": 9171,
+      "pedal_blur": 3974
+    },
+    "recovery_time_beats": {
+      "mean": 0.9600606532647968,
+      "median": 0.311314274695939,
+      "p05": 0.08921114688420642,
+      "p95": 3.2655353298961307
+    },
+    "recovery_time_sec": {
+      "mean": 0.34081727018843017,
+      "median": 0.12078500000000503,
+      "p05": 0.05,
+      "p95": 1.2964055000000094
+    },
+    "recovery_notes": {
+      "mean": 1.550353636651536,
+      "median": 1.0,
+      "p05": 1.0,
+      "p95": 4.0
+    }
+  },
+  "human_test_reference": {
+    "n_performances": 109,
+    "error_rate_per_100_notes": {
+      "mean": 9.27836778599915,
+      "median": 7.632293080054274,
+      "p05": 2.646797914957039,
+      "p95": 21.502860114404577
+    },
+    "type_mix": {
+      "wrong_note": 0.04780410034127992,
+      "wrong_octave": 0.004409236977804349,
+      "missed_note": 0.3679346336845776,
+      "extra_note": 0.3196323144757492,
+      "timing_slip": 0.16015245497346983,
+      "dynamic_slip": 0.06554069202600703,
+      "pedal_blur": 0.03452656752111202
+    },
+    "type_counts": {
+      "wrong_note": 1919,
+      "wrong_octave": 177,
+      "missed_note": 14770,
+      "extra_note": 12831,
+      "timing_slip": 6429,
+      "dynamic_slip": 2631,
+      "pedal_blur": 1386
+    },
+    "recovery_time_beats": {
+      "mean": 0.49034891748578757,
+      "median": 0.25790675323605244,
+      "p05": 0.05201841050378238,
+      "p95": 1.7084750571063911
+    },
+    "recovery_time_sec": {
+      "mean": 0.2534885784018986,
+      "median": 0.12760440000000028,
+      "p05": 0.05,
+      "p95": 0.8647824999999933
+    },
+    "recovery_notes": {
+      "mean": 1.5929588607594938,
+      "median": 1.0,
+      "p05": 1.0,
+      "p95": 4.0
+    }
+  },
+  "error_realism": {
+    "model_error_rate_per_100": {
+      "mean": 6.077,
+      "median": 6.095,
+      "p05": 4.867,
+      "p95": 6.954
+    },
+    "human_test_error_rate_per_100": {
+      "mean": 9.278,
+      "median": 7.632,
+      "p05": 2.647,
+      "p95": 21.503
+    },
+    "median_rate_within_human_p05_p95": true,
+    "pct_pieces_within_human_p05_p95": 100.0,
+    "model_type_mix": {
+      "wrong_note": 0.0451,
+      "wrong_octave": 0.0206,
+      "missed_note": 0.3754,
+      "extra_note": 0.3857,
+      "timing_slip": 0.1023,
+      "dynamic_slip": 0.0448,
+      "pedal_blur": 0.0261
+    },
+    "human_test_type_mix": {
+      "wrong_note": 0.0478,
+      "wrong_octave": 0.0044,
+      "missed_note": 0.3679,
+      "extra_note": 0.3196,
+      "timing_slip": 0.1602,
+      "dynamic_slip": 0.0655,
+      "pedal_blur": 0.0345
+    },
+    "type_mix_jsd": 0.0129,
+    "model_recovery_time_beats": {
+      "mean": 1.032,
+      "median": 0.42,
+      "p05": 0.086,
+      "p95": 3.991
+    },
+    "human_test_recovery_time_beats": {
+      "mean": 0.49,
+      "median": 0.258,
+      "p05": 0.052,
+      "p95": 1.708
+    },
+    "model_recovery_time_sec": {
+      "mean": 0.325,
+      "median": 0.227,
+      "p05": 0.08,
+      "p95": 0.927
+    },
+    "human_test_recovery_time_sec": {
+      "mean": 0.253,
+      "median": 0.128,
+      "p05": 0.05,
+      "p95": 0.865
+    },
+    "median_recovery_within_human_p05_p95": true,
+    "pct_events_within_human_recovery_p05_p95": 82.9,
+    "difficulty_conditioning": {
+      "easy_q25_error_rate_per_100": 4.445,
+      "hard_q75_error_rate_per_100": 8.714,
+      "hard_to_easy_ratio": 1.96,
+      "spearman_difficulty": 0.0684,
+      "spearman_density": 0.031,
+      "spearman_leap": 0.0124,
+      "spearman_hand_span": 0.0638
+    }
+  }
+}

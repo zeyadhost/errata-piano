@@ -1,0 +1,389 @@
+{
+  "split_verification": {
+    "split_file": "harness/asap_split_v1.json",
+    "version": "asap_split_v1",
+    "sha256": "738e0d811e80b3b30abb77d2f405bdcfabf3348e02456dcea76a5b1fe0cf51a6",
+    "counts": {
+      "total_pieces": 174,
+      "train_pieces": 122,
+      "val_pieces": 25,
+      "test_pieces": 27,
+      "total_performances": 834,
+      "train_performances": 559,
+      "val_performances": 154,
+      "test_performances": 121
+    },
+    "zero_piece_leakage_verified": true
+  },
+  "tests": {
+    "score_fidelity": {
+      "test": "score_fidelity",
+      "evaluated_model": "stage5_self_evolution",
+      "musicxml_ingestion_ok": true,
+      "musicxml_sample_notes": 893,
+      "midi_score_ingestion_ok": true,
+      "midi_score_sample_notes": 893,
+      "asap_test_n_performances": 109,
+      "score_fidelity_f1": 1.0,
+      "score_anchored_note_f1": 0.9678,
+      "beat_err_median": 0.1055,
+      "beat_err_p90": 0.4119,
+      "same_hand_ioi_err_median_beats": 0.0269,
+      "onset_error_ms": 76.82,
+      "stage1_floor_note_f1": 0.9678,
+      "passed": true
+    },
+    "expressive_distance": {
+      "test": "expressive_distance",
+      "population": "frozen ASAP test split (109 robust aligned performances, 27 canonical pieces)",
+      "human_floor": {
+        "note_f1": 0.9375058898676889,
+        "beat_err_median": 0.06396142147536849,
+        "vel_mae": 10.367926801766506,
+        "mean_jsd": 0.049920273768783816,
+        "mean_ia": 0.8324706126910895
+      },
+      "stage1_8k_floor": {
+        "note_f1": 0.9678,
+        "beat_err_median": 0.0795,
+        "vel_mae": 14.345,
+        "mean_jsd": 0.3072,
+        "mean_ia": 0.4755
+      },
+      "stage2_cfm_both_on": {
+        "note_f1": 0.9678,
+        "beat_err_median": 0.0998,
+        "vel_mae": 14.672,
+        "mean_jsd": 0.1577,
+        "mean_ia": 0.6505
+      },
+      "stage2_cfm_both_off": {
+        "vel_mae": 15.137,
+        "mean_jsd": 0.1517,
+        "mean_ia": 0.656
+      },
+      "stage3_affect": {
+        "vel_mae": 14.279,
+        "mean_jsd": 0.1918,
+        "mean_ia": 0.6246
+      },
+      "stage5_final": {
+        "vel_mae": 14.608,
+        "mean_jsd": 0.1609,
+        "mean_ia": 0.654
+      },
+      "meets_jsd_target_0119": false,
+      "meets_vel_mae_target_13": false
+    },
+    "blind_ab": {
+      "test": "blind_ab",
+      "web_form_app": "harness/blind_ab_app/app.py",
+      "manifest_generator_command": "python harness/generate_ab_manifest.py --checkpoint checkpoints/stage5_self_evolution.pt --out harness/blind_ab_app/pairs_manifest.json",
+      "launch_command": "uvicorn harness.blind_ab_app.app:app --host 0.0.0.0 --port 8080",
+      "pairs_manifest": "harness/blind_ab_app/pairs_manifest.json",
+      "n_model_vs_human_pairs": 12,
+      "n_human_control_pairs": 4,
+      "manifest_sha256": "b6a74de97eec3dd0dc7358e264bdc09b5ceecbe65a538f7113b35d9bdc404b45",
+      "automated_app_tests_passed": true,
+      "status": "PENDING_HUMAN_COLLECTION",
+      "min_listeners_required": 30,
+      "unique_listeners": 0,
+      "total_votes": 0,
+      "model_vs_human_votes": 0,
+      "human_control_votes": 0,
+      "model_win_rate": null,
+      "wilson_ci_95": null,
+      "binomial_p_value_vs_50pct": null,
+      "human_control_rate": null,
+      "human_control_ci_95": null,
+      "meets_minimum_listeners": false,
+      "note": "No live human listener responses are fabricated. Do not claim 'human-like' until >=30 blinded listeners complete the web form and human controls score near 50%."
+    },
+    "emotion_controllability": {
+      "test": "emotion_controllability",
+      "chance_4Q": 0.25,
+      "checkpoint": "checkpoints/stage2_cfm.pt",
+      "ablations": {
+        "stage2_cfm_both_on": {
+          "mode": "both_on",
+          "n_per_quadrant": 52,
+          "total_generated": 208,
+          "emopia_perf_4q_acc": 0.5962,
+          "emopia_perf_4q_ci95": [
+            0.5283,
+            0.6605
+          ],
+          "emopia_perf_4q_macro_f1": 0.5489,
+          "valence_binary_acc": 0.649,
+          "arousal_binary_acc": 0.8846,
+          "emopia_full_4q_acc": 0.5673,
+          "emopia_full_4q_ci95": [
+            0.4994,
+            0.6328
+          ],
+          "per_quadrant_acc": {
+            "Q1": 0.4615,
+            "Q2": 0.9038,
+            "Q3": 0.1538,
+            "Q4": 0.8654
+          }
+        },
+        "stage2_cfm_text_off": {
+          "mode": "text_off",
+          "n_per_quadrant": 52,
+          "total_generated": 208,
+          "emopia_perf_4q_acc": 0.5577,
+          "emopia_perf_4q_ci95": [
+            0.4898,
+            0.6235
+          ],
+          "emopia_perf_4q_macro_f1": 0.5092,
+          "valence_binary_acc": 0.625,
+          "arousal_binary_acc": 0.8894,
+          "emopia_full_4q_acc": 0.5673,
+          "emopia_full_4q_ci95": [
+            0.4994,
+            0.6328
+          ],
+          "per_quadrant_acc": {
+            "Q1": 0.4038,
+            "Q2": 0.8846,
+            "Q3": 0.1346,
+            "Q4": 0.8077
+          }
+        },
+        "stage2_cfm_emotion_off": {
+          "mode": "emotion_off",
+          "n_per_quadrant": 52,
+          "total_generated": 208,
+          "emopia_perf_4q_acc": 0.5288,
+          "emopia_perf_4q_ci95": [
+            0.4611,
+            0.5955
+          ],
+          "emopia_perf_4q_macro_f1": 0.48,
+          "valence_binary_acc": 0.625,
+          "arousal_binary_acc": 0.8606,
+          "emopia_full_4q_acc": 0.5288,
+          "emopia_full_4q_ci95": [
+            0.4611,
+            0.5955
+          ],
+          "per_quadrant_acc": {
+            "Q1": 0.3462,
+            "Q2": 0.8846,
+            "Q3": 0.1346,
+            "Q4": 0.75
+          }
+        },
+        "stage2_cfm_both_off": {
+          "mode": "both_off",
+          "n_per_quadrant": 52,
+          "total_generated": 208,
+          "emopia_perf_4q_acc": 0.25,
+          "emopia_perf_4q_ci95": [
+            0.196,
+            0.313
+          ],
+          "emopia_perf_4q_macro_f1": 0.2125,
+          "valence_binary_acc": 0.5,
+          "arousal_binary_acc": 0.5,
+          "emopia_full_4q_acc": 0.25,
+          "emopia_full_4q_ci95": [
+            0.196,
+            0.313
+          ],
+          "per_quadrant_acc": {
+            "Q1": 0.3077,
+            "Q2": 0.5385,
+            "Q3": 0.0577,
+            "Q4": 0.0962
+          }
+        }
+      },
+      "passed": true
+    },
+    "personality_consistency": {
+      "test": "personality_consistency",
+      "within_piece_drift_mean_l2": 2.1076,
+      "within_piece_drift_std_l2": 0.7567,
+      "within_piece_lag1_cosine_autocorr": 0.9984,
+      "same_performer_affect_cosine": 0.9965,
+      "diff_performer_affect_cosine": -0.0382,
+      "same_performer_output_cosine": 0.3026,
+      "diff_performer_output_cosine": -0.035,
+      "lopo_performer_id_acc_10way": 0.41,
+      "chance_10way": 0.1,
+      "removal_mean_abs_vel_delta_midi": 2.276,
+      "removal_mean_abs_timing_delta_ms": 0.813,
+      "removal_mean_abs_log_dur_delta": 0.3611,
+      "removal_mean_abs_pedal_delta_midi": 23.215,
+      "removal_vel_delta_wilcoxon_p": 1.2785723680814605e-19,
+      "removal_jsd_diff_wilcoxon_p": 0.00016031164475096933,
+      "affect_retained": true,
+      "decision": "RETAINED (removal measurably alters output)",
+      "passed": true
+    },
+    "error_realism": {
+      "test": "error_realism",
+      "never_minimized_in_loss": true,
+      "model_error_rate_per_100": {
+        "mean": 6.077,
+        "median": 6.095,
+        "p05": 4.867,
+        "p95": 6.954
+      },
+      "human_test_error_rate_per_100": {
+        "mean": 9.278,
+        "median": 7.632,
+        "p05": 2.647,
+        "p95": 21.503
+      },
+      "median_rate_within_human_p05_p95": true,
+      "pct_pieces_within_human_p05_p95": 100.0,
+      "model_type_mix": {
+        "wrong_note": 0.0451,
+        "wrong_octave": 0.0206,
+        "missed_note": 0.3754,
+        "extra_note": 0.3857,
+        "timing_slip": 0.1023,
+        "dynamic_slip": 0.0448,
+        "pedal_blur": 0.0261
+      },
+      "human_test_type_mix": {
+        "wrong_note": 0.0478,
+        "wrong_octave": 0.0044,
+        "missed_note": 0.3679,
+        "extra_note": 0.3196,
+        "timing_slip": 0.1602,
+        "dynamic_slip": 0.0655,
+        "pedal_blur": 0.0345
+      },
+      "type_mix_jsd": 0.0129,
+      "model_recovery_time_beats": {
+        "mean": 1.032,
+        "median": 0.42,
+        "p05": 0.086,
+        "p95": 3.991
+      },
+      "human_test_recovery_time_beats": {
+        "mean": 0.49,
+        "median": 0.258,
+        "p05": 0.052,
+        "p95": 1.708
+      },
+      "model_recovery_time_sec": {
+        "mean": 0.325,
+        "median": 0.227,
+        "p05": 0.08,
+        "p95": 0.927
+      },
+      "human_test_recovery_time_sec": {
+        "mean": 0.253,
+        "median": 0.128,
+        "p05": 0.05,
+        "p95": 0.865
+      },
+      "median_recovery_within_human_p05_p95": true,
+      "pct_events_within_human_recovery_p05_p95": 82.9,
+      "difficulty_conditioning": {
+        "easy_q25_error_rate_per_100": 4.445,
+        "hard_q75_error_rate_per_100": 8.714,
+        "hard_to_easy_ratio": 1.96,
+        "spearman_difficulty": 0.0684,
+        "spearman_density": 0.031,
+        "spearman_leap": 0.0124,
+        "spearman_hand_span": 0.0638
+      },
+      "passed": true
+    },
+    "self_evolution": {
+      "test": "self_evolution",
+      "num_rounds": 3,
+      "critic_val_acc": 0.8556,
+      "trainable_lora_params": 59432,
+      "total_params": 1388269,
+      "round0_test_composite": 0.7659,
+      "final_test_composite": 0.7609,
+      "delta_test_composite": -0.005,
+      "forgetting_delta_jsd": 0.0181,
+      "forgetting_delta_vel_mae": -0.826,
+      "rounds": [
+        {
+          "round": 0,
+          "evo_mean_score": 0.7662985784728389,
+          "evo_rejected_count": 0,
+          "replay_count": 0,
+          "replay_ratio": 0.0,
+          "test_composite_score": 0.7659142849502067,
+          "test_note_f1": 0.9677972812038449,
+          "test_vel_mae": 15.495093590622648,
+          "test_mean_jsd": 0.14089862597359493,
+          "test_mean_ia": 0.6794754443026525,
+          "test_emotion_quad_acc": 0.5480769230769231,
+          "forgetting_composite": 0.7662985784728389,
+          "forgetting_pct": 0.0,
+          "forgetting_delta_jsd": 0.0,
+          "forgetting_delta_vel_mae": 0.0,
+          "round_wall_clock_sec": 0.0
+        },
+        {
+          "round": 1,
+          "evo_mean_score": 0.7092216966156049,
+          "evo_rejected_count": 72,
+          "replay_count": 54,
+          "replay_ratio": 0.0806,
+          "test_composite_score": 0.7633858332918622,
+          "test_note_f1": 0.9677972812038449,
+          "test_vel_mae": 14.901980067611834,
+          "test_mean_jsd": 0.1517194847432254,
+          "test_mean_ia": 0.663236395781453,
+          "test_emotion_quad_acc": 0.47596153846153844,
+          "forgetting_composite": 0.7647614290346967,
+          "forgetting_pct": 0.201,
+          "forgetting_delta_jsd": 0.014022938650738642,
+          "forgetting_delta_vel_mae": -0.6749596489800354,
+          "round_wall_clock_sec": 788.06
+        },
+        {
+          "round": 2,
+          "evo_mean_score": 0.699513608449977,
+          "evo_rejected_count": 72,
+          "replay_count": 54,
+          "replay_ratio": 0.0806,
+          "test_composite_score": 0.7642026437251926,
+          "test_note_f1": 0.9677972812038449,
+          "test_vel_mae": 14.71097436957403,
+          "test_mean_jsd": 0.15283448887814743,
+          "test_mean_ia": 0.662161335991474,
+          "test_emotion_quad_acc": 0.5048076923076923,
+          "forgetting_composite": 0.7699912662204191,
+          "forgetting_pct": -0.482,
+          "forgetting_delta_jsd": 0.005554143826327906,
+          "forgetting_delta_vel_mae": -0.8084529876708988,
+          "round_wall_clock_sec": 803.4
+        },
+        {
+          "round": 3,
+          "evo_mean_score": 0.7136314230716017,
+          "evo_rejected_count": 72,
+          "replay_count": 54,
+          "replay_ratio": 0.0806,
+          "test_composite_score": 0.7608793502792586,
+          "test_note_f1": 0.9677972812038449,
+          "test_vel_mae": 14.608190956465695,
+          "test_mean_jsd": 0.16088910528998948,
+          "test_mean_ia": 0.6539861096736272,
+          "test_emotion_quad_acc": 0.5,
+          "forgetting_composite": 0.7627488884180824,
+          "forgetting_pct": 0.463,
+          "forgetting_delta_jsd": 0.018126237902933606,
+          "forgetting_delta_vel_mae": -0.8263294219970714,
+          "round_wall_clock_sec": 850.63
+        }
+      ],
+      "passed": true
+    }
+  },
+  "harness_wall_clock_sec": 485.91
+}

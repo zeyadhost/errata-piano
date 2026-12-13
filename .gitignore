@@ -1,0 +1,15 @@
+data/raw/
+data/processed/*.npz
+*.npz
+*.wav
+*.mp3
+*.flac
+*.sf2
+rendered/
+audio/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store

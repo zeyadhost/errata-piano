@@ -1,0 +1,24 @@
+{
+  "base_rate_per_note": 0.049233870967741934,
+  "density_weight": 0.55,
+  "leap_weight": 0.45,
+  "hand_span_weight": 0.4,
+  "inner_voice_boost": 0.35,
+  "chain_prob": 0.18,
+  "recovery_decay": 0.48,
+  "type_priors": {
+    "wrong_note": 0.05938671318092772,
+    "wrong_octave": 0.0030570767211861236,
+    "missed_note": 0.4226246757218286,
+    "extra_note": 0.31787476722590985,
+    "timing_slip": 0.11461529025044398,
+    "dynamic_slip": 0.05751774702527068,
+    "pedal_blur": 0.024923729874433073
+  },
+  "timing_slip_mean_sec": 0.095,
+  "timing_slip_std_sec": 0.045,
+  "dynamic_ghost_scale": 0.42,
+  "dynamic_accent_scale": 1.38,
+  "pedal_blur_extra_sec": 0.42,
+  "extra_note_vel_scale": 0.62
+}

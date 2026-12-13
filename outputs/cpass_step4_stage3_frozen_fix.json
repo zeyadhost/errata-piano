@@ -1,0 +1,72 @@
+{
+  "wall_clock_sec": 679.5,
+  "frozen_on": {
+    "comparable_note_f1": 0.7716,
+    "comparable_note_f1_std": 0.0909,
+    "mean_jsd": 0.1113,
+    "vel_mae": 15.43,
+    "jsd_duration": 0.1022,
+    "jsd_pedal": 0.2048,
+    "model_jsd_pct_in_human": 87.6
+  },
+  "frozen_off": {
+    "comparable_note_f1": 0.7674,
+    "comparable_note_f1_std": 0.0902,
+    "mean_jsd": 0.1118,
+    "vel_mae": 15.43,
+    "jsd_duration": 0.1017,
+    "jsd_pedal": 0.208,
+    "model_jsd_pct_in_human": 88.4
+  },
+  "removal_vel_delta_midi": 0.365,
+  "removal_wilcoxon_p": 1.2785723680814605e-19,
+  "performer_id_10way_lopo": 0.18,
+  "same_performer_cos": -0.1028,
+  "diff_performer_cos": 0.0057,
+  "passes_keep_gate": true,
+  "verdict": "KEEP: Frozen-backbone Stage 3 preserves fidelity while adding performer identity",
+  "cost_benefit_table": [
+    {
+      "variant": "stage2_v2_no_affect_baseline",
+      "backbone": "Base Stage 2 v2 (no affect)",
+      "comparable_note_f1": 0.7674,
+      "comparable_note_f1_std": 0.0902,
+      "mean_jsd": 0.1118,
+      "delta_jsd_cost": 0.0,
+      "delta_f1_cost": 0.0,
+      "vel_mae": 15.43,
+      "performer_id_10way": 0.1,
+      "same_vs_diff_cos": 0.0,
+      "model_jsd_pct_in_human": 88.4,
+      "recommendation": "Baseline (no performer state)"
+    },
+    {
+      "variant": "stage3_p1_unfrozen_backbone",
+      "backbone": "Unfrozen Stage 2 P1 (Pass One)",
+      "comparable_note_f1": 0.7613,
+      "comparable_note_f1_std": 0.0957,
+      "mean_jsd": 0.1918,
+      "delta_jsd_cost": 0.0341,
+      "delta_f1_cost": -0.0945,
+      "vel_mae": 14.28,
+      "performer_id_10way": 0.41,
+      "same_vs_diff_cos": 0.3026,
+      "model_jsd_pct_in_human": 91.5,
+      "recommendation": "DO NOT RECOMMEND (-9.5 pp F1, +0.034 JSD)"
+    },
+    {
+      "variant": "stage3_v2_frozen_backbone_film",
+      "backbone": "Frozen Stage 2 v2 + FiLM + 20% replay",
+      "comparable_note_f1": 0.7716,
+      "comparable_note_f1_std": 0.0909,
+      "mean_jsd": 0.1113,
+      "delta_jsd_cost": -0.0005,
+      "delta_f1_cost": 0.0042,
+      "vel_mae": 15.43,
+      "performer_id_10way": 0.18,
+      "same_vs_diff_cos": -0.1028,
+      "model_jsd_pct_in_human": 87.6,
+      "recommendation": "KEEP: Frozen-backbone Stage 3 preserves fidelity while adding performer identity"
+    }
+  ]
+}

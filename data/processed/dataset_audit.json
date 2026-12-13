@@ -1,0 +1,71 @@
+{
+  "wall_clock_sec": 1053.52,
+  "gpu_hours": 0.0,
+  "seed": 42,
+  "datasets": [
+    {
+      "dataset": "MAESTRO",
+      "version": "v3.0.0 (MIDI-only)",
+      "full_performances": 1276,
+      "full_hours": 198.65,
+      "used_performances": 600,
+      "used_hours": 91.25,
+      "excluded_test_overlap": 332,
+      "role": "Expressive prior & independent emotion evaluator (non-test)"
+    },
+    {
+      "dataset": "ASAP ((n)ASAP)",
+      "version": "CPJKU main (4097b457)",
+      "full_performances": 1066,
+      "full_hours": 80.12,
+      "used_performances": 818,
+      "used_hours": 62.69,
+      "excluded_test_overlap": 0,
+      "role": "Piece-split aligned train(555)/val(154)/test(109)"
+    },
+    {
+      "dataset": "PianoCoRe",
+      "version": "v1.0 (Zenodo 19186016 / HF shard 0)",
+      "full_performances": 250046,
+      "full_hours": 21763.33,
+      "used_performances": 130,
+      "used_hours": 6.42,
+      "excluded_test_overlap": 1404,
+      "role": "Cleaned Tier-A* extra aligned training pairs (non-test)"
+    },
+    {
+      "dataset": "EMOPIA",
+      "version": "v1.0 (Zenodo 5090631)",
+      "full_performances": 1078,
+      "full_hours": 11.96,
+      "used_performances": 1078,
+      "used_hours": 11.96,
+      "excluded_test_overlap": 0,
+      "role": "Independent human-labeled 4Q Valence-Arousal classifier"
+    }
+  ],
+  "asap_split_counts": {
+    "total_pieces": 174,
+    "train_pieces": 122,
+    "val_pieces": 25,
+    "test_pieces": 27,
+    "total_performances": 834,
+    "train_performances": 559,
+    "val_performances": 154,
+    "test_performances": 121
+  },
+  "asap_split_sha256": "738e0d811e80b3b30abb77d2f405bdcfabf3348e02456dcea76a5b1fe0cf51a6",
+  "emotion_suite_metrics": {
+    "expressive_octant_val_acc": 0.7647058823529411,
+    "expressive_quadrant_val_acc": 0.8366013071895425,
+    "expressive_quadrant_val_macro_f1": 0.8193891927174269,
+    "expressive_vat_val_r2": 0.9597676396369934,
+    "expressive_fit_n_train": 577,
+    "expressive_fit_n_val": 153,
+    "emopia_val_acc": 0.6482412060301508,
+    "emopia_val_macro_f1": 0.6381302521008403,
+    "emopia_n_train": 879,
+    "emopia_n_val": 199
+  },
+  "performer_vocab_size": 140
+}

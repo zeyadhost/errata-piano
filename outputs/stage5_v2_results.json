@@ -1,0 +1,106 @@
+{
+  "pass1_negative_result": {
+    "rounds_composite": [
+      0.7659,
+      0.7634,
+      0.7642,
+      0.7609
+    ],
+    "emopia_4q_start_end": [
+      0.5481,
+      0.5
+    ],
+    "rejections_per_round": 72,
+    "diagnosis": "Rejection sampling narrowed outputs toward conditional mean; 72 rejections/round insufficient to teach a policy."
+  },
+  "v2_pairwise_fix_attempt": {
+    "checkpoint": "checkpoints/stage5_v2_self_evolution.pt",
+    "checkpoint_sha256": "7ec904265ef226c6",
+    "mistake_log_path": "outputs/self_evolution_v2/mistake_log_1000plus.jsonl",
+    "n_rejections_logged": 1100,
+    "pairwise_critic_val_acc": 0.6939,
+    "trainable_lora_params": 59432,
+    "total_params": 1388269,
+    "early_stopped_best_round": 0,
+    "improved_over_round0": false,
+    "section_title": "Rejection-Based Self-Evolution Does Not Work at This Scale",
+    "held_out_piece_count": 20,
+    "rounds": [
+      {
+        "round": 0,
+        "kept_by_early_stopping": true,
+        "val_composite": 0.7699,
+        "test_composite": 0.7608,
+        "test_vel_mae": 15.427,
+        "test_mean_jsd": 0.1118,
+        "test_jsd_duration": 0.1017,
+        "test_jsd_pedal": 0.208,
+        "test_mean_ia": 0.7198,
+        "test_emopia_4q": 0.4952,
+        "model_jsd_pct_in_human": 88.4,
+        "forgetting_pct_signed": 0.0,
+        "held_out_piece_count": 20,
+        "rejections_logged_cumulative": 1100
+      },
+      {
+        "round": 1,
+        "kept_by_early_stopping": false,
+        "val_composite": 0.767,
+        "test_composite": 0.7558,
+        "test_vel_mae": 15.099,
+        "test_mean_jsd": 0.1198,
+        "test_jsd_duration": 0.1087,
+        "test_jsd_pedal": 0.2236,
+        "test_mean_ia": 0.7088,
+        "test_emopia_4q": 0.5144,
+        "model_jsd_pct_in_human": 90.5,
+        "forgetting_pct_signed": 0.378,
+        "held_out_piece_count": 20,
+        "replay_count": 44,
+        "replay_ratio": 0.08,
+        "rejections_logged_cumulative": 1100,
+        "round_wall_clock_sec": 330.2
+      },
+      {
+        "round": 2,
+        "kept_by_early_stopping": false,
+        "val_composite": 0.7649,
+        "test_composite": 0.7527,
+        "test_vel_mae": 15.089,
+        "test_mean_jsd": 0.1232,
+        "test_jsd_duration": 0.113,
+        "test_jsd_pedal": 0.2267,
+        "test_mean_ia": 0.7038,
+        "test_emopia_4q": 0.4904,
+        "model_jsd_pct_in_human": 91.7,
+        "forgetting_pct_signed": 0.648,
+        "held_out_piece_count": 20,
+        "replay_count": 44,
+        "replay_ratio": 0.08,
+        "rejections_logged_cumulative": 1100,
+        "round_wall_clock_sec": 333.7
+      },
+      {
+        "round": 3,
+        "kept_by_early_stopping": false,
+        "val_composite": 0.7618,
+        "test_composite": 0.7514,
+        "test_vel_mae": 14.981,
+        "test_mean_jsd": 0.1253,
+        "test_jsd_duration": 0.1145,
+        "test_jsd_pedal": 0.2298,
+        "test_mean_ia": 0.7003,
+        "test_emopia_4q": 0.5144,
+        "model_jsd_pct_in_human": 92.1,
+        "forgetting_pct_signed": 1.054,
+        "held_out_piece_count": 20,
+        "replay_count": 44,
+        "replay_ratio": 0.08,
+        "rejections_logged_cumulative": 1100,
+        "round_wall_clock_sec": 338.1
+      }
+    ],
+    "wall_clock_sec": 1375.3,
+    "gpu_hours": 0.0
+  }
+}
