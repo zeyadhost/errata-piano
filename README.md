@@ -26,9 +26,9 @@ Pedal is now modeled as explicit segments with start beat, length, and depth, ra
 | Active-only depth JSD | 0.2507 | **0.1745** | 0.1426 | ≤0.16: misses by **0.0145** | **1.22x, passes a 1.25x rule** |
 | Dwell-duration JSD | 0.4335 | **0.2496** | 0.2394 | ≤0.26: **passes** | **1.04x, passes** |
 | Interval IoU | 0.6218 | **0.6558** | 0.6744 | ≥0.55: **passes** | **97.2% of floor, passes** |
-| Start/end boundary error | 1.6436 / 1.6344 | **0.9620 / 0.9779** | 1.0466 / 1.0593 | — | better than floor |
+| Start/end boundary error | 1.6436 / 1.6344 | **0.9620 / 0.9779** | 1.0466 / 1.0593 | — | better than floor on this boundary metric only |
 
-All three primary metrics strictly improve over the published head. The absolute 0.16 depth gate was written before the floor-weighting error was known, so both columns stay visible.
+All three primary metrics strictly improve over the published head. The absolute 0.16 depth gate was written before the floor-weighting error was known, so both columns stay visible. These are distributional and interval agreement measurements, not evidence that the model chooses human-like depth in context; the piece-level depth-spread test below is the stronger test, and the model fails it.
 
 Depth is not merely performer-style variance. Comparing each human and the explicit-segment model to the piece-level average human depth distribution gives human-to-piece-mean **0.1749** versus model-to-piece-mean **0.2952**. The model mean sits at the 95th percentile of the per-piece human spread on average and inside the widest human in only 5/22 multi-human pieces. Real depth error remains.
 
@@ -46,7 +46,7 @@ A single controlled capacity test was also run: same real-capture pool, frozen s
 | Dwell-duration JSD, raw backbone | 0.3279 | **0.2849** | **−0.0430** |
 | Interval IoU, raw backbone | 0.6162 | **0.6217** | **+0.0055** |
 
-The raw-backbone pedal gate reading is mixed rather than uniformly solved: active depth 0.1446 is **1.01x** the matched floor 0.1426 and passes the old absolute ≤0.16 gate; dwell 0.2849 is **1.19x** the floor 0.2394 but misses the old absolute ≤0.26 gate by 0.0249; interval IoU 0.6217 is **92.2%** of the floor 0.6744 and passes the old absolute ≥0.55 gate. These raw continuous-output rows are not a replacement for the better explicit-segment head above. Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and pedal/depth move too. Depth spread improved from the 77.7th to the 68.8th percentile but the model still sits inside the widest human in only 11 of 22 pieces: scaling helps, it does not solve piece-level depth structure. Velocity and duration JSD also slightly worsen. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
+The raw-backbone pedal gate reading is mixed rather than uniformly solved: active depth 0.1446 is **1.01x** the matched floor 0.1426 and passes the old absolute ≤0.16 gate as a marginal depth-distribution comparison only; dwell 0.2849 is **1.19x** the floor 0.2394 but misses the old absolute ≤0.26 gate by 0.0249; interval IoU 0.6217 is **92.2%** of the floor 0.6744 and passes the old absolute ≥0.55 gate. These raw continuous-output rows are not a replacement for the better explicit-segment head above, and the marginal depth row must not be read as human-like depth control. Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and the marginal pedal/depth rows move too. Depth spread improved from the 77.7th to the 68.8th percentile but the model still sits inside the widest human in only 11 of 22 pieces: scaling helps, it does not solve piece-level depth structure. Velocity and duration JSD also slightly worsen. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
 
 ## Headline numbers
 
