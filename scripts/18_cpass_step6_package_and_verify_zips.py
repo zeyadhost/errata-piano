@@ -604,11 +604,11 @@ def write_one_page_readme(static_bytes: int, static_files: int) -> Path:
 
 | Evaluation Dimension | Best Model (Closing Pass) | Human Ceiling / Floor | Verdict |
 | --- | ---: | ---: | --- |
-| **Expressive Mean 20-Bin JSD** (`<= 0.119` gate) | **`0.1111`** (`86.0th` human pct; `0.1118` S2 v2) | `0.0499` (`50.0th` pct) | **PASS** |
-| **Velocity / Duration / IOI / Pedal JSD** | `0.0408` / `0.1017` / `0.0966` / `0.2052` | `0.0263` / `0.0320` / `0.0259` / `0.1268` | Dur val `0.073` PASS; test `0.102` & Ped `0.205` MISS |
+| **Expressive Mean 20-Bin JSD** (`<= 0.119` gate) | **`0.1111`** (`86.0th` human pct; `0.1118` S2 v2) | `0.0499` original equal-pair; corrected matched floor `0.0591` | **PASS** |
+| **Velocity / Duration / IOI / Pedal JSD** | `0.0408` / `0.1017` / `0.0966` / `0.2052` | `0.0263` / `0.0320` / `0.0259` / `0.1268` original; matched floors `0.0318` / `0.0400` / `0.0332` / `0.1313` | Dur val `0.073` PASS; test `0.102` & Ped `0.205` MISS |
 | **Matched-Note Velocity `r` & Contour Dir.** | `0.2398` (`64.6%`) stoch / **`0.4801`** (`72.8%`) mean ODE | `0.6525` (`69.5%`) | **PASS (`>= 0.15`)**; i.i.d. noise halves `r` |
 | **Counterfactual Emotion 4Q Survival** | `0.5192` -> `0.3125` `[.253,.378]` (full: `0.2933` `[.236,.358]`) | `0.2500` chance (`0.560` EMOPIA test) | **Mostly global vel/tempo (`-77%` after norm)** |
-| **Dedicated Pedal Interval Head** | **IoU `0.6303`**; Start/End **`1.63 / 1.61` b**; JSD `0.2052` | IoU `0.7525`; `1.05 / 1.06` b; JSD `0.1268` | **IoU PASS (`>= 0.50`)**; JSD MISS (`<= 0.16`) |
+| **Dedicated Pedal Interval Head** | **IoU `0.6303`**; Start/End **`1.63 / 1.61` b**; JSD `0.2052` | IoU `0.7525` original (`0.6744` matched); `1.05 / 1.06` b; JSD `0.1268` original (`0.1313` matched) | **IoU PASS (`>= 0.50`)**; JSD MISS (`<= 0.16`) |
 | **Stage 3 Performer Affect (Cost vs Benefit)** | Unfrozen: `0.410` ID / `-9.5 pp` F1 / `+0.034` JSD; Frozen: `0.180` ID / `-0.0005` JSD | `0.100` chance | **Not recommended** |
 | **Stage 4 Unminimized Morsi (2024) Mistakes** | `wrong_octave 0.37%`, mix JSD **`0.0077`**, `mean_jsd 0.1112`, hard/easy `2.16x` | `wrong_octave 0.44%`; rate `43.1st` / rec `62.3rd` pct | **PASS (all realism tests)** |
 | **Stage 5 Rejection-Based Self-Evolution** | `1,100` rejections, pairwise critic `0.694`, early-stop keeps R0 (`+0.38%..+1.05%` fgt) | n/a | **Negative result at this scale** |

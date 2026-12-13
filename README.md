@@ -32,7 +32,7 @@ All three primary metrics strictly improve over the published head. The absolute
 
 Depth is not merely performer-style variance. Comparing each human and the explicit-segment model to the piece-level average human depth distribution gives human-to-piece-mean **0.1749** versus model-to-piece-mean **0.2952**. The model mean sits at the 95th percentile of the per-piece human spread on average and inside the widest human in only 5/22 multi-human pieces. Real depth error remains.
 
-A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4 (never bf16), with zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is regenerable from that script and can be released through HuggingFace after approval.
+A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4 (never bf16), with zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is published on HuggingFace as `piano-performer-14m.pt`. The original CPU-sized checkpoint is published there as `piano-performer-1.3m.pt`, with legacy alias `piano-performer-cfm.pt` kept for existing links. **The 14M model is the best-scoring model; the 1.3M model is the CPU-sized one.**
 
 | Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | 1.33M baseline | 14.09M scale | delta |
 | --- | ---: | ---: | ---: |
@@ -55,11 +55,11 @@ Original publication floor from 144 same-piece human ASAP test pairs: mean expre
 | What | Value | Note |
 | --- | --- | --- |
 | Mean expressive JSD | 0.1111 | passes the 0.119 gate, human 0.0499 equal-pair / 0.0591 matched |
-| Duration JSD | 0.1017 | was 0.2381 before the duration fix, human 0.0320 |
-| Velocity JSD | 0.0408 | human 0.0263 |
-| IOI JSD | 0.096 | |
-| Pedal JSD | 0.2052 | misses the 0.16 gate, human 0.1155, unsolved |
-| Pedal interval IoU | 0.6303 | passes the 0.50 gate, human ceiling 0.7525 |
+| Duration JSD | 0.1017 | was 0.2381 before the duration fix, human 0.0320 original / 0.0400 matched |
+| Velocity JSD | 0.0408 | human 0.0263 original / 0.0318 matched |
+| IOI JSD | 0.096 | matched human floor 0.0332 |
+| Pedal JSD | 0.2052 | misses the 0.16 gate, human 0.1155 original / 0.1313 matched pooled, superseded by correction above |
+| Pedal interval IoU | 0.6303 | passes the 0.50 gate, human ceiling 0.7525 original / 0.6744 matched |
 | Pedal boundary error | 1.63 and 1.61 beats | cut 32 percent from 2.39 |
 | Matched velocity r, stochastic decode | 0.2398 | above the 0.15 floor |
 | Matched velocity r, mean ODE decode | 0.4801 | human 0.6525 |
@@ -120,7 +120,7 @@ Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 
 
 ## Model card
 
-[zeyadhost/piano-performer-cfm](https://huggingface.co/zeyadhost/piano-performer-cfm) holds the weights, the normaliser, the imperfection parameters and the architecture config. Short version: 1,328,837 parameters, `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
+[zeyadhost/piano-performer-cfm](https://huggingface.co/zeyadhost/piano-performer-cfm) holds the weights, the normaliser, the imperfection parameters and the architecture config. `piano-performer-14m.pt` is the best-scoring 14,092,037-parameter model; `piano-performer-1.3m.pt` is the CPU-sized 1,328,837-parameter model, and `piano-performer-cfm.pt` remains as a backward-compatible alias for it. Short version for the 1.3M model: `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
 
 ## Demo
 
