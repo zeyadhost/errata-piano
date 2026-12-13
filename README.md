@@ -32,7 +32,7 @@ All three primary metrics strictly improve over the published head. The absolute
 
 Depth is not merely performer-style variance. Comparing each human and the explicit-segment model to the piece-level average human depth distribution gives human-to-piece-mean **0.1749** versus model-to-piece-mean **0.2952**. The model mean sits at the 95th percentile of the per-piece human spread on average and inside the widest human in only 5/22 multi-human pieces. Real depth error remains.
 
-A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters, fp16 with GradScaler on a Tesla T4, zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is regenerable from that script and can be released through HuggingFace after approval.
+A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4 (never bf16), with zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is regenerable from that script and can be released through HuggingFace after approval.
 
 | Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | 1.33M baseline | 14.09M scale | delta |
 | --- | ---: | ---: | ---: |
@@ -42,9 +42,11 @@ A single controlled capacity test was also run: same real-capture pool, frozen s
 | IOI JSD | 0.0961 | **0.0895** | **−0.0067** |
 | Pedal JSD | 0.1960 | **0.1632** | **−0.0328** |
 | Matched velocity r | 0.2436 | **0.2969** | **+0.0533** |
-| Active-depth JSD, secondary | 0.1662 | **0.1446** | **−0.0216** |
+| Active-depth JSD | 0.1662 | **0.1446** | **−0.0216** |
+| Dwell-duration JSD, raw backbone | 0.3279 | **0.2849** | **−0.0430** |
+| Interval IoU, raw backbone | 0.6162 | **0.6217** | **+0.0055** |
 
-Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and pedal/depth move too. It is not a complete solution: velocity and duration JSD slightly worsen, and scaled depth is still outside the piece-level human spread in half the multi-human pieces. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
+The raw-backbone pedal gate reading is mixed rather than uniformly solved: active depth 0.1446 is **1.01x** the matched floor 0.1426 and passes the old absolute ≤0.16 gate; dwell 0.2849 is **1.19x** the floor 0.2394 but misses the old absolute ≤0.26 gate by 0.0249; interval IoU 0.6217 is **92.2%** of the floor 0.6744 and passes the old absolute ≥0.55 gate. These raw continuous-output rows are not a replacement for the better explicit-segment head above. Mean-ODE matched velocity correlation improves from **0.4843 to 0.5309**; the human value remains 0.6525. Scaling therefore improves mean JSD and matched velocity correlation together, and pedal/depth move too. Depth spread improved from the 77.7th to the 68.8th percentile but the model still sits inside the widest human in only 11 of 22 pieces: scaling helps, it does not solve piece-level depth structure. Velocity and duration JSD also slightly worsen. Full correction details and retained negatives are in `outputs/post_publication_correction_scaleup.md`.
 
 ## Headline numbers
 
