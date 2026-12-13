@@ -3,8 +3,10 @@ message: "If you use this code, cite it as below."
 title: "piano-performer: a symbolic piano performance model, a human error channel, and a seven-test benchmark"
 abstract: "A score-to-performance model for solo piano that writes timing, velocity and sustain pedal for a MIDI or MusicXML score, plus the benchmark used to score it against human performances."
 authors:
-  - name: zeyad
+  - given-names: Zeyad
+    family-names: Bekhet
     alias: zeyadhost
+    website: "https://github.com/zeyadhost"
 date-released: 2026-12-13
 license: MIT
 type: software
