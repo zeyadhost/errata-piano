@@ -1,5 +1,5 @@
 {
-  "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+  "checkpoint": "checkpoints/errata-1.3m.pt",
   "cfg_scale": 1.6,
   "sigma_0": 1.0,
   "source_id": 0,

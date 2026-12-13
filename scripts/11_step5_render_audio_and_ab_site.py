@@ -464,7 +464,7 @@ async def main() -> None:
 
     # Load best Pass-Two decoupled model (Stage 5 v2 if early-stopped round > 0, else Stage 2 v2 primary!)
     ck5_path = CHECKPOINTS_DIR / "stage5_v2_self_evolution.pt"
-    ck2_path = CHECKPOINTS_DIR / "stage2_cfm_v2.pt"
+    ck2_path = CHECKPOINTS_DIR / "errata-1.3m.pt"
     use_s5 = False
     if ck5_path.exists():
         ck5 = torch.load(ck5_path, map_location="cpu", weights_only=False)
@@ -484,7 +484,7 @@ async def main() -> None:
         model.load_state_dict(ckpt["base_model_state"])
     else:
         ckpt = torch.load(ck2_path, map_location="cpu", weights_only=False)
-        ckpt_rel = "checkpoints/stage2_cfm_v2.pt"
+        ckpt_rel = "checkpoints/errata-1.3m.pt"
         hp = ckpt["hyperparams"]
         norm = TargetNormalizer.from_state_dict(ckpt["normalizer"])
         sel_cfg, sel_sig = float(ckpt["selected_cfg_scale"]), float(ckpt["selected_sigma_0"])

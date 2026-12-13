@@ -120,7 +120,7 @@
       "summary": {
         "model_name": "s2_v2_asap_only",
         "data_regime": "ASAP only (+ EMOPIA)",
-        "checkpoint": "checkpoints/stage2_cfm_v2_asap_only.pt",
+        "checkpoint": "checkpoints/errata-1.3m_asap_only.pt",
         "checkpoint_sha256": "af654b956bc91ff3",
         "n_train_perfs": 555,
         "cfg_scale": 1.6,
@@ -222,7 +222,7 @@
       "summary": {
         "model_name": "s2_v2_asap_maestro",
         "data_regime": "ASAP + MAESTRO (Real Capture \u2014 Primary)",
-        "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+        "checkpoint": "checkpoints/errata-1.3m.pt",
         "checkpoint_sha256": "355f18f90e5b464b",
         "n_train_perfs": 1377,
         "cfg_scale": 1.6,
@@ -324,7 +324,7 @@
       "summary": {
         "model_name": "s2_v2_asap_maestro_pc_notes",
         "data_regime": "ASAP + MAESTRO + PianoCoRe (notes/coarse timing only)",
-        "checkpoint": "checkpoints/stage2_cfm_v2_pc_notes.pt",
+        "checkpoint": "checkpoints/errata-1.3m_pc_notes.pt",
         "checkpoint_sha256": "f7177c4cc77bb6af",
         "n_train_perfs": 8677,
         "cfg_scale": 1.6,

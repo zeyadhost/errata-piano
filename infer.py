@@ -198,7 +198,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Score to piano performance with the Stage 2 flow-matching checkpoint.")
     parser.add_argument("--score", required=True, help="score MIDI (.mid, .midi) or MusicXML (.xml, .musicxml, .mxl)")
     parser.add_argument("--out", required=True, help="path of the performance MIDI to write")
-    parser.add_argument("--checkpoint", default=str(ROOT / "checkpoints" / "stage2_cfm_v2.pt"))
+    parser.add_argument("--checkpoint", default=str(ROOT / "checkpoints" / "errata-1.3m.pt"))
     parser.add_argument("--quadrant", type=int, choices=[0, 1, 2, 3], default=None,
                         help="EMOPIA mood quadrant: 0 joyful, 1 stormy, 2 melancholic, 3 calm")
     parser.add_argument("--valence", type=float, default=0.0)

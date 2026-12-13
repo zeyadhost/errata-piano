@@ -3,7 +3,7 @@
   "provenance": {
     "script": "scripts/22_pedal_decoder_validation_sweep.py",
     "selection_split": "harness/asap_split_v1.json validation only",
-    "cache": "/home/ubuntu/repos/piano-performer/outputs/pedal_decoder_prediction_cache_valtest.pkl",
+    "cache": "/home/ubuntu/repos/errata-piano/outputs/pedal_decoder_prediction_cache_valtest.pkl",
     "depth_metric_approximation": "active depth weighted by segment duration in score beats; final frozen-test numbers must use the published 10Hz performance-time metric",
     "seed": 42
   },

@@ -595,7 +595,9 @@ def verify_firefox_file_url(file_url: str) -> Dict[str, Any]:
 
 def write_one_page_readme(static_bytes: int, static_files: int) -> Path:
     """Crisp one-page README with the exact headline numbers a reader needs first."""
-    readme = f"""# Symbolic Piano Performance Synthesis — Deliverables Guide
+    readme = f"""# Errata: a piano model that makes human mistakes, and a seven test benchmark for expressive performance
+
+## Deliverables Guide
 
 **Compute spent:** `0.00` GPU hours (`$0.00` USD; `$4.00` workspace GPU budget untouched; 100% CPU).
 **Frozen evaluation split:** (n)ASAP test split (`harness/asap_split_v1.json`, SHA256 `738e0d81...`, `n = 109` performances across `26` pieces; zero test-piece overlap across all training corpora).

@@ -1,6 +1,6 @@
-# piano-performer
+# Errata: a piano model that makes human mistakes, and a seven test benchmark for expressive performance
 
-A score to performance model for solo piano, and the benchmark used to score it. You give it the notes of a score, as MIDI or MusicXML, and it writes back the performance: onset, offset, velocity and sustain pedal for every note, under an emotion condition (valence, arousal, tension) and an optional text condition. The model is a conditional flow-matching transformer with 1,328,837 parameters. It runs on CPU in seconds. Alongside it sits a seven-test benchmark that scores a symbolic performance against human performances, a human mistake channel that adds wrong notes, wrong octaves and timing slips at human rates, an affect-state variant that was built and is not recommended, and a self-evolution loop that was tested and did not work. Those negatives are part of the contribution. Every number below comes from a checkpoint on a frozen, piece-level (n)ASAP test split, at a stated cfg scale and seed, and every raw result file is in `outputs/`.
+Errata is a score-to-performance model for solo piano, and the benchmark used to score it. You give it the notes of a score, as MIDI or MusicXML, and it writes back the performance: onset, offset, velocity and sustain pedal for every note, under an emotion condition (valence, arousal, tension) and an optional text condition. Errata-1.3M is a conditional flow-matching transformer with 1,328,837 parameters and runs on CPU in seconds; Errata-14M is the best-scoring 14,092,037-parameter scale-up. Alongside it sits a seven-test benchmark that scores a symbolic performance against human performances, a human mistake channel that adds wrong notes, wrong octaves and timing slips at human rates, an affect-state variant that was built and is not recommended, and a self-evolution loop that was tested and did not work. Those negatives are part of the contribution. Every number below comes from a checkpoint on a frozen, piece-level (n)ASAP test split, at a stated cfg scale and seed, and every raw result file is in `outputs/`.
 
 
 ## Correction and continuation, 2026-12-13
@@ -32,9 +32,9 @@ All three primary metrics strictly improve over the published head. The absolute
 
 Depth is not merely performer-style variance. Comparing each human and the explicit-segment model to the piece-level average human depth distribution gives human-to-piece-mean **0.1749** versus model-to-piece-mean **0.2952**. The model mean sits at the 95th percentile of the per-piece human spread on average and inside the widest human in only 5/22 multi-human pieces. Real depth error remains.
 
-A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4 (never bf16), with zero NaN batches. Scaled checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB scaled checkpoint is not committed to git, consistent with the repository's checkpoint policy; it is published on HuggingFace as `piano-performer-14m.pt`. The original CPU-sized checkpoint is published there as `piano-performer-1.3m.pt`, with legacy alias `piano-performer-cfm.pt` kept for existing links. **The 14M model is the best-scoring model; the 1.3M model is the CPU-sized one.**
+A single controlled capacity test was also run: same real-capture pool, frozen split, training mixture, cfg, seed rule, and metric scripts; 1,328,837 parameters versus **14,092,037** parameters. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4 (never bf16), with zero NaN batches. Errata-14M checkpoint SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`; script `scripts/37_stage2_t4_scaleup.py`. The 57 MB Errata-14M checkpoint is not committed to git, consistent with the repository's checkpoint policy; the release filename is `errata-14m.pt`. The original CPU-sized checkpoint filename is `errata-1.3m.pt`. **Errata-14M is the best-scoring model; Errata-1.3M is the CPU-sized one.**
 
-| Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | 1.33M baseline | 14.09M scale | delta |
+| Frozen-test measure, stochastic cfg 1.60 sigma0 1.00 | Errata-1.3M | Errata-14M | delta |
 | --- | ---: | ---: | ---: |
 | Mean expressive JSD | 0.1085 | **0.1003** | **−0.0081** |
 | Velocity JSD | 0.0427 | 0.0468 | +0.0041, worse |
@@ -50,7 +50,7 @@ The raw-backbone pedal gate reading is mixed rather than uniformly solved: activ
 
 ## Headline numbers
 
-Original publication floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499 under the superseded equal-pair weighting, velocity MAE 10.37, matched velocity r 0.6525. The corrected matched floor is 0.0591, shown above. The table below preserves the original baseline rows; the model is `checkpoints/stage2_cfm_v2.pt` at cfg 1.60, source token 0.
+Original publication floor from 144 same-piece human ASAP test pairs: mean expressive JSD 0.0499 under the superseded equal-pair weighting, velocity MAE 10.37, matched velocity r 0.6525. The corrected matched floor is 0.0591, shown above. The table below preserves the original baseline rows; the model is `checkpoints/errata-1.3m.pt` at cfg 1.60, source token 0.
 
 | What | Value | Note |
 | --- | --- | --- |
@@ -78,6 +78,8 @@ Original publication floor from 144 same-piece human ASAP test pairs: mean expre
 ## Install and run
 
 ```bash
+git clone https://github.com/zeyadhost/errata-piano.git
+cd errata-piano
 python -m venv .venv && . .venv/bin/activate && pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 python infer.py --score score.mid --out performance.mid --quadrant 2
@@ -92,7 +94,7 @@ src/piano_perf/     models (stage 1 to 5), midi_io, evaluation, emotion, dataset
 scripts/            25 pipeline scripts, numbered in run order
 harness/            the 7-test benchmark, the frozen split, the blind A/B app and generator
 outputs/            measured result JSONs from every pass, including the closing pass
-checkpoints/        stage2_cfm_v2.pt (6.6 MB), stage3_pedal_interval_head.pt (2.5 MB), stage3_pedal_segment_head_v1.pt (2.5 MB)
+checkpoints/        errata-1.3m.pt (6.6 MB), stage3_pedal_interval_head.pt (2.5 MB), stage3_pedal_segment_head_v1.pt (2.5 MB)
 data/processed/     dataset audit JSONs, no raw corpora
 infer.py            score in, performance out
 qualia.py           display shim, see Reproduce
@@ -100,7 +102,7 @@ qualia.py           display shim, see Reproduce
 
 The other 20 checkpoints from the original run are not here. Each is regenerable from the numbered scripts, and the set is on HuggingFace next to the paper model. The included files are the backbone that produced the published numbers, the original pedal interval head, and the corrected explicit pedal segment head, so the paper's results and the correction can be re-scored without retraining.
 
-`checkpoints/stage2_cfm_v2.pt` is the paper's backbone, `sha256` `355f18f90e5b464b0...`. `checkpoints/stage3_pedal_interval_head.pt` is the original pedal interval head, `sha256` `08a7118ae97aa727...`. `checkpoints/stage3_pedal_segment_head_v1.pt` is the explicit segment pedal head, `sha256` `e95777b234c86a...`. Full hashes are in `checkpoints/SHA256SUMS.txt`, which is what a clone should check against.
+`checkpoints/errata-1.3m.pt` is the paper's backbone, `sha256` `355f18f90e5b464b0...`. `checkpoints/stage3_pedal_interval_head.pt` is the original pedal interval head, `sha256` `08a7118ae97aa727...`. `checkpoints/stage3_pedal_segment_head_v1.pt` is the explicit segment pedal head, `sha256` `e95777b234c86a...`. Full hashes are in `checkpoints/SHA256SUMS.txt`, which is what a clone should check against.
 
 ## The benchmark
 
@@ -120,7 +122,7 @@ Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 
 
 ## Model card
 
-[zeyadhost/piano-performer-cfm](https://huggingface.co/zeyadhost/piano-performer-cfm) holds the weights, the normaliser, the imperfection parameters and the architecture config. `piano-performer-14m.pt` is the best-scoring 14,092,037-parameter model; `piano-performer-1.3m.pt` is the CPU-sized 1,328,837-parameter model, and `piano-performer-cfm.pt` remains as a backward-compatible alias for it. Short version for the 1.3M model: `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
+The HuggingFace model repository target is [zeyadhost/errata-piano](https://huggingface.co/zeyadhost/errata-piano). It holds the weights, the normaliser, the imperfection parameters and the architecture config. `errata-14m.pt` is Errata-14M, the best-scoring 14,092,037-parameter model; `errata-1.3m.pt` is Errata-1.3M, the CPU-sized 1,328,837-parameter model. Short version for Errata-1.3M: `d_model` 160, 4 heads, 3 transformer blocks. Input is 18 score features per note plus pitch. Condition is flow time, a 3-d emotion vector in [-1, 1], a 384-d all-MiniLM-L6-v2 text embedding, and a domain id of 0 for real MIDI capture at inference. Output is 5 continuous targets per note: log bar-level seconds per beat, onset deviation in beats, log duration ratio in beats, velocity over 127, and pedal level over 127. Inference runs 12 explicit Euler steps, window length 128, stride 96, classifier-free guidance 1.60, sigma_0 1.00. The weights carry the licence on that model page, which is non-commercial.
 
 ## Demo
 

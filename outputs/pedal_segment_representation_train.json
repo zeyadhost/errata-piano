@@ -1,7 +1,7 @@
 {
   "wall_clock_sec": 289.06,
   "script": "scripts/23_pedal_segment_representation.py",
-  "checkpoint": "/home/ubuntu/repos/piano-performer/checkpoints/stage3_pedal_segment_head_v1.pt",
+  "checkpoint": "/home/ubuntu/repos/errata-piano/checkpoints/stage3_pedal_segment_head_v1.pt",
   "split": "harness/asap_split_v1.json; train/val only, zero test use",
   "device": "cuda",
   "fp16_grad_scaler": true,

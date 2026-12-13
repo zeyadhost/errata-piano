@@ -256,7 +256,7 @@ async def main() -> None:
     # 3. Evaluate Pass-Two Primary Model (Stage 2 v2 ASAP + MAESTRO, cfg=1.60, sigma0=1.00, source_id=0)
     #    PLUS also evaluate deterministic mean-flow (sigma0=0.0, cfg=1.60) to separate stochastic variance from phrase-level signal!
     print("Evaluating Stage 2 v2 Primary (ASAP + MAESTRO, cfg=1.60, sigma0=1.00 AND sigma0=0.00 deterministic mean)...")
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]; norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"]); sel_sig = float(ck2["selected_sigma_0"])
     m2 = Stage2CFMModel(d_model=hp2["d_model"], nhead=hp2["nhead"], num_layers=hp2["num_layers"], dim_ff=hp2["dim_ff"], dropout=hp2["dropout"], use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=0.0)
@@ -274,10 +274,10 @@ async def main() -> None:
                     seed=DEFAULT_SEED + _i * 1000 + b_st[0],
                 )
             preds.append(predict_full_piece_batched(it, _b2, window_len=128, stride=96))
-        all_rows.append(eval_model_agreement(tag, "checkpoints/stage2_cfm_v2.pt", preds, is_v2=True))
+        all_rows.append(eval_model_agreement(tag, "checkpoints/errata-1.3m.pt", preds, is_v2=True))
 
     # 4. Also check ASAP-only v2 checkpoint for comparison
-    ck2a = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2_asap_only.pt", map_location="cpu", weights_only=False)
+    ck2a = torch.load(CHECKPOINTS_DIR / "errata-1.3m_asap_only.pt", map_location="cpu", weights_only=False)
     m2a = Stage2CFMModel(d_model=hp2["d_model"], nhead=hp2["nhead"], num_layers=hp2["num_layers"], dim_ff=hp2["dim_ff"], dropout=hp2["dropout"], use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=0.0)
     m2a.load_state_dict(ck2a["model_state"]); m2a.eval()
     p2a = []
@@ -287,7 +287,7 @@ async def main() -> None:
         def _b2a(sf_b, pit_b, pm_b, b_st, _i=idx_i, _v=v_np, _t=t_np):
             return s08.sample_v2_batch(m2a, norm2, sf_b, pit_b, pm_b, _v, _t, mode="both_on", num_steps=hp2["ode_steps"], cfg_scale=sel_cfg, sigma_0=sel_sig, seed=DEFAULT_SEED + _i * 1000 + b_st[0])
         p2a.append(predict_full_piece_batched(it, _b2a, window_len=128, stride=96))
-    all_rows.append(eval_model_agreement("stage2_v2_asap_only", "checkpoints/stage2_cfm_v2_asap_only.pt", p2a, is_v2=True))
+    all_rows.append(eval_model_agreement("stage2_v2_asap_only", "checkpoints/errata-1.3m_asap_only.pt", p2a, is_v2=True))
 
     out_path = OUTPUTS_DIR / "cpass_step1_matched_agreement.json"
     out_path.write_text(json.dumps({"wall_clock_sec": round(time.time() - t0, 1), "rows": all_rows}, indent=2), encoding="utf-8")

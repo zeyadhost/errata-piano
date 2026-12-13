@@ -1,4 +1,4 @@
-# Symbolic Piano Performance Evaluation Harness
+# Errata Evaluation Harness
 
 One-command evaluation harness covering all 7 required tests against the frozen piece-level (n)ASAP test split (`harness/asap_split_v1.json`).
 

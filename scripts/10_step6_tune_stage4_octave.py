@@ -2,7 +2,7 @@
 
 Removes the artificial 0.02 minimum prior floor that inflated wrong_octave to 2.1% (5x human 0.44%),
 calibrating strictly on ASAP train empirical shares (floor 0.003) and re-evaluating over the Pass-Two
-primary decoupled Stage 2 model (`checkpoints/stage2_cfm_v2.pt`), reporting exact model percentiles
+primary decoupled Stage 2 model (`checkpoints/errata-1.3m.pt`), reporting exact model percentiles
 inside the same-piece human test distribution.
 """
 
@@ -124,8 +124,8 @@ async def main() -> None:
     ckpt_p = CHECKPOINTS_DIR / "stage4_imperfection_v2.pt"
     torch.save({"stage": "stage4_imperfection_v2", "imperfection_params": params.__dict__, "calibrated_on": "asap_train", "never_minimized_in_loss": True, "seed": DEFAULT_SEED}, ckpt_p)
 
-    # 2. Load Pass-Two primary decoupled Stage 2 model (`checkpoints/stage2_cfm_v2.pt`) and evaluate Stage 4 v2!
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    # 2. Load Pass-Two primary decoupled Stage 2 model (`checkpoints/errata-1.3m.pt`) and evaluate Stage 4 v2!
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]
     norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"])

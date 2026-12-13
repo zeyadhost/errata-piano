@@ -2,7 +2,7 @@
 
 ## Stage
 
-No-training CPU diagnosis of `stage2_cfm_v2.pt` plus `stage3_pedal_interval_head.pt`. No model training, no published-repository modification.
+No-training CPU diagnosis of `errata-1.3m.pt` plus `stage3_pedal_interval_head.pt`. No model training, no published-repository modification.
 
 ## What runs now
 

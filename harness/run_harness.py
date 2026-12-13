@@ -1,4 +1,4 @@
-"""One-command 7-Test Evaluation Harness for Symbolic Piano Performance Models.
+"""One-command 7-Test Evaluation Harness for Errata piano performance models.
 
 Usage:
     python harness/run_harness.py --all
@@ -330,7 +330,7 @@ def run_self_evolution() -> Dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Symbolic Piano Performance 7-Test Evaluation Harness")
+    parser = argparse.ArgumentParser(description="Errata 7-Test Evaluation Harness")
     parser.add_argument("--all", action="store_true", help="Run all 7 tests")
     parser.add_argument("--test", choices=ALL_TESTS, help="Run a single named test")
     args = parser.parse_args()

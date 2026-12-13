@@ -5,7 +5,7 @@ Design (strictly per Step 4):
      72 rejections/round insufficient).
   2. Adds strict EARLY STOPPING on validation composite (never keeps a round that lowers val composite, while
      still reporting ALL 4 rounds 0..3).
-  3. Runs ONE real fix attempt on FROZEN Pass-Two primary decoupled Stage 2 backbone (`checkpoints/stage2_cfm_v2.pt`):
+  3. Runs ONE real fix attempt on FROZEN Pass-Two primary decoupled Stage 2 backbone (`checkpoints/errata-1.3m.pt`):
      - Generates candidate takes across ASAP train windows, building a mistake log of >= 1,000 REJECTED takes
        with explicit failure reasons (`outputs/self_evolution_v2/mistake_log_1000plus.jsonl`).
      - Trains a PAIRWISE PREFERENCE CRITIC (Bradley-Terry loss P(winner > loser) = sigmoid(s(w) - s(l))) on
@@ -104,8 +104,8 @@ async def main() -> None:
     text_enc = CachedSentenceEncoder(DATA_PROCESSED / "minilm_cache.json")
     quad_text_embs = {q: text_enc.encode([quad_texts[q][0]])[0] for q in range(4)}
 
-    # Load FROZEN Pass-Two primary decoupled Stage 2 model (`checkpoints/stage2_cfm_v2.pt`)
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    # Load FROZEN Pass-Two primary decoupled Stage 2 model (`checkpoints/errata-1.3m.pt`)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]
     norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"])

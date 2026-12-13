@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, cite it as below."
-title: "piano-performer: a symbolic piano performance model, a human error channel, and a seven-test benchmark"
+title: "Errata: a piano model that makes human mistakes, and a seven test benchmark for expressive performance"
 abstract: "A score-to-performance model for solo piano that writes timing, velocity and sustain pedal for a MIDI or MusicXML score, plus the benchmark used to score it against human performances."
 authors:
   - given-names: Zeyad
@@ -10,7 +10,7 @@ authors:
 date-released: 2026-12-13
 license: MIT
 type: software
-repository-code: "https://github.com/zeyadhost/piano-performer"
+repository-code: "https://github.com/zeyadhost/errata-piano"
 keywords:
   - piano
   - music performance

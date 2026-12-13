@@ -4,7 +4,7 @@ Pass One unfrozen Stage 3 dropped comparable_note_f1 from 0.8558 -> 0.7613 (-9.4
 mean_jsd from 0.1577 -> 0.1918 (+0.0341) in exchange for 0.410 10-way performer ID.
 
 Cheap Fix:
-  - FREEZE 100% of the Pass Two Stage 2 backbone (`checkpoints/stage2_cfm_v2.pt`).
+  - FREEZE 100% of the Pass Two Stage 2 backbone (`checkpoints/errata-1.3m.pt`).
   - Train ONLY the recurrent GRU Affect module + zero-initialized gated FiLM residual
     (both AdaLN affect_cond injection and tiny velocity-field FiLM residual) with 20% null-affect replay.
   - Evaluate comparable_note_f1 (matched score notes, per-piece mean +/- SD across 26 test pieces),
@@ -240,7 +240,7 @@ async def main() -> None:
     text_enc = CachedSentenceEncoder(DATA_PROCESSED / "minilm_cache.json")
     quad_text_embs = {q: text_enc.encode([quad_texts[q][0]])[0] for q in range(4)}
 
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]; norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"]); sel_sig = float(ck2["selected_sigma_0"])
     base2 = Stage2CFMModel(
@@ -321,7 +321,7 @@ async def main() -> None:
     model.load_state_dict(best_st); model.eval()
     torch.save({
         "model_state": model.state_dict(),
-        "base_ckpt": "checkpoints/stage2_cfm_v2.pt",
+        "base_ckpt": "checkpoints/errata-1.3m.pt",
         "performer_vocab": perf_vocab,
         "selected_cfg_scale": sel_cfg,
         "selected_sigma_0": sel_sig,

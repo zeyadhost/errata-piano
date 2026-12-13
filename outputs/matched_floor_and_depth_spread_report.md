@@ -64,4 +64,4 @@ The following did not survive validation and remain part of the evidence: autore
 
 1. Train one controlled 10–30M parameter Stage 2 comparison on the same real-capture pool, frozen split, seed/cfg rule, fp16 with GradScaler on the T4.
 2. Evaluate mean JSD and matched velocity correlation with the same metric scripts; carry pedal depth as a secondary readout.
-3. If scaling improves velocity/dwell but leaves depth flat, report that as independent evidence for the depth ceiling; if depth moves, re-run the same human-average spread test for the scaled model.
+3. If scaling improves velocity/dwell but leaves depth flat, report that as independent evidence for the depth ceiling; if depth moves, re-run the same human-average spread test for Errata-14M.

@@ -84,7 +84,7 @@ def init_analysis_worker(train_bin_values: List[List[float]]) -> None:
     torch.set_num_threads(1)
     seed_everything(DEFAULT_SEED)
     s08, s15 = load_script_modules()
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]
     base = Stage2CFMModel(
         d_model=hp2["d_model"], nhead=hp2["nhead"], num_layers=hp2["num_layers"],
@@ -383,7 +383,7 @@ def main() -> None:
         "pedal_jsd_mean": float(np.mean([x["jsd_pedal"] for x in human_pairs])) if human_pairs else float("nan"),
     }
 
-    ck2_path = CHECKPOINTS_DIR / "stage2_cfm_v2.pt"
+    ck2_path = CHECKPOINTS_DIR / "errata-1.3m.pt"
     p_path = CHECKPOINTS_DIR / "stage3_pedal_interval_head.pt"
     ck2 = torch.load(ck2_path, map_location="cpu", weights_only=False)
     p_ck = torch.load(p_path, map_location="cpu", weights_only=False)
@@ -391,7 +391,7 @@ def main() -> None:
         "script": "scripts/20_pedal_depth_diagnosis.py",
         "split": "harness/asap_split_v1.json frozen ASAP test; pieces disjoint from train/val",
         "split_sha256": split.get("sha256"),
-        "stage2_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+        "stage2_checkpoint": "checkpoints/errata-1.3m.pt",
         "stage2_sha256": sha256_file(ck2_path),
         "pedal_head_checkpoint": "checkpoints/stage3_pedal_interval_head.pt",
         "pedal_head_sha256": sha256_file(p_path),

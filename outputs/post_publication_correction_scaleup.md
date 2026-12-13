@@ -1,4 +1,6 @@
-# Post-Publication Correction: Matched Floors, Pedal, Depth, and T4 Scale-Up
+# Errata: a piano model that makes human mistakes, and a seven test benchmark for expressive performance
+
+## Post-Publication Correction: Matched Floors, Pedal, Depth, and T4 Scale-Up
 
 ## Stage
 
@@ -68,7 +70,7 @@ If the model were only failing to resemble one specific human, it would sit insi
 
 One controlled comparison, no sweep. Same real-capture pool (ASAP train + clean non-test MAESTRO + EMOPIA), same frozen split, same training mixture and step budget, same cfg 1.60, same seed rule, same metric scripts. The only intended changes are capacity and fp16 execution. Training ran 10 epochs, best epoch 10, in fp16 autocast with GradScaler on a Tesla T4, never bf16.
 
-| property | baseline | scaled |
+| property | Errata-1.3M | Errata-14M |
 |---|---:|---:|
 | parameters | 1,328,837 | **14,092,037** |
 | transformer | d160, 4 heads, 3 layers, ff384 | **d384, 6 heads, 6 layers, ff960** |
@@ -76,11 +78,11 @@ One controlled comparison, no sweep. Same real-capture pool (ASAP train + clean 
 | validation CFM loss | 0.7751 | **0.7147** |
 | NaN/Inf batches | — | **0** |
 
-Scaled checkpoint: `checkpoints/stage2_cfm_v2_t4scale14m.pt`, SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`. The 57 MB checkpoint is intentionally not committed to git, consistent with the repository's checkpoint policy; it is regenerable from `scripts/37_stage2_t4_scaleup.py` and can be released through HuggingFace after approval. Baseline checkpoint SHA256 `355f18f90e5b464b0d551f36bc4956f4e9a38fdeee447c55e96db6d88953a035`.
+Errata-14M checkpoint: `checkpoints/errata-14m.pt`, SHA256 `fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0`. The 57 MB checkpoint is intentionally not committed to git, consistent with the repository's checkpoint policy; it is regenerable from `scripts/37_stage2_t4_scaleup.py` and is the `errata-14m.pt` release asset. Errata-1.3M checkpoint SHA256 `355f18f90e5b464b0d551f36bc4956f4e9a38fdeee447c55e96db6d88953a035`.
 
 Frozen-test controlled comparison, with both models re-measured through the same evaluation path:
 
-| metric, stochastic cfg 1.60 sigma0 1.00 | 1.33M baseline | 14.09M scale | delta |
+| metric, stochastic cfg 1.60 sigma0 1.00 | Errata-1.3M | Errata-14M | delta |
 |---|---:|---:|---:|
 | mean expressive JSD | 0.1085 | **0.1003** | **−0.0081** |
 | velocity JSD | 0.0427 | 0.0468 | +0.0041, worse |
@@ -94,12 +96,12 @@ Frozen-test controlled comparison, with both models re-measured through the same
 
 Mean-ODE matched velocity correlation, the decode behind the published 0.48 row, also improves: **0.4843 to 0.5309** (+0.0466). Human matched velocity correlation remains 0.6525. Raw-backbone pedal gate reading: active depth 0.1446 is **1.01x** the matched floor 0.1426 and passes the old absolute ≤0.16 gate; dwell 0.2849 is **1.19x** the floor 0.2394 but misses the old absolute ≤0.26 gate by 0.0249; interval IoU 0.6217 is **92.2%** of the floor 0.6744 and passes the old absolute ≥0.55 gate. These are raw continuous-output rows, distinct from the stronger explicit-segment head.
 
-The scaled model's depth-spread position improves but is not solved:
+Errata-14M's depth-spread position improves but is not solved:
 
 | model | model-to-piece-mean depth JSD | mean per-piece percentile | pieces inside max human |
 |---|---:|---:|---:|
-| 1.33M baseline backbone | 0.2898 | 77.7% | 11/22 |
-| 14.09M scaled backbone | **0.2742** | **68.8%** | **11/22** |
+| Errata-1.3M backbone | 0.2898 | 77.7% | 11/22 |
+| Errata-14M backbone | **0.2742** | **68.8%** | **11/22** |
 
 Scaling therefore improves mean JSD, matched velocity correlation, pedal JSD, and depth together. It does not confirm a pure capacity-independent style ceiling. Depth spread improved from the 77.7th to the 68.8th percentile but the model still sits inside the widest human in only 11 of 22 pieces: scaling helps, it does not solve piece-level depth structure. It also does not close the gap to human phrasing: stochastic velocity correlation remains far below 0.6525.
 
@@ -114,7 +116,7 @@ Scaling therefore improves mean JSD, matched velocity correlation, pedal JSD, an
 
 ## Provenance notes
 
-The processed dataset caches were regenerated from the raw corpora because they are explicitly excluded from publication. The regenerated ASAP target normalizer exactly matches the published checkpoint normalizer to floating-point precision, and the MAESTRO pool is 822 performances / 3286 windows as in the published run. The controlled baseline was re-measured through the same GPU evaluation path as the scaled model; it is close to, but not bit-identical with, the published CPU record (mean JSD 0.1085 here versus 0.1118 in the earlier record). The comparison above is the internally controlled one.
+The processed dataset caches were regenerated from the raw corpora because they are explicitly excluded from publication. The regenerated ASAP target normalizer exactly matches the published checkpoint normalizer to floating-point precision, and the MAESTRO pool is 822 performances / 3286 windows as in the published run. The controlled baseline was re-measured through the same GPU evaluation path as Errata-14M; it is close to, but not bit-identical with, the published CPU record (mean JSD 0.1085 here versus 0.1118 in the earlier record). The comparison above is the internally controlled one.
 
 ## Next three steps
 

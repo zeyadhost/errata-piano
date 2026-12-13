@@ -1,7 +1,7 @@
 """Closing Pass STEP 2: Counterfactual Emotion Audit — Interpretation or Two Sliders?
 
 Fixes EVERYTHING except the emotion vector (same score, same source_id=0, same cfg_scale=1.60, same
-checkpoint `checkpoints/stage2_cfm_v2.pt`, 16 seeds per condition, two opposed conditions:
+checkpoint `checkpoints/errata-1.3m.pt`, 16 seeds per condition, two opposed conditions:
 Q1 High-Arousal Positive vs Q3 Low-Arousal Negative):
   1. global_delta     : mean velocity shift (MIDI units) & mean tempo shift (%) between Q1 and Q3.
   2. phrase_structure : variance of per-phrase mean delta divided by mean within-phrase variance
@@ -123,7 +123,7 @@ async def main() -> None:
     text_enc = CachedSentenceEncoder(DATA_PROCESSED / "minilm_cache.json")
     quad_text_embs = {q: text_enc.encode([quad_texts[q][0]])[0] for q in range(4)}
 
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]; norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"]); sel_sig = float(ck2["selected_sigma_0"])
     model = Stage2CFMModel(
@@ -254,7 +254,7 @@ async def main() -> None:
     )
 
     res = {
-        "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+        "checkpoint": "checkpoints/errata-1.3m.pt",
         "cfg_scale": sel_cfg,
         "sigma_0": sel_sig,
         "source_id": 0,

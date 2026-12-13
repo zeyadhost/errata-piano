@@ -36,7 +36,7 @@ def sha256_bytes(b: bytes) -> str:
 
 # Concise one-line descriptions by exact path or pattern
 FILE_DESCS: Dict[str, str] = {
-    "symbolic-piano-performance-report.md": "Final standalone technical report (main 7-test table, Steps 1-7 tables, ordered limits, WHAT CHANGED).",
+    "symbolic-piano-performance-report.md": "Final standalone Errata technical report (main 7-test table, Steps 1-7 tables, ordered limits, WHAT CHANGED).",
     "README.md": "One-page executive summary with headline metrics and archive guide.",
     "figures/fig1_stage_progression.svg": "Figure 1 (vector): Velocity MAE and mean 20-bin JSD across Stages 1-4 (Pass Two clears 0.119).",
     "figures/fig1_stage_progression.png": "Figure 1 (raster): Velocity MAE and mean 20-bin JSD across Stages 1-4.",
@@ -176,7 +176,7 @@ def verify_extracted_zip(zip_path: Path, expected_count: int, check_kind: str) -
         if check_kind == "report":
             rep = tmp / "symbolic-piano-performance-report.md"
             txt = rep.read_text(encoding="utf-8")
-            assert "# Symbolic Piano Performance Synthesis" in txt and "WHAT CHANGED" in txt and "Limits (Ordered by Severity)" in txt
+            assert "# Errata: a piano model that makes human mistakes, and a seven test benchmark for expressive performance" in txt and "WHAT CHANGED" in txt and "Limits (Ordered by Severity)" in txt
             extra_info = f"report opened cleanly ({len(txt):,} chars)"
         elif check_kind == "audio":
             idx = tmp / "blind_ab_static" / "index.html"
@@ -327,7 +327,7 @@ def main() -> None:
     tot_files = ver_a["file_count"] + ver_b["file_count"] + ver_c["file_count"]
 
     lines = [
-        "# MANIFEST — Symbolic Piano Performance Deliverables",
+        "# MANIFEST — Errata Piano Deliverables",
         "",
         "Generated automatically from the three flat, non-nested archives in `deliverables/`. Zero duplicate files appear across zips, zero nested `.zip` archives exist inside any zip, and pre-zip secret scanning (`sk-`, `ghp_`, `apikey`, credential `token` patterns) returned zero leaks.",
         "",

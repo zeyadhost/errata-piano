@@ -44,7 +44,7 @@ def init_stage2_worker() -> None:
     torch.set_num_threads(1)
     seed_everything(DEFAULT_SEED)
     s08 = load_module("s08", ROOT / "scripts" / "08_step2_3_duration_and_data_policy.py")
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]
     base = Stage2CFMModel(d_model=hp2["d_model"], nhead=hp2["nhead"], num_layers=hp2["num_layers"], dim_ff=hp2["dim_ff"], dropout=hp2["dropout"], use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=0.0)
     base.load_state_dict(ck2["model_state"])
@@ -194,7 +194,7 @@ def main() -> None:
         "n_ref_segments_mean": float(np.mean([r["n_ref_segments"] for r in rows])),
     }
     human = {"n_pairs": len(h_iou), "active_depth_jsd_mean": float(np.mean(h_depth)), "dwell_jsd_mean": float(np.mean(h_dwell)), "pedal_interval_iou_mean": float(np.mean(h_iou)), "pooled_pedal_jsd_mean": float(np.mean(h_pedal))}
-    out = {"wall_clock_sec": round(time.time() - t0, 2), "provenance": {"script": "scripts/24_evaluate_pedal_segment_test.py", "split": "harness/asap_split_v1.json frozen ASAP test", "split_sha256": json.loads(SPLIT_FILE.read_text()).get("sha256"), "stage2_checkpoint": "checkpoints/stage2_cfm_v2.pt", "pedal_checkpoint": "checkpoints/" + args.pedal_checkpoint, "decode_config": cfg, "seed_rule": "stage2 seed=42+piece_index*1000+window_start; pedal decode seed=42+12000+piece_index", "conditioning": "neutral VAT [0,0,0], zero 384D text embedding, same as diagnosis harness"}, "summary": summary, "human_pair_floor": human, "rows": rows}
+    out = {"wall_clock_sec": round(time.time() - t0, 2), "provenance": {"script": "scripts/24_evaluate_pedal_segment_test.py", "split": "harness/asap_split_v1.json frozen ASAP test", "split_sha256": json.loads(SPLIT_FILE.read_text()).get("sha256"), "stage2_checkpoint": "checkpoints/errata-1.3m.pt", "pedal_checkpoint": "checkpoints/" + args.pedal_checkpoint, "decode_config": cfg, "seed_rule": "stage2 seed=42+piece_index*1000+window_start; pedal decode seed=42+12000+piece_index", "conditioning": "neutral VAT [0,0,0], zero 384D text embedding, same as diagnosis harness"}, "summary": summary, "human_pair_floor": human, "rows": rows}
     OUT_PATH.write_text(json.dumps(out, indent=2, allow_nan=False), encoding="utf-8")
     print(json.dumps({"summary": summary, "human_pair_floor": human}, indent=2), flush=True)
     print(f"wrote {OUT_PATH}", flush=True)

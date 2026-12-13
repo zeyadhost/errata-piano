@@ -53,7 +53,7 @@ ASAP_BUNDLE = DATA_PROCESSED / "scaleup_asap_bundle.pkl"
 MAESTRO_NPZ = DATA_PROCESSED / "scaleup_maestro_windows.npz"
 EMOPIA_NPZ = DATA_PROCESSED / "scaleup_emopia_windows.npz"
 EMOPIA_CLF = DATA_PROCESSED / "scaleup_emopia_classifiers.pkl"
-CKPT_OUT = CHECKPOINTS_DIR / "stage2_cfm_v2_t4scale14m.pt"
+CKPT_OUT = CHECKPOINTS_DIR / "errata-14m.pt"
 RESULT_OUT = OUTPUTS_DIR / "stage2_t4_scaleup_eval.json"
 TRAIN_OUT = OUTPUTS_DIR / "stage2_t4_scaleup_train.json"
 PRED_CACHE = OUTPUTS_DIR / "stage2_t4_scaleup_predictions.pkl"
@@ -449,7 +449,7 @@ def train() -> None:
         tr_l=tr_sum/max(tr_n,1);va_l=va_sum/max(va_n,1)
         if va_l < best_val:
             best_val=va_l;best_ep=ep;best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
-            torch.save({"stage":"stage2_cfm_v2_t4scale14m","model_state":best_state,"normalizer":normalizer.state_dict(),"hyperparams":HP,"selected_cfg_scale":1.6,"selected_sigma_0":1.0,"best_val_cfm":best_val,"best_epoch":best_ep,"n_train_perfs":1377,"target_version":"v2_decoupled_bar_spb_beat_dur_keyrel","eval_source_id":0,"scaleup_control":"same_pool_same_split_same_step_budget; only capacity+fp16 execution changed"},CKPT_OUT)
+            torch.save({"stage":"errata-14m","model_state":best_state,"normalizer":normalizer.state_dict(),"hyperparams":HP,"selected_cfg_scale":1.6,"selected_sigma_0":1.0,"best_val_cfm":best_val,"best_epoch":best_ep,"n_train_perfs":1377,"target_version":"v2_decoupled_bar_spb_beat_dur_keyrel","eval_source_id":0,"scaleup_control":"same_pool_same_split_same_step_budget; only capacity+fp16 execution changed"},CKPT_OUT)
         rec={"epoch":ep,"train_loss":tr_l,"val_loss":va_l,"nan_batches":nan_batches,"lr":float(sched.get_last_lr()[0]),"elapsed_sec":time.time()-t0,"epoch_sec":time.time()-ep_t,"gpu_mem_mb":torch.cuda.max_memory_allocated()/1e6}
         hist.append(rec)
         print(json.dumps(rec))
@@ -550,7 +550,7 @@ def evaluate() -> None:
     human_pair_by_piece=hp_dist["by_piece"]
 
     models={
-        "baseline_1p3m": CHECKPOINTS_DIR/"stage2_cfm_v2.pt",
+        "baseline_1p3m": CHECKPOINTS_DIR/"errata-1.3m.pt",
         "scale14m_t4": CKPT_OUT,
     }
     generated={}

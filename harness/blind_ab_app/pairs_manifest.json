@@ -1,7 +1,7 @@
 {
   "protocol": "forced_choice_blind_ab_audio_48khz",
   "min_listeners": 30,
-  "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+  "checkpoint": "checkpoints/errata-1.3m.pt",
   "render_settings": {
     "soundfont": "data/soundfonts/SalamanderGrandPiano-SF2-V3+20200602/SalamanderGrandPiano-V3+20200602.sf2",
     "engine": "FluidSynth 2.3.1 (-ni -g 0.65 -R 1 -C 0 -r 48000)",
@@ -55,7 +55,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_862",
       "canonical_piece": "bach/fugue/bwv_862",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_01_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_01_model.mp3",
@@ -2018,7 +2018,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_875",
       "canonical_piece": "bach/fugue/bwv_875",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_02_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_02_model.mp3",
@@ -3981,7 +3981,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_876",
       "canonical_piece": "bach/fugue/bwv_876",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_03_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_03_model.mp3",
@@ -5944,7 +5944,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_888",
       "canonical_piece": "bach/fugue/bwv_888",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_04_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_04_model.mp3",
@@ -7907,7 +7907,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_892",
       "canonical_piece": "bach/fugue/bwv_892",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_05_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_05_model.mp3",
@@ -9870,7 +9870,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Fugue_bwv_893",
       "canonical_piece": "bach/fugue/bwv_893",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_06_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_06_model.mp3",
@@ -11833,7 +11833,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Prelude_bwv_880",
       "canonical_piece": "bach/prelude/bwv_880",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_07_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_07_model.mp3",
@@ -13796,7 +13796,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Prelude_bwv_888",
       "canonical_piece": "bach/prelude/bwv_888",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_08_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_08_model.mp3",
@@ -15759,7 +15759,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Bach \u2014 Prelude_bwv_893",
       "canonical_piece": "bach/prelude/bwv_893",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_09_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_09_model.mp3",
@@ -17722,7 +17722,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Beethoven \u2014 Piano_Sonatas_1-1",
       "canonical_piece": "beethoven/piano_sonatas/1-1",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_10_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_10_model.mp3",
@@ -19685,7 +19685,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Beethoven \u2014 Piano_Sonatas_21-3",
       "canonical_piece": "beethoven/piano_sonatas/21-3",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_11_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_11_model.mp3",
@@ -21648,7 +21648,7 @@
       "pair_type": "model_vs_human",
       "piece_label": "Beethoven \u2014 Piano_Sonatas_26-2",
       "canonical_piece": "beethoven/piano_sonatas/26-2",
-      "model_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "model_checkpoint": "checkpoints/errata-1.3m.pt",
       "model_audio": {
         "wav_path": "outputs/blind_ab_audio/wav/pair_mh_12_model.wav",
         "mp3_path": "outputs/blind_ab_audio/mp3/pair_mh_12_model.mp3",

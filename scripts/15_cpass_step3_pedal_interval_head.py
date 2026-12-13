@@ -14,7 +14,7 @@ Architecture (trained 100% on REAL Disklavier MIDI capture: ASAP train + MAESTRO
      Decodes clean PIECEWISE-CONSTANT sustain segments [(start_beat, end_beat, depth_cc64), ...] with
      thresholds selected strictly on ASAP VAL (never test!).
   2. Pedal-Conditioned Note Refinement (Stage2PedalConditionedCFM):
-     Starts from `checkpoints/stage2_cfm_v2.pt`, adds a zero-initialized residual conditioning branch on
+     Starts from `checkpoints/errata-1.3m.pt`, adds a zero-initialized residual conditioning branch on
      [pedal_active, pedal_depth, is_pedal_onset, is_pedal_release] so predicted note velocity and
      beat-unit key-release duration condition explicitly on sustain pedal state.
   3. Three-Way Pedal Evaluation on Frozen ASAP Test Split (n=109) + 144 Human-to-Human Test Pairs:
@@ -791,7 +791,7 @@ async def main() -> None:
     #    So note velocity and beat-unit duration explicitly condition on sustain pedal state!
     # =========================================================================
     print("=== Fine-Tuning Pedal-Conditioned Stage 2 CFM (conditioning velocity & duration on pedal depth) ===")
-    ck2 = torch.load(CHECKPOINTS_DIR / "stage2_cfm_v2.pt", map_location="cpu", weights_only=False)
+    ck2 = torch.load(CHECKPOINTS_DIR / "errata-1.3m.pt", map_location="cpu", weights_only=False)
     hp2 = ck2["hyperparams"]; norm2 = TargetNormalizer.from_state_dict(ck2["normalizer"])
     sel_cfg = float(ck2["selected_cfg_scale"]); sel_sig = float(ck2["selected_sigma_0"])
     base2 = Stage2CFMModel(d_model=hp2["d_model"], nhead=hp2["nhead"], num_layers=hp2["num_layers"], dim_ff=hp2["dim_ff"], dropout=hp2["dropout"], use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=0.0)

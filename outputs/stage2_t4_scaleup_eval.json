@@ -7,7 +7,7 @@
   "metric_script": "scripts/37_stage2_t4_scaleup.py reusing scripts/08 evaluate_decoupled_on_split and scripts/13 matched agreement",
   "models": {
     "baseline_1p3m": {
-      "checkpoint": "/home/ubuntu/repos/piano-performer/checkpoints/stage2_cfm_v2.pt",
+      "checkpoint": "/home/ubuntu/repos/errata-piano/checkpoints/errata-1.3m.pt",
       "checkpoint_sha256": "355f18f90e5b464b0d551f36bc4956f4e9a38fdeee447c55e96db6d88953a035",
       "n_params": 1328837,
       "best_epoch": 10,
@@ -42,7 +42,7 @@
       }
     },
     "scale14m_t4": {
-      "checkpoint": "/home/ubuntu/repos/piano-performer/checkpoints/stage2_cfm_v2_t4scale14m.pt",
+      "checkpoint": "/home/ubuntu/repos/errata-piano/checkpoints/errata-14m.pt",
       "checkpoint_sha256": "fb3dd262641b7a0cbd2037862c4b9f787f99531b2944c14eabb3fb693f3a17f0",
       "n_params": 14092037,
       "best_epoch": 10,

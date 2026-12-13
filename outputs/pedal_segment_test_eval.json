@@ -4,7 +4,7 @@
     "script": "scripts/24_evaluate_pedal_segment_test.py",
     "split": "harness/asap_split_v1.json frozen ASAP test",
     "split_sha256": "738e0d811e80b3b30abb77d2f405bdcfabf3348e02456dcea76a5b1fe0cf51a6",
-    "stage2_checkpoint": "checkpoints/stage2_cfm_v2.pt",
+    "stage2_checkpoint": "checkpoints/errata-1.3m.pt",
     "pedal_checkpoint": "checkpoints/stage3_pedal_segment_head_v1.pt",
     "decode_config": {
       "tau_hold": 0.2,

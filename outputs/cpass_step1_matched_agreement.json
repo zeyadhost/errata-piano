@@ -58,7 +58,7 @@
       "vel_r2_std": 0.0417,
       "vel_r_pct_in_human": 0.1,
       "model": "stage2_v2_asap_maestro_stochastic",
-      "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "checkpoint": "checkpoints/errata-1.3m.pt",
       "passes_vel_r_gate_015": true
     },
     {
@@ -78,7 +78,7 @@
       "vel_r2_std": 0.1072,
       "vel_r_pct_in_human": 8.3,
       "model": "stage2_v2_asap_maestro_mean_ode",
-      "checkpoint": "checkpoints/stage2_cfm_v2.pt",
+      "checkpoint": "checkpoints/errata-1.3m.pt",
       "passes_vel_r_gate_015": true
     },
     {
@@ -98,7 +98,7 @@
       "vel_r2_std": 0.0442,
       "vel_r_pct_in_human": 0.1,
       "model": "stage2_v2_asap_only",
-      "checkpoint": "checkpoints/stage2_cfm_v2_asap_only.pt",
+      "checkpoint": "checkpoints/errata-1.3m_asap_only.pt",
       "passes_vel_r_gate_015": true
     }
   ]
