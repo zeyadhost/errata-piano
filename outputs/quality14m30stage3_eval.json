@@ -1,0 +1,1398 @@
+{
+  "stage": "3 articulation/duration head",
+  "run": "errata14m30durw_stage3_articulation",
+  "backbone_checkpoint": "/home/ubuntu/repos/errata-piano/checkpoints/errata-14m-30ep-durationw.pt",
+  "backbone_sha256": "2bc8d7624428c70db542e90538aa0c49d746c9d3aabdbc0156a1dafd4e537430",
+  "head_checkpoint": "/home/ubuntu/repos/errata-piano/checkpoints/errata-14m-30ep-durationw-articulation-head.pt",
+  "head_sha256": "ed2fe7dc49dee0d9fe7bd805581c86ca5abffede34744ae983a53a104ad0613c",
+  "best_epoch": 3,
+  "best_validation_duration_jsd": 0.06223816238705653,
+  "hyperparams": {
+    "d_model": 128,
+    "nhead": 4,
+    "num_layers": 4,
+    "dim_ff": 256,
+    "dropout": 0.1,
+    "epochs": 20,
+    "batch_size": 64,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "window_len": 128,
+    "stride": 96,
+    "input": "18 score features + 4 non-duration backbone outputs + 4 local score duration/gap features + 4 piece-mean non-duration backbone outputs + pitch embedding; backbone duration output is deliberately excluded because validation showed it turns the correction into noise-reinforcing regression-to-the-mean",
+    "target": "human articulation class and residual target_log_duration_ratio_minus_backbone_log_duration_ratio, clipped to +/-1.5",
+    "validation_selection": "mean exact duration-marginal JSD on ASAP validation split after hard-argmax class-conditional composition",
+    "composition": "argmax articulation class, then that class's learned scalar log beat-duration-ratio offset",
+    "backbone": "errata-14m-30ep-durationw.pt, the validation-selected Stage 2b checkpoint"
+  },
+  "train_curve": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2718265489675105,
+      "train_class_ce": 0.9078472754918039,
+      "train_residual_mse": 0.3639792724279687,
+      "val_duration_jsd": 0.06749124973590626,
+      "val_class_accuracy": 0.468831115933067,
+      "val_mean_abs_offset": 0.10142701864242554,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.5931001305580139,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.587016761302948,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.0101233571767807,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 6.8784449100494385,
+      "lr": 0.0004969220851487844
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2100720549933612,
+      "train_class_ce": 0.8660661296453327,
+      "train_residual_mse": 0.3440059246495366,
+      "val_duration_jsd": 0.0678220955895779,
+      "val_class_accuracy": 0.4836092586489719,
+      "val_mean_abs_offset": 0.14909368753433228,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6031262278556824,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6039019227027893,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.025967733934521675,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.677569627761841,
+      "lr": 0.0004877641290737884
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1849883268587291,
+      "train_class_ce": 0.8479815942700952,
+      "train_residual_mse": 0.33700673072598875,
+      "val_duration_jsd": 0.06223816238705653,
+      "val_class_accuracy": 0.4734263740414203,
+      "val_mean_abs_offset": 0.17256060242652893,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6039099097251892,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6052221059799194,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.051013294607400894,
+      "selected": true,
+      "nan_batches": 0,
+      "epoch_sec": 5.850015163421631,
+      "lr": 0.00047275163104709196
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1677224272862077,
+      "train_class_ce": 0.8332588595803827,
+      "train_residual_mse": 0.3344635689863935,
+      "val_duration_jsd": 0.06652431863952767,
+      "val_class_accuracy": 0.46146796464502465,
+      "val_mean_abs_offset": 0.18068449199199677,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6058443784713745,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6092396974563599,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.06678669899702072,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.67717981338501,
+      "lr": 0.0004522542485937369
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.156250523403287,
+      "train_class_ce": 0.8226188514381647,
+      "train_residual_mse": 0.33363167161587626,
+      "val_duration_jsd": 0.07002453908901919,
+      "val_class_accuracy": 0.43888232658547516,
+      "val_mean_abs_offset": 0.19285055994987488,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6097338199615479,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6156851053237915,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.08945348858833313,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.675646543502808,
+      "lr": 0.00042677669529663686
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.145340924616903,
+      "train_class_ce": 0.8119705922435969,
+      "train_residual_mse": 0.3333703347016126,
+      "val_duration_jsd": 0.06779716942715319,
+      "val_class_accuracy": 0.4588574433183614,
+      "val_mean_abs_offset": 0.18621118366718292,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6075475215911865,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.612699031829834,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.07117552310228348,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.670730829238892,
+      "lr": 0.0003969463130731183
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.1365944063290954,
+      "train_class_ce": 0.8031798228621483,
+      "train_residual_mse": 0.3334145770641044,
+      "val_duration_jsd": 0.06254157481043192,
+      "val_class_accuracy": 0.4964637618908321,
+      "val_mean_abs_offset": 0.18482835590839386,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6065683960914612,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6117022633552551,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.049102265387773514,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.6100852489471436,
+      "lr": 0.00036349762493488667
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.1283054552040994,
+      "train_class_ce": 0.7949795720633119,
+      "train_residual_mse": 0.3333258868660778,
+      "val_duration_jsd": 0.06421093563927467,
+      "val_class_accuracy": 0.5077538037702594,
+      "val_mean_abs_offset": 0.18812105059623718,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6083862781524658,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6150742769241333,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.05010684207081795,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.686073064804077,
+      "lr": 0.00032725424859373687
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.121352706104517,
+      "train_class_ce": 0.7877711930777878,
+      "train_residual_mse": 0.33358151430729777,
+      "val_duration_jsd": 0.06435504760738472,
+      "val_class_accuracy": 0.5065874006243034,
+      "val_mean_abs_offset": 0.18614017963409424,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6094611287117004,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6165992617607117,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.044102706015110016,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.622923135757446,
+      "lr": 0.00028910861626005774
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.1136113074608147,
+      "train_class_ce": 0.7803280130028725,
+      "train_residual_mse": 0.33328329445794225,
+      "val_duration_jsd": 0.06348892506400769,
+      "val_class_accuracy": 0.5115344311100085,
+      "val_mean_abs_offset": 0.1911829262971878,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6090807318687439,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6162852048873901,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.05237409472465515,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.606457471847534,
+      "lr": 0.00025
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.1076522362418473,
+      "train_class_ce": 0.7743813958950341,
+      "train_residual_mse": 0.3332708366215229,
+      "val_duration_jsd": 0.06297570499889779,
+      "val_class_accuracy": 0.4871306852896198,
+      "val_mean_abs_offset": 0.18701188266277313,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6067912578582764,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6122766733169556,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.05475223436951637,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.6083996295928955,
+      "lr": 0.00021089138373994235
+    },
+    {
+      "epoch": 12,
+      "train_loss": 1.1013428922742605,
+      "train_class_ce": 0.7679480374790728,
+      "train_residual_mse": 0.33339485770557076,
+      "val_duration_jsd": 0.0636700142062415,
+      "val_class_accuracy": 0.5006998418875735,
+      "val_mean_abs_offset": 0.18880972266197205,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6082655191421509,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6147051453590393,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.05296219140291214,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.611021280288696,
+      "lr": 0.00017274575140626317
+    },
+    {
+      "epoch": 13,
+      "train_loss": 1.0950795598328114,
+      "train_class_ce": 0.7616415831726044,
+      "train_residual_mse": 0.3334379772422835,
+      "val_duration_jsd": 0.06310493596769216,
+      "val_class_accuracy": 0.4961767896882556,
+      "val_mean_abs_offset": 0.18760772049427032,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6075215339660645,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6135706305503845,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.051453858613967896,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.611488342285156,
+      "lr": 0.00013650237506511331
+    },
+    {
+      "epoch": 14,
+      "train_loss": 1.0902109201997519,
+      "train_class_ce": 0.756972850067541,
+      "train_residual_mse": 0.3332380724605173,
+      "val_duration_jsd": 0.06443170276732767,
+      "val_class_accuracy": 0.515002166177271,
+      "val_mean_abs_offset": 0.1885402947664261,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6082255244255066,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6146388649940491,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.045651257038116455,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.642648458480835,
+      "lr": 0.00010305368692688174
+    },
+    {
+      "epoch": 15,
+      "train_loss": 1.0860890648327768,
+      "train_class_ce": 0.7526915224734694,
+      "train_residual_mse": 0.33339754212647676,
+      "val_duration_jsd": 0.06291723349185345,
+      "val_class_accuracy": 0.5151039950233466,
+      "val_mean_abs_offset": 0.18517352640628815,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.606886625289917,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6125903129577637,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.03926491737365723,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.616820812225342,
+      "lr": 7.322330470336313e-05
+    },
+    {
+      "epoch": 16,
+      "train_loss": 1.0821140259504318,
+      "train_class_ce": 0.748806482879445,
+      "train_residual_mse": 0.33330754458438605,
+      "val_duration_jsd": 0.06364119381503186,
+      "val_class_accuracy": 0.5125934511091939,
+      "val_mean_abs_offset": 0.18537846207618713,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6073280572891235,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6133226156234741,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.04071126878261566,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.615963697433472,
+      "lr": 4.774575140626316e-05
+    },
+    {
+      "epoch": 17,
+      "train_loss": 1.0791448634117842,
+      "train_class_ce": 0.7457293595653027,
+      "train_residual_mse": 0.3334155019838363,
+      "val_duration_jsd": 0.0638374877650529,
+      "val_class_accuracy": 0.5166740106864746,
+      "val_mean_abs_offset": 0.18627800047397614,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6079248189926147,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6143966913223267,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.04034445434808731,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.624447345733643,
+      "lr": 2.7248368952908048e-05
+    },
+    {
+      "epoch": 18,
+      "train_loss": 1.0763133335858583,
+      "train_class_ce": 0.7429032223299146,
+      "train_residual_mse": 0.3334101131185889,
+      "val_duration_jsd": 0.0637308631567873,
+      "val_class_accuracy": 0.5110308411803259,
+      "val_mean_abs_offset": 0.18770264089107513,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6080718040466309,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6144879460334778,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.045612264424562454,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.642753601074219,
+      "lr": 1.2235870926211616e-05
+    },
+    {
+      "epoch": 19,
+      "train_loss": 1.075225277338177,
+      "train_class_ce": 0.7417487623170018,
+      "train_residual_mse": 0.3334765143226832,
+      "val_duration_jsd": 0.06354115062126313,
+      "val_class_accuracy": 0.5118899063544903,
+      "val_mean_abs_offset": 0.18706081807613373,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6075266003608704,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6135644316673279,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.04406992346048355,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.6270904541015625,
+      "lr": 3.077914851215585e-06
+    },
+    {
+      "epoch": 20,
+      "train_loss": 1.0742759271524847,
+      "train_class_ce": 0.7409397824667394,
+      "train_residual_mse": 0.33333614573348314,
+      "val_duration_jsd": 0.06360361929865414,
+      "val_class_accuracy": 0.5123286961093975,
+      "val_mean_abs_offset": 0.1865515261888504,
+      "val_mean_abs_error_before": 0.5848966836929321,
+      "val_mean_abs_error_after": 0.6075493693351746,
+      "val_mse_error_before": 0.5738200545310974,
+      "val_mse_error_after": 0.6136337518692017,
+      "val_signed_error_before": -0.03116430528461933,
+      "val_signed_error_after": 0.04307153448462486,
+      "selected": false,
+      "nan_batches": 0,
+      "epoch_sec": 5.622653484344482,
+      "lr": 0.0
+    }
+  ],
+  "baseline_validation_duration_jsd": 0.06556876851159735,
+  "train_gpu_hours_single_t4": 0.04203604857126872,
+  "frozen_split": "harness/asap_split_v1.json",
+  "frozen_test_passes": 1,
+  "decode_variant": "cached Stage 2b primary stochastic backbone decode plus one deterministic articulation-head composition",
+  "durationw_backbone_reference": {
+    "mean_jsd": 0.09422936146522934,
+    "jsd_velocity": 0.043337679974765855,
+    "jsd_duration": 0.09637305650738406,
+    "jsd_ioi": 0.0848291208692665,
+    "jsd_pedal": 0.15237758850950092,
+    "matched_pearson_vel_r": 0.336,
+    "active_depth_jsd": 0.1460928778336172,
+    "dwell_jsd": 0.2856207958604471,
+    "pedal_interval_iou": 0.6291015511068269
+  },
+  "published30ep_reference": {
+    "mean_jsd": 0.0988,
+    "jsd_velocity": 0.0435,
+    "jsd_duration": 0.1085,
+    "jsd_ioi": 0.0875,
+    "jsd_pedal": 0.1557,
+    "matched_pearson_vel_r": 0.3434,
+    "active_depth_jsd": 0.1479,
+    "dwell_jsd": 0.2676,
+    "pedal_interval_iou": 0.6281
+  },
+  "metrics": {
+    "mean_jsd": 0.09169205515926712,
+    "jsd_velocity": 0.043337679974765855,
+    "jsd_duration": 0.08586378071319421,
+    "jsd_ioi": 0.0848291208692665,
+    "jsd_pedal": 0.152737639079842,
+    "matched_pearson_vel_r": 0.336,
+    "matched_pearson_ioi_r": 0.8532,
+    "matched_pearson_dur_r": 0.6254,
+    "active_depth_jsd": 0.14603510604596318,
+    "dwell_jsd": 0.2856207958604471,
+    "pedal_interval_iou": 0.6291015511068269,
+    "pedal_start_err_beats": 2.231918594456777,
+    "pedal_end_err_beats": 2.2880561060962283,
+    "ratios_to_matched_floor": {
+      "mean_jsd": 1.5527116582835114,
+      "jsd_velocity": 1.3636509273971689,
+      "jsd_duration": 2.146616434240568,
+      "jsd_ioi": 2.5573404330620453,
+      "jsd_pedal": 1.163623470414436,
+      "active_depth_jsd": 1.0240645252276863,
+      "dwell_jsd": 1.1931013460850484,
+      "pedal_interval_iou": 0.9328996547288919
+    }
+  },
+  "diagnostics": {
+    "overall_class_accuracy": 0.5507032363639651,
+    "confusion_rows_true_cols_pred": [
+      [
+        41538,
+        20934,
+        10303
+      ],
+      [
+        4130,
+        22036,
+        2911
+      ],
+      [
+        40241,
+        70568,
+        119162
+      ]
+    ],
+    "mean_abs_duration_error_before": 0.6329095363616943,
+    "mean_abs_duration_error_after": 0.6578517556190491,
+    "mean_signed_duration_error_before": 0.06302646547555923,
+    "mean_signed_duration_error_after": 0.12487300485372543,
+    "mean_abs_applied_offset": 0.1756170690059662,
+    "pieces": [
+      {
+        "id": "Bach/Fugue/bwv_862/Song04M.mid",
+        "valid_notes": 858,
+        "class_accuracy": 0.49533799533799533,
+        "mean_abs_duration_error_before": 0.5933127403259277,
+        "mean_abs_duration_error_after": 0.5533220171928406,
+        "mean_abs_applied_offset": 0.19339677691459656
+      },
+      {
+        "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+        "valid_notes": 776,
+        "class_accuracy": 0.6108247422680413,
+        "mean_abs_duration_error_before": 0.41882646083831787,
+        "mean_abs_duration_error_after": 0.4283677041530609,
+        "mean_abs_applied_offset": 0.18461592495441437
+      },
+      {
+        "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+        "valid_notes": 777,
+        "class_accuracy": 0.46074646074646075,
+        "mean_abs_duration_error_before": 0.4761766493320465,
+        "mean_abs_duration_error_after": 0.4883953928947449,
+        "mean_abs_applied_offset": 0.1847328543663025
+      },
+      {
+        "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+        "valid_notes": 680,
+        "class_accuracy": 0.4294117647058823,
+        "mean_abs_duration_error_before": 0.6389718651771545,
+        "mean_abs_duration_error_after": 0.6400625109672546,
+        "mean_abs_applied_offset": 0.20057623088359833
+      },
+      {
+        "id": "Bach/Fugue/bwv_876/Song01M.mid",
+        "valid_notes": 696,
+        "class_accuracy": 0.4468390804597701,
+        "mean_abs_duration_error_before": 0.7014880180358887,
+        "mean_abs_duration_error_after": 0.7523418068885803,
+        "mean_abs_applied_offset": 0.20514650642871857
+      },
+      {
+        "id": "Bach/Fugue/bwv_888/ZhaoK01M.mid",
+        "valid_notes": 742,
+        "class_accuracy": 0.3450134770889488,
+        "mean_abs_duration_error_before": 0.4265592098236084,
+        "mean_abs_duration_error_after": 0.427675724029541,
+        "mean_abs_applied_offset": 0.16582491993904114
+      },
+      {
+        "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+        "valid_notes": 1294,
+        "class_accuracy": 0.437403400309119,
+        "mean_abs_duration_error_before": 0.5073601603507996,
+        "mean_abs_duration_error_after": 0.4807012379169464,
+        "mean_abs_applied_offset": 0.19038312137126923
+      },
+      {
+        "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+        "valid_notes": 1301,
+        "class_accuracy": 0.5641813989239047,
+        "mean_abs_duration_error_before": 0.3870737850666046,
+        "mean_abs_duration_error_after": 0.4257171154022217,
+        "mean_abs_applied_offset": 0.18787577748298645
+      },
+      {
+        "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+        "valid_notes": 962,
+        "class_accuracy": 0.33471933471933474,
+        "mean_abs_duration_error_before": 0.5826532244682312,
+        "mean_abs_duration_error_after": 0.65366131067276,
+        "mean_abs_applied_offset": 0.19059421122074127
+      },
+      {
+        "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+        "valid_notes": 977,
+        "class_accuracy": 0.5056294779938587,
+        "mean_abs_duration_error_before": 0.8987913727760315,
+        "mean_abs_duration_error_after": 0.9378551244735718,
+        "mean_abs_applied_offset": 0.18273378908634186
+      },
+      {
+        "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+        "valid_notes": 968,
+        "class_accuracy": 0.28512396694214875,
+        "mean_abs_duration_error_before": 0.6275892853736877,
+        "mean_abs_duration_error_after": 0.7178568840026855,
+        "mean_abs_applied_offset": 0.20722155272960663
+      },
+      {
+        "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+        "valid_notes": 1231,
+        "class_accuracy": 0.5800162469536961,
+        "mean_abs_duration_error_before": 0.3412921130657196,
+        "mean_abs_duration_error_after": 0.35305097699165344,
+        "mean_abs_applied_offset": 0.19249120354652405
+      },
+      {
+        "id": "Bach/Prelude/bwv_880/Sun02.mid",
+        "valid_notes": 1221,
+        "class_accuracy": 0.5888615888615889,
+        "mean_abs_duration_error_before": 0.45019492506980896,
+        "mean_abs_duration_error_after": 0.45775842666625977,
+        "mean_abs_applied_offset": 0.20527228713035583
+      },
+      {
+        "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+        "valid_notes": 1226,
+        "class_accuracy": 0.5897226753670473,
+        "mean_abs_duration_error_before": 0.4942094683647156,
+        "mean_abs_duration_error_after": 0.46580493450164795,
+        "mean_abs_applied_offset": 0.18798112869262695
+      },
+      {
+        "id": "Bach/Prelude/bwv_888/ZhaoK01M.mid",
+        "valid_notes": 671,
+        "class_accuracy": 0.6736214605067065,
+        "mean_abs_duration_error_before": 0.4894365072250366,
+        "mean_abs_duration_error_after": 0.4525598883628845,
+        "mean_abs_applied_offset": 0.26498085260391235
+      },
+      {
+        "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+        "valid_notes": 870,
+        "class_accuracy": 0.4885057471264368,
+        "mean_abs_duration_error_before": 0.5231441259384155,
+        "mean_abs_duration_error_after": 0.5683144927024841,
+        "mean_abs_applied_offset": 0.18903501331806183
+      },
+      {
+        "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+        "valid_notes": 870,
+        "class_accuracy": 0.5333333333333333,
+        "mean_abs_duration_error_before": 0.5487754344940186,
+        "mean_abs_duration_error_after": 0.5327579975128174,
+        "mean_abs_applied_offset": 0.1894572228193283
+      },
+      {
+        "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+        "valid_notes": 863,
+        "class_accuracy": 0.46581691772885286,
+        "mean_abs_duration_error_before": 0.48199963569641113,
+        "mean_abs_duration_error_after": 0.537269651889801,
+        "mean_abs_applied_offset": 0.18922336399555206
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/1-1/KimG01.mid",
+        "valid_notes": 1664,
+        "class_accuracy": 0.5096153846153846,
+        "mean_abs_duration_error_before": 0.6350210309028625,
+        "mean_abs_duration_error_after": 0.609843909740448,
+        "mean_abs_applied_offset": 0.16216059029102325
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+        "valid_notes": 7167,
+        "class_accuracy": 0.3856564810939026,
+        "mean_abs_duration_error_before": 0.532061755657196,
+        "mean_abs_duration_error_after": 0.5679844617843628,
+        "mean_abs_applied_offset": 0.162013441324234
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+        "valid_notes": 6988,
+        "class_accuracy": 0.3606182026330853,
+        "mean_abs_duration_error_before": 0.5979851484298706,
+        "mean_abs_duration_error_after": 0.650824248790741,
+        "mean_abs_applied_offset": 0.16708892583847046
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+        "valid_notes": 7194,
+        "class_accuracy": 0.37809285515707536,
+        "mean_abs_duration_error_before": 0.5310901999473572,
+        "mean_abs_duration_error_after": 0.5579934120178223,
+        "mean_abs_applied_offset": 0.17136149108409882
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+        "valid_notes": 856,
+        "class_accuracy": 0.39135514018691586,
+        "mean_abs_duration_error_before": 0.6599410176277161,
+        "mean_abs_duration_error_after": 0.6383761763572693,
+        "mean_abs_applied_offset": 0.17335627973079681
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+        "valid_notes": 865,
+        "class_accuracy": 0.3202312138728324,
+        "mean_abs_duration_error_before": 0.7223843932151794,
+        "mean_abs_duration_error_after": 0.7137070298194885,
+        "mean_abs_applied_offset": 0.19610248506069183
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+        "valid_notes": 864,
+        "class_accuracy": 0.2789351851851852,
+        "mean_abs_duration_error_before": 0.6531043648719788,
+        "mean_abs_duration_error_after": 0.6553047299385071,
+        "mean_abs_applied_offset": 0.1955786645412445
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+        "valid_notes": 861,
+        "class_accuracy": 0.34610917537746805,
+        "mean_abs_duration_error_before": 0.6478424668312073,
+        "mean_abs_duration_error_after": 0.6506271362304688,
+        "mean_abs_applied_offset": 0.19681647419929504
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+        "valid_notes": 860,
+        "class_accuracy": 0.44883720930232557,
+        "mean_abs_duration_error_before": 0.6788154244422913,
+        "mean_abs_duration_error_after": 0.6712475419044495,
+        "mean_abs_applied_offset": 0.17812639474868774
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+        "valid_notes": 5226,
+        "class_accuracy": 0.6919249904324531,
+        "mean_abs_duration_error_before": 0.5900415182113647,
+        "mean_abs_duration_error_after": 0.6407334208488464,
+        "mean_abs_applied_offset": 0.17783279716968536
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+        "valid_notes": 5119,
+        "class_accuracy": 0.613987106856808,
+        "mean_abs_duration_error_before": 0.5866885185241699,
+        "mean_abs_duration_error_after": 0.639985978603363,
+        "mean_abs_applied_offset": 0.18122491240501404
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+        "valid_notes": 2860,
+        "class_accuracy": 0.5024475524475525,
+        "mean_abs_duration_error_before": 0.5953835844993591,
+        "mean_abs_duration_error_after": 0.5921851396560669,
+        "mean_abs_applied_offset": 0.17203772068023682
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+        "valid_notes": 2812,
+        "class_accuracy": 0.41251778093883357,
+        "mean_abs_duration_error_before": 0.6347241401672363,
+        "mean_abs_duration_error_after": 0.6450875401496887,
+        "mean_abs_applied_offset": 0.17299631237983704
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+        "valid_notes": 2791,
+        "class_accuracy": 0.4772482981010391,
+        "mean_abs_duration_error_before": 0.6340020895004272,
+        "mean_abs_duration_error_after": 0.6389828324317932,
+        "mean_abs_applied_offset": 0.17108047008514404
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+        "valid_notes": 2818,
+        "class_accuracy": 0.42441447835344215,
+        "mean_abs_duration_error_before": 0.6743718385696411,
+        "mean_abs_duration_error_after": 0.6721404790878296,
+        "mean_abs_applied_offset": 0.17161117494106293
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+        "valid_notes": 2851,
+        "class_accuracy": 0.483339179235356,
+        "mean_abs_duration_error_before": 0.6741415858268738,
+        "mean_abs_duration_error_after": 0.6643978357315063,
+        "mean_abs_applied_offset": 0.17174191772937775
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+        "valid_notes": 2826,
+        "class_accuracy": 0.47876857749469215,
+        "mean_abs_duration_error_before": 0.6816558241844177,
+        "mean_abs_duration_error_after": 0.6722711324691772,
+        "mean_abs_applied_offset": 0.17277517914772034
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+        "valid_notes": 2868,
+        "class_accuracy": 0.4595536959553696,
+        "mean_abs_duration_error_before": 0.6873489022254944,
+        "mean_abs_duration_error_after": 0.681795597076416,
+        "mean_abs_applied_offset": 0.1742076873779297
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+        "valid_notes": 2837,
+        "class_accuracy": 0.4518857948537187,
+        "mean_abs_duration_error_before": 0.6353514194488525,
+        "mean_abs_duration_error_after": 0.6340534090995789,
+        "mean_abs_applied_offset": 0.17203834652900696
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+        "valid_notes": 2823,
+        "class_accuracy": 0.4569606801275239,
+        "mean_abs_duration_error_before": 0.6983857154846191,
+        "mean_abs_duration_error_after": 0.6870964765548706,
+        "mean_abs_applied_offset": 0.172930508852005
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+        "valid_notes": 2861,
+        "class_accuracy": 0.4512408248864034,
+        "mean_abs_duration_error_before": 0.6199104189872742,
+        "mean_abs_duration_error_after": 0.619443953037262,
+        "mean_abs_applied_offset": 0.17367222905158997
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+        "valid_notes": 2790,
+        "class_accuracy": 0.47706093189964155,
+        "mean_abs_duration_error_before": 0.6277765035629272,
+        "mean_abs_duration_error_after": 0.6220827698707581,
+        "mean_abs_applied_offset": 0.17001797258853912
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+        "valid_notes": 2837,
+        "class_accuracy": 0.44800845964046526,
+        "mean_abs_duration_error_before": 0.670933723449707,
+        "mean_abs_duration_error_after": 0.6541388034820557,
+        "mean_abs_applied_offset": 0.17463603615760803
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+        "valid_notes": 2874,
+        "class_accuracy": 0.47877522616562285,
+        "mean_abs_duration_error_before": 0.5874797105789185,
+        "mean_abs_duration_error_after": 0.587027370929718,
+        "mean_abs_applied_offset": 0.17172683775424957
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+        "valid_notes": 2813,
+        "class_accuracy": 0.4518307856381088,
+        "mean_abs_duration_error_before": 0.7002584934234619,
+        "mean_abs_duration_error_after": 0.684594988822937,
+        "mean_abs_applied_offset": 0.1718643456697464
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+        "valid_notes": 2861,
+        "class_accuracy": 0.458930443900734,
+        "mean_abs_duration_error_before": 0.6233004927635193,
+        "mean_abs_duration_error_after": 0.6340391635894775,
+        "mean_abs_applied_offset": 0.17049726843833923
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+        "valid_notes": 2786,
+        "class_accuracy": 0.47128499641062455,
+        "mean_abs_duration_error_before": 0.6910803914070129,
+        "mean_abs_duration_error_after": 0.6823388338088989,
+        "mean_abs_applied_offset": 0.16998396813869476
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+        "valid_notes": 2861,
+        "class_accuracy": 0.46067808458580917,
+        "mean_abs_duration_error_before": 0.5999459624290466,
+        "mean_abs_duration_error_after": 0.6070773601531982,
+        "mean_abs_applied_offset": 0.1734316349029541
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+        "valid_notes": 2809,
+        "class_accuracy": 0.47383410466358133,
+        "mean_abs_duration_error_before": 0.6411972641944885,
+        "mean_abs_duration_error_after": 0.6338976621627808,
+        "mean_abs_applied_offset": 0.17399193346500397
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+        "valid_notes": 2880,
+        "class_accuracy": 0.4149305555555556,
+        "mean_abs_duration_error_before": 0.6794930696487427,
+        "mean_abs_duration_error_after": 0.6620997190475464,
+        "mean_abs_applied_offset": 0.17397384345531464
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+        "valid_notes": 2827,
+        "class_accuracy": 0.44994694021931375,
+        "mean_abs_duration_error_before": 0.6133378148078918,
+        "mean_abs_duration_error_after": 0.6305880546569824,
+        "mean_abs_applied_offset": 0.17112979292869568
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+        "valid_notes": 2872,
+        "class_accuracy": 0.4829387186629526,
+        "mean_abs_duration_error_before": 0.6802545189857483,
+        "mean_abs_duration_error_after": 0.6569005250930786,
+        "mean_abs_applied_offset": 0.17005179822444916
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+        "valid_notes": 3937,
+        "class_accuracy": 0.6515113030226061,
+        "mean_abs_duration_error_before": 0.6556116342544556,
+        "mean_abs_duration_error_after": 0.6987183094024658,
+        "mean_abs_applied_offset": 0.19014151394367218
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+        "valid_notes": 3947,
+        "class_accuracy": 0.6764631365594123,
+        "mean_abs_duration_error_before": 0.6354137659072876,
+        "mean_abs_duration_error_after": 0.66780024766922,
+        "mean_abs_applied_offset": 0.18925771117210388
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+        "valid_notes": 3974,
+        "class_accuracy": 0.692501258178158,
+        "mean_abs_duration_error_before": 0.6145513653755188,
+        "mean_abs_duration_error_after": 0.6422274708747864,
+        "mean_abs_applied_offset": 0.1870555728673935
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+        "valid_notes": 3924,
+        "class_accuracy": 0.6521406727828746,
+        "mean_abs_duration_error_before": 0.6220266819000244,
+        "mean_abs_duration_error_after": 0.6546604037284851,
+        "mean_abs_applied_offset": 0.19508352875709534
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+        "valid_notes": 3944,
+        "class_accuracy": 0.665314401622718,
+        "mean_abs_duration_error_before": 0.6815435886383057,
+        "mean_abs_duration_error_after": 0.7181732058525085,
+        "mean_abs_applied_offset": 0.18911810219287872
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+        "valid_notes": 3958,
+        "class_accuracy": 0.6659929257200606,
+        "mean_abs_duration_error_before": 0.6258689761161804,
+        "mean_abs_duration_error_after": 0.6760991811752319,
+        "mean_abs_applied_offset": 0.19064313173294067
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+        "valid_notes": 3943,
+        "class_accuracy": 0.7088511285822977,
+        "mean_abs_duration_error_before": 0.6165729761123657,
+        "mean_abs_duration_error_after": 0.6516028642654419,
+        "mean_abs_applied_offset": 0.1888095736503601
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+        "valid_notes": 3889,
+        "class_accuracy": 0.6428387760349704,
+        "mean_abs_duration_error_before": 0.6655598282814026,
+        "mean_abs_duration_error_after": 0.7040037512779236,
+        "mean_abs_applied_offset": 0.18869149684906006
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+        "valid_notes": 3929,
+        "class_accuracy": 0.6543649783659964,
+        "mean_abs_duration_error_before": 0.6042342185974121,
+        "mean_abs_duration_error_after": 0.6353269815444946,
+        "mean_abs_applied_offset": 0.192749485373497
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+        "valid_notes": 2065,
+        "class_accuracy": 0.6237288135593221,
+        "mean_abs_duration_error_before": 0.6468045115470886,
+        "mean_abs_duration_error_after": 0.6954094767570496,
+        "mean_abs_applied_offset": 0.19933122396469116
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+        "valid_notes": 2070,
+        "class_accuracy": 0.5217391304347826,
+        "mean_abs_duration_error_before": 0.5430334806442261,
+        "mean_abs_duration_error_after": 0.6169369220733643,
+        "mean_abs_applied_offset": 0.2101830095052719
+      },
+      {
+        "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+        "valid_notes": 2066,
+        "class_accuracy": 0.5406582768635043,
+        "mean_abs_duration_error_before": 0.5598958134651184,
+        "mean_abs_duration_error_after": 0.5991113185882568,
+        "mean_abs_applied_offset": 0.20516052842140198
+      },
+      {
+        "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+        "valid_notes": 1681,
+        "class_accuracy": 0.7073170731707317,
+        "mean_abs_duration_error_before": 0.6474342346191406,
+        "mean_abs_duration_error_after": 0.6608174443244934,
+        "mean_abs_applied_offset": 0.16582588851451874
+      },
+      {
+        "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+        "valid_notes": 1703,
+        "class_accuracy": 0.7639459776864357,
+        "mean_abs_duration_error_before": 0.5809933543205261,
+        "mean_abs_duration_error_after": 0.5797260999679565,
+        "mean_abs_applied_offset": 0.15210376679897308
+      },
+      {
+        "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+        "valid_notes": 1740,
+        "class_accuracy": 0.792528735632184,
+        "mean_abs_duration_error_before": 0.5663853287696838,
+        "mean_abs_duration_error_after": 0.5673099160194397,
+        "mean_abs_applied_offset": 0.15460887551307678
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+        "valid_notes": 3285,
+        "class_accuracy": 0.8264840182648402,
+        "mean_abs_duration_error_before": 0.5590991377830505,
+        "mean_abs_duration_error_after": 0.5577741861343384,
+        "mean_abs_applied_offset": 0.16849565505981445
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+        "valid_notes": 3253,
+        "class_accuracy": 0.7085766984322164,
+        "mean_abs_duration_error_before": 0.6341468691825867,
+        "mean_abs_duration_error_after": 0.6499856114387512,
+        "mean_abs_applied_offset": 0.18067291378974915
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+        "valid_notes": 3297,
+        "class_accuracy": 0.8262056414922657,
+        "mean_abs_duration_error_before": 0.5776650309562683,
+        "mean_abs_duration_error_after": 0.5883999466896057,
+        "mean_abs_applied_offset": 0.16655182838439941
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+        "valid_notes": 3175,
+        "class_accuracy": 0.7546456692913386,
+        "mean_abs_duration_error_before": 0.6120623350143433,
+        "mean_abs_duration_error_after": 0.6538606286048889,
+        "mean_abs_applied_offset": 0.17067474126815796
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+        "valid_notes": 3292,
+        "class_accuracy": 0.8393074119076549,
+        "mean_abs_duration_error_before": 0.5246655344963074,
+        "mean_abs_duration_error_after": 0.5638467073440552,
+        "mean_abs_applied_offset": 0.16569818556308746
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+        "valid_notes": 3241,
+        "class_accuracy": 0.8071582844800987,
+        "mean_abs_duration_error_before": 0.5524140000343323,
+        "mean_abs_duration_error_after": 0.5727234482765198,
+        "mean_abs_applied_offset": 0.17098237574100494
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+        "valid_notes": 3251,
+        "class_accuracy": 0.8185173792679176,
+        "mean_abs_duration_error_before": 0.5300213694572449,
+        "mean_abs_duration_error_after": 0.559996485710144,
+        "mean_abs_applied_offset": 0.17138206958770752
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+        "valid_notes": 3297,
+        "class_accuracy": 0.8171064604185623,
+        "mean_abs_duration_error_before": 0.539642333984375,
+        "mean_abs_duration_error_after": 0.5570693612098694,
+        "mean_abs_applied_offset": 0.16731786727905273
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+        "valid_notes": 3291,
+        "class_accuracy": 0.8404740200546946,
+        "mean_abs_duration_error_before": 0.5499901175498962,
+        "mean_abs_duration_error_after": 0.5549823641777039,
+        "mean_abs_applied_offset": 0.16499418020248413
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+        "valid_notes": 3276,
+        "class_accuracy": 0.8397435897435898,
+        "mean_abs_duration_error_before": 0.5040282607078552,
+        "mean_abs_duration_error_after": 0.5258358120918274,
+        "mean_abs_applied_offset": 0.16736462712287903
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+        "valid_notes": 3322,
+        "class_accuracy": 0.8371462974111981,
+        "mean_abs_duration_error_before": 0.520322322845459,
+        "mean_abs_duration_error_after": 0.5503849387168884,
+        "mean_abs_applied_offset": 0.16535475850105286
+      },
+      {
+        "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+        "valid_notes": 3308,
+        "class_accuracy": 0.7908101571946796,
+        "mean_abs_duration_error_before": 0.6003187894821167,
+        "mean_abs_duration_error_after": 0.6462018489837646,
+        "mean_abs_applied_offset": 0.16726155579090118
+      },
+      {
+        "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+        "valid_notes": 4884,
+        "class_accuracy": 0.7387387387387387,
+        "mean_abs_duration_error_before": 0.6336653828620911,
+        "mean_abs_duration_error_after": 0.6693220734596252,
+        "mean_abs_applied_offset": 0.1762593686580658
+      },
+      {
+        "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+        "valid_notes": 4974,
+        "class_accuracy": 0.757740249296341,
+        "mean_abs_duration_error_before": 0.5711081027984619,
+        "mean_abs_duration_error_after": 0.6133052706718445,
+        "mean_abs_applied_offset": 0.17440690100193024
+      },
+      {
+        "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+        "valid_notes": 4379,
+        "class_accuracy": 0.7805435030828957,
+        "mean_abs_duration_error_before": 0.6691317558288574,
+        "mean_abs_duration_error_after": 0.6791045069694519,
+        "mean_abs_applied_offset": 0.17700672149658203
+      },
+      {
+        "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+        "valid_notes": 3890,
+        "class_accuracy": 0.7804627249357327,
+        "mean_abs_duration_error_before": 0.7766231298446655,
+        "mean_abs_duration_error_after": 0.7673463225364685,
+        "mean_abs_applied_offset": 0.17279686033725739
+      },
+      {
+        "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+        "valid_notes": 4035,
+        "class_accuracy": 0.8768277571251549,
+        "mean_abs_duration_error_before": 0.6805468201637268,
+        "mean_abs_duration_error_after": 0.6667846441268921,
+        "mean_abs_applied_offset": 0.1599702686071396
+      },
+      {
+        "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+        "valid_notes": 1951,
+        "class_accuracy": 0.5192209123526397,
+        "mean_abs_duration_error_before": 0.5720623731613159,
+        "mean_abs_duration_error_after": 0.5689069628715515,
+        "mean_abs_applied_offset": 0.17731358110904694
+      },
+      {
+        "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+        "valid_notes": 1949,
+        "class_accuracy": 0.4843509492047204,
+        "mean_abs_duration_error_before": 0.61229008436203,
+        "mean_abs_duration_error_after": 0.6214078068733215,
+        "mean_abs_applied_offset": 0.17600367963314056
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+        "valid_notes": 4229,
+        "class_accuracy": 0.17238117758335303,
+        "mean_abs_duration_error_before": 0.7158092260360718,
+        "mean_abs_duration_error_after": 0.7794162034988403,
+        "mean_abs_applied_offset": 0.15156644582748413
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+        "valid_notes": 4072,
+        "class_accuracy": 0.2635068762278978,
+        "mean_abs_duration_error_before": 0.631034791469574,
+        "mean_abs_duration_error_after": 0.6770311594009399,
+        "mean_abs_applied_offset": 0.15375494956970215
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+        "valid_notes": 4124,
+        "class_accuracy": 0.2373908826382153,
+        "mean_abs_duration_error_before": 0.6010919213294983,
+        "mean_abs_duration_error_after": 0.6563720107078552,
+        "mean_abs_applied_offset": 0.15268488228321075
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+        "valid_notes": 4131,
+        "class_accuracy": 0.2355361897845558,
+        "mean_abs_duration_error_before": 0.5990796089172363,
+        "mean_abs_duration_error_after": 0.6443809866905212,
+        "mean_abs_applied_offset": 0.1516180783510208
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+        "valid_notes": 4253,
+        "class_accuracy": 0.25323301199153536,
+        "mean_abs_duration_error_before": 0.5742409825325012,
+        "mean_abs_duration_error_after": 0.6124865412712097,
+        "mean_abs_applied_offset": 0.1468634158372879
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+        "valid_notes": 4188,
+        "class_accuracy": 0.23901623686723975,
+        "mean_abs_duration_error_before": 0.6029059290885925,
+        "mean_abs_duration_error_after": 0.6635810732841492,
+        "mean_abs_applied_offset": 0.1507871448993683
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+        "valid_notes": 4109,
+        "class_accuracy": 0.19542467753711365,
+        "mean_abs_duration_error_before": 0.6067395806312561,
+        "mean_abs_duration_error_after": 0.6727011203765869,
+        "mean_abs_applied_offset": 0.14706416428089142
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+        "valid_notes": 4053,
+        "class_accuracy": 0.2149025413274118,
+        "mean_abs_duration_error_before": 0.6830385327339172,
+        "mean_abs_duration_error_after": 0.7508902549743652,
+        "mean_abs_applied_offset": 0.1544380635023117
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+        "valid_notes": 4261,
+        "class_accuracy": 0.21567707111006806,
+        "mean_abs_duration_error_before": 0.6058792471885681,
+        "mean_abs_duration_error_after": 0.6650572419166565,
+        "mean_abs_applied_offset": 0.14660221338272095
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+        "valid_notes": 4201,
+        "class_accuracy": 0.2535110687931445,
+        "mean_abs_duration_error_before": 0.6012247800827026,
+        "mean_abs_duration_error_after": 0.6463750004768372,
+        "mean_abs_applied_offset": 0.15166470408439636
+      },
+      {
+        "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+        "valid_notes": 3839,
+        "class_accuracy": 0.2719458192237562,
+        "mean_abs_duration_error_before": 0.5930558443069458,
+        "mean_abs_duration_error_after": 0.6281588673591614,
+        "mean_abs_applied_offset": 0.15302146971225739
+      },
+      {
+        "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+        "valid_notes": 1261,
+        "class_accuracy": 0.3647898493259318,
+        "mean_abs_duration_error_before": 0.8382955193519592,
+        "mean_abs_duration_error_after": 0.828336238861084,
+        "mean_abs_applied_offset": 0.165109321475029
+      },
+      {
+        "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+        "valid_notes": 1259,
+        "class_accuracy": 0.32088959491660046,
+        "mean_abs_duration_error_before": 0.8856115937232971,
+        "mean_abs_duration_error_after": 0.8392355442047119,
+        "mean_abs_applied_offset": 0.16658420860767365
+      },
+      {
+        "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+        "valid_notes": 1287,
+        "class_accuracy": 0.4188034188034188,
+        "mean_abs_duration_error_before": 0.8436243534088135,
+        "mean_abs_duration_error_after": 0.8932420611381531,
+        "mean_abs_applied_offset": 0.2383657842874527
+      },
+      {
+        "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+        "valid_notes": 1310,
+        "class_accuracy": 0.38091603053435114,
+        "mean_abs_duration_error_before": 0.8078468441963196,
+        "mean_abs_duration_error_after": 0.90045166015625,
+        "mean_abs_applied_offset": 0.246521458029747
+      },
+      {
+        "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+        "valid_notes": 1319,
+        "class_accuracy": 0.3707354056103108,
+        "mean_abs_duration_error_before": 0.8545278906822205,
+        "mean_abs_duration_error_after": 0.9244310855865479,
+        "mean_abs_applied_offset": 0.233931764960289
+      },
+      {
+        "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+        "valid_notes": 1786,
+        "class_accuracy": 0.31634938409854424,
+        "mean_abs_duration_error_before": 0.6426445245742798,
+        "mean_abs_duration_error_after": 0.6359116435050964,
+        "mean_abs_applied_offset": 0.16293157637119293
+      },
+      {
+        "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+        "valid_notes": 1787,
+        "class_accuracy": 0.3749300503637381,
+        "mean_abs_duration_error_before": 0.6494470238685608,
+        "mean_abs_duration_error_after": 0.625550389289856,
+        "mean_abs_applied_offset": 0.16717933118343353
+      },
+      {
+        "id": "Scriabin/Sonatas/5/FaB05M.mid",
+        "valid_notes": 7059,
+        "class_accuracy": 0.6270009916418756,
+        "mean_abs_duration_error_before": 0.7251181602478027,
+        "mean_abs_duration_error_after": 0.7743460536003113,
+        "mean_abs_applied_offset": 0.1958387941122055
+      },
+      {
+        "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+        "valid_notes": 7230,
+        "class_accuracy": 0.6911479944674965,
+        "mean_abs_duration_error_before": 0.7495726943016052,
+        "mean_abs_duration_error_after": 0.7647692561149597,
+        "mean_abs_applied_offset": 0.18289607763290405
+      },
+      {
+        "id": "Scriabin/Sonatas/5/Na03.mid",
+        "valid_notes": 7102,
+        "class_accuracy": 0.6864263587721768,
+        "mean_abs_duration_error_before": 0.7055090665817261,
+        "mean_abs_duration_error_after": 0.7381508946418762,
+        "mean_abs_applied_offset": 0.1840365082025528
+      },
+      {
+        "id": "Scriabin/Sonatas/5/Na07M.mid",
+        "valid_notes": 7019,
+        "class_accuracy": 0.6271548653654366,
+        "mean_abs_duration_error_before": 0.7708702087402344,
+        "mean_abs_duration_error_after": 0.8039010167121887,
+        "mean_abs_applied_offset": 0.19641321897506714
+      },
+      {
+        "id": "Scriabin/Sonatas/5/TET02.mid",
+        "valid_notes": 7245,
+        "class_accuracy": 0.6788129744651484,
+        "mean_abs_duration_error_before": 0.7351425290107727,
+        "mean_abs_duration_error_after": 0.7673827409744263,
+        "mean_abs_applied_offset": 0.18524269759655
+      },
+      {
+        "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+        "valid_notes": 7242,
+        "class_accuracy": 0.6546534106600387,
+        "mean_abs_duration_error_before": 0.7214266061782837,
+        "mean_abs_duration_error_after": 0.7580482363700867,
+        "mean_abs_applied_offset": 0.19391924142837524
+      },
+      {
+        "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+        "valid_notes": 7133,
+        "class_accuracy": 0.7159680358895275,
+        "mean_abs_duration_error_before": 0.7060499787330627,
+        "mean_abs_duration_error_after": 0.7194098234176636,
+        "mean_abs_applied_offset": 0.18465739488601685
+      }
+    ],
+    "by_class": {
+      "overlap": {
+        "true_count": 72775,
+        "pred_count": 85909,
+        "confusion_row_recall": 0.5707729302645139,
+        "signed_error_before": -0.554067075252533,
+        "signed_error_after": -0.37624591588974,
+        "abs_error_before": 0.7291895151138306,
+        "abs_error_after": 0.6814970970153809,
+        "mean_applied_offset": 0.17782117426395416
+      },
+      "abutting": {
+        "true_count": 29077,
+        "pred_count": 113538,
+        "confusion_row_recall": 0.7578498469580768,
+        "signed_error_before": -0.18729858100414276,
+        "signed_error_after": -0.05466960743069649,
+        "abs_error_before": 0.4669696092605591,
+        "abs_error_after": 0.47125470638275146,
+        "mean_applied_offset": 0.13262896239757538
+      },
+      "detached": {
+        "true_count": 229971,
+        "pred_count": 132376,
+        "confusion_row_recall": 0.518160985515565,
+        "signed_error_before": 0.2913510799407959,
+        "signed_error_after": 0.30765384435653687,
+        "abs_error_before": 0.6226404905319214,
+        "abs_error_after": 0.673175573348999,
+        "mean_applied_offset": 0.016302719712257385
+      }
+    }
+  },
+  "evaluation_wall_sec": 12.261747121810913,
+  "evaluation_gpu_hours_single_t4_upper_bound": 0.003406040867169698,
+  "total_gpu_hours_single_t4_upper_bound": 0.045442089438438416
+}
