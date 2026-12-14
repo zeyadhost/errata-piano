@@ -48,11 +48,12 @@ from piano_perf.midi_io import extract_performance_distributions,js_divergence_h
 RUN_NAME="errata14m30durw_stage3_articulation"
 BACKBONE_CKPT=CHECKPOINTS_DIR/"errata-14m-30ep-durationw.pt"
 HEAD_CKPT=CHECKPOINTS_DIR/"errata-14m-30ep-durationw-articulation-head.pt"
+HEAD_LAST_CKPT=CHECKPOINTS_DIR/"errata-14m-30ep-durationw-articulation-head-last.pt"
 TRAIN_PRED_CACHE=OUTPUTS_DIR/"quality14m30durw_backbone_train_predictions.pkl"
 VAL_PRED_CACHE=OUTPUTS_DIR/"quality14m30durw_backbone_val_predictions.pkl"
 TEST_PRED_CACHE=OUTPUTS_DIR/"quality14m30durw_predictions.pkl"
 CORRECTED_TEST_CACHE=OUTPUTS_DIR/"quality14m30stage3_corrected_test_predictions.pkl"
-WINDOW_CACHE=OUTPUTS_DIR/"quality14m30stage3_window_cache.pkl"
+WINDOW_CACHE=OUTPUTS_DIR/"quality14m30stage3_window_cache_v3_nodurationinput.pkl"
 TRAIN_OUT=OUTPUTS_DIR/"quality14m30stage3_train.json"
 EVAL_OUT=OUTPUTS_DIR/"quality14m30stage3_eval.json"
 REPORT_OUT=OUTPUTS_DIR/"quality14m30stage3_report.md"
@@ -65,9 +66,10 @@ HP={
     "d_model":128,"nhead":4,"num_layers":4,"dim_ff":256,"dropout":0.10,
     "epochs":20,"batch_size":64,"lr":5e-4,"weight_decay":1e-4,"grad_clip":1.0,
     "seed":DEFAULT_SEED,"window_len":WINDOW_LEN,"stride":STRIDE,
-    "input":"18 score features + 5 backbone outputs + 4 local duration/gap features + 5 piece-mean backbone outputs + pitch embedding",
+    "input":"18 score features + 4 non-duration backbone outputs + 4 local score duration/gap features + 4 piece-mean non-duration backbone outputs + pitch embedding; backbone duration output is deliberately excluded because validation showed it turns the correction into noise-reinforcing regression-to-the-mean",
     "target":"human articulation class and residual target_log_duration_ratio_minus_backbone_log_duration_ratio, clipped to +/-1.5",
-    "validation_selection":"mean exact duration-marginal JSD on ASAP validation split after composition",
+    "validation_selection":"mean exact duration-marginal JSD on ASAP validation split after hard-argmax class-conditional composition",
+    "composition":"argmax articulation class, then that class's learned scalar log beat-duration-ratio offset",
     "backbone":"errata-14m-30ep-durationw.pt, the validation-selected Stage 2b checkpoint",
 }
 DUR_BINS=np.concatenate([[0.0],np.geomspace(0.02,6.0,20)])
@@ -145,9 +147,10 @@ def piece_features_labels(item: dict, backbone_pred: np.ndarray):
     has_gap=np.isfinite(gaps).astype(np.float32)
     gap_fill=np.where(np.isfinite(gaps),gaps,4.0).astype(np.float32)
     score_gap_logratio=np.where(has_gap>0.5,np.log(sd/np.maximum(gap_fill,1e-4)),0.0).astype(np.float32)
-    piece_mean=np.repeat(bb.mean(axis=0,keepdims=True),n,axis=0)
+    bb_nondur=bb[:,[0,1,3,4]]
+    piece_mean=np.repeat(bb_nondur.mean(axis=0,keepdims=True),n,axis=0)
     feats=np.concatenate([
-        sf,bb,
+        sf,bb_nondur,
         np.log1p(sd)[:,None].astype(np.float32),
         np.log1p(gap_fill)[:,None],
         has_gap[:,None],
@@ -169,7 +172,7 @@ def piece_features_labels(item: dict, backbone_pred: np.ndarray):
 
 def feature_stats(items: list[dict],preds: list[np.ndarray]) -> tuple[np.ndarray,np.ndarray]:
     cnt=0
-    s=np.zeros(32,dtype=np.float64);ss=np.zeros(32,dtype=np.float64)
+    s=np.zeros(30,dtype=np.float64);ss=np.zeros(30,dtype=np.float64)
     for it,pred in zip(items,preds):
         x,_,_=piece_features_labels(it,pred)
         s+=x.astype(np.float64).sum(axis=0)
@@ -183,7 +186,7 @@ def feature_stats(items: list[dict],preds: list[np.ndarray]) -> tuple[np.ndarray
 
 def fill_windows(items: list[dict],preds: list[np.ndarray],mean: np.ndarray,std: np.ndarray):
     total=sum(len(window_starts(len(it["pitches"]))) for it in items)
-    x=np.zeros((total,WINDOW_LEN,32),dtype=np.float16)
+    x=np.zeros((total,WINDOW_LEN,30),dtype=np.float16)
     pit=np.full((total,WINDOW_LEN),60,dtype=np.int16)
     pm=np.ones((total,WINDOW_LEN),dtype=bool)
     cls=np.full((total,WINDOW_LEN),-1,dtype=np.int8)
@@ -232,20 +235,18 @@ class ArticulationDurationHead(nn.Module):
     def __init__(self,d_model=128,nhead=4,num_layers=4,dim_ff=256,dropout=0.10):
         super().__init__()
         self.pitch_emb=nn.Embedding(128,32)
-        self.input_proj=nn.Linear(64,d_model)
+        self.input_proj=nn.Linear(62,d_model)
         self.pos_emb=nn.Parameter(torch.zeros(1,WINDOW_LEN,d_model))
         layer=nn.TransformerEncoderLayer(d_model,nhead,dim_ff,dropout=dropout,activation="gelu",batch_first=True,norm_first=True)
         self.encoder=nn.TransformerEncoder(layer,num_layers=num_layers)
         self.class_head=nn.Linear(d_model,3)
-        self.offset_head=nn.Linear(d_model,3)
-        nn.init.zeros_(self.offset_head.weight)
-        nn.init.zeros_(self.offset_head.bias)
+        self.class_offsets=nn.Parameter(torch.zeros(3))
 
     def forward(self,x: torch.Tensor,pitches: torch.Tensor,pad_mask: torch.Tensor):
         pe=self.pitch_emb(pitches.clamp(0,127))
         h=self.input_proj(torch.cat([x,pe],dim=-1))+self.pos_emb[:,:x.shape[1]]
         h=self.encoder(h,src_key_padding_mask=pad_mask)
-        return self.class_head(h),self.offset_head(h)
+        return self.class_head(h),self.class_offsets.view(1,1,3).expand(x.shape[0],x.shape[1],3)
 
 
 def infer_arrays(model: nn.Module,arr: dict,batch_size=128):
@@ -262,8 +263,9 @@ def infer_arrays(model: nn.Module,arr: dict,batch_size=128):
             with torch.autocast("cuda",dtype=torch.float16):
                 lg,off=model(x,pit,pm)
             pr=torch.softmax(lg.float(),dim=-1)
-            expected=(pr*off.float()).sum(dim=-1)
-            offs[i:j]=expected.cpu().numpy()
+            pred_cls=torch.argmax(pr,dim=-1,keepdim=True)
+            hard_off=torch.gather(off.float(),2,pred_cls).squeeze(-1)
+            offs[i:j]=hard_off.cpu().numpy()
             probs[i:j]=pr.cpu().numpy()
     return offs,probs
 
@@ -299,7 +301,7 @@ def compose_from_window_arrays(model: nn.Module,items: list[dict],base_preds: li
         off=blend_piece_outputs(n,starts,offs[rows])
         pr=blend_piece_outputs(n,starts,probs[rows])
         z=np.asarray(base_preds[pi],dtype=np.float32).copy()
-        z[:,2]=np.clip(z[:,2]+off,-3.2,2.8)
+        z[:,2]=np.clip(z[:,2]+np.clip(off,-1.5,1.5),-3.2,2.8)
         corrected.append(z)
         diag.append({"offset":off,"prob":pr})
     return corrected,diag
@@ -342,7 +344,14 @@ def validation_duration(model: nn.Module,items: list[dict],base_preds: list[np.n
     pred_cls=np.argmax(probs,axis=-1)
     acc=float(np.mean(pred_cls[valid]==arr["cls"][valid])) if np.any(valid) else float("nan")
     mean_abs_off=float(np.mean(np.abs(np.concatenate([d["offset"] for d in diag]))))
-    return float(np.mean(rows)),rows,acc,mean_abs_off,corrected
+    err0=[];err1=[]
+    for it,b,z in zip(items,base_preds,corrected):
+        ref=np.asarray(it["targets_v2"],dtype=np.float32)[:,2]
+        err0.append(np.clip(b[:,2],-3.2,2.8)-ref)
+        err1.append(z[:,2]-ref)
+    e0=np.concatenate(err0);e1=np.concatenate(err1)
+    residual_stats={"val_mean_abs_error_before":float(np.mean(np.abs(e0))),"val_mean_abs_error_after":float(np.mean(np.abs(e1))),"val_mse_error_before":float(np.mean(e0**2)),"val_mse_error_after":float(np.mean(e1**2)),"val_signed_error_before":float(np.mean(e0)),"val_signed_error_after":float(np.mean(e1))}
+    return float(np.mean(rows)),rows,acc,mean_abs_off,corrected,residual_stats
 
 
 def save_head(model: nn.Module,mean: np.ndarray,std: np.ndarray,epoch: int,val_dur: float,path: Path,extra: dict|None=None):
@@ -402,8 +411,8 @@ def train() -> dict:
             with torch.autocast("cuda",dtype=torch.float16):
                 logits,off=model(x,pit,pm)
                 ce=F.cross_entropy(logits[valid],ycls[valid],weight=cls_w)
-                true_off=off[valid].gather(1,ycls[valid].unsqueeze(1)).squeeze(1)
-                mse=F.mse_loss(true_off.float(),yres[valid])
+                true_off=off[valid].gather(1,ycls[valid].unsqueeze(1)).squeeze(1).float()
+                mse=F.mse_loss(true_off,yres[valid])
                 loss=ce+mse
             if not torch.isfinite(loss):
                 nan_batches+=1
@@ -414,12 +423,13 @@ def train() -> dict:
             scaler.step(opt);scaler.update()
             loss_sum+=float(loss.detach().cpu());ce_sum+=float(ce.detach().cpu());mse_sum+=float(mse.detach().cpu());nb+=1
         sched.step()
-        val_dur,val_rows,val_acc,mean_abs_off,_=validation_duration(model,bundle["asap_val"],val_preds,arr_va,val_refs)
+        val_dur,val_rows,val_acc,mean_abs_off,_,val_stats=validation_duration(model,bundle["asap_val"],val_preds,arr_va,val_refs)
+        save_head(model,mean,std,ep,val_dur,HEAD_LAST_CKPT,{"selection_note":"last epoch diagnostic checkpoint; not the validation-selected checkpoint"})
         improved=val_dur<best_val
         if improved:
             best_val=val_dur;best_ep=ep
             save_head(model,mean,std,ep,best_val,HEAD_CKPT)
-        rec={"epoch":ep,"train_loss":loss_sum/max(nb,1),"train_class_ce":ce_sum/max(nb,1),"train_residual_mse":mse_sum/max(nb,1),"val_duration_jsd":val_dur,"val_class_accuracy":val_acc,"val_mean_abs_offset":mean_abs_off,"selected":improved,"nan_batches":nan_batches,"epoch_sec":time.time()-ep_t,"lr":float(sched.get_last_lr()[0])}
+        rec={"epoch":ep,"train_loss":loss_sum/max(nb,1),"train_class_ce":ce_sum/max(nb,1),"train_residual_mse":mse_sum/max(nb,1),"val_duration_jsd":val_dur,"val_class_accuracy":val_acc,"val_mean_abs_offset":mean_abs_off,**val_stats,"selected":improved,"nan_batches":nan_batches,"epoch_sec":time.time()-ep_t,"lr":float(sched.get_last_lr()[0])}
         hist.append(rec)
         print(json.dumps(rec),flush=True)
         state={"run":RUN_NAME,"hyperparams":HP,"backbone_checkpoint":str(BACKBONE_CKPT),"backbone_sha256":sha256_file(BACKBONE_CKPT),"baseline_validation_duration_jsd":base_val,"best_epoch":best_ep,"best_validation_duration_jsd":best_val,"history":hist,"class_counts_train_windows":counts.tolist(),"class_weights":weights.tolist(),"train_wall_sec":time.time()-t0,"train_gpu_hours_single_t4":(time.time()-t0)/3600.0,"checkpoint":str(HEAD_CKPT)}
@@ -432,7 +442,7 @@ def infer_piece(model: nn.Module,item: dict,base_pred: np.ndarray,mean: np.ndarr
     feats,_,_=piece_features_labels(item,base_pred)
     feats=np.clip((feats-mean)/std,-10.0,10.0)
     n=len(feats);starts=window_starts(n)
-    arr={"x":np.zeros((len(starts),WINDOW_LEN,32),dtype=np.float16),"pit":np.full((len(starts),WINDOW_LEN),60,dtype=np.int16),"pm":np.ones((len(starts),WINDOW_LEN),dtype=bool)}
+    arr={"x":np.zeros((len(starts),WINDOW_LEN,30),dtype=np.float16),"pit":np.full((len(starts),WINDOW_LEN),60,dtype=np.int16),"pm":np.ones((len(starts),WINDOW_LEN),dtype=bool)}
     for k,st in enumerate(starts):
         en=min(n,st+WINDOW_LEN);L=en-st
         arr["x"][k,:L]=feats[st:en].astype(np.float16)
@@ -442,7 +452,7 @@ def infer_piece(model: nn.Module,item: dict,base_pred: np.ndarray,mean: np.ndarr
     off=blend_piece_outputs(n,starts,offs)
     pr=blend_piece_outputs(n,starts,probs)
     z=np.asarray(base_pred,dtype=np.float32).copy()
-    z[:,2]=np.clip(z[:,2]+off,-3.2,2.8)
+    z[:,2]=np.clip(z[:,2]+np.clip(off,-1.5,1.5),-3.2,2.8)
     return z,off,pr
 
 
@@ -463,10 +473,11 @@ def compose_test(head_payload: dict,items: list[dict],base_preds: list[np.ndarra
 def test_diagnostics(items: list[dict],base_preds: list[np.ndarray],corrected: list[np.ndarray],diags: list[dict]):
     rows=[]
     all_true=[];all_pred=[]
-    abs_before=[];abs_after=[];signed_before=[];signed_after=[];offsets=[]
+    abs_before=[];abs_after=[];signed_before=[];signed_after=[];offsets=[];valid_masks=[]
     for it,b,z,d in zip(items,base_preds,corrected,diags):
         _,cls,_=piece_features_labels(it,b)
         valid=cls>=0
+        valid_masks.append(valid)
         pc=np.argmax(d["prob"],axis=-1)
         if np.any(valid):
             all_true.append(cls[valid]);all_pred.append(pc[valid])
@@ -479,14 +490,14 @@ def test_diagnostics(items: list[dict],base_preds: list[np.ndarray],corrected: l
     cm=np.zeros((3,3),dtype=np.int64)
     for a,b in zip(yt,yp):cm[int(a),int(b)]+=1
     out={"overall_class_accuracy":float(np.mean(yp==yt)),"confusion_rows_true_cols_pred":cm.tolist(),"mean_abs_duration_error_before":float(np.mean(np.concatenate(abs_before))),"mean_abs_duration_error_after":float(np.mean(np.concatenate(abs_after))),"mean_signed_duration_error_before":float(np.mean(np.concatenate(signed_before))),"mean_signed_duration_error_after":float(np.mean(np.concatenate(signed_after))),"mean_abs_applied_offset":float(np.mean(np.abs(np.concatenate(offsets)))),"pieces":rows}
+    valid_flat=np.concatenate(valid_masks)
+    eb=np.concatenate(signed_before)[valid_flat]
+    ea=np.concatenate(signed_after)[valid_flat]
+    offv=np.concatenate(offsets)[valid_flat]
     by={}
     for c,name in enumerate(CLASS_NAMES):
         m=yt==c
-        idx=np.concatenate(all_true)==c
-        # Reconstruct flattened before/after consistently.
-        eb=np.concatenate(signed_before);ea=np.concatenate(signed_after)
-        # The valid-only class mask does not exclude no-next positions in errors; use global note count for broad context only.
-        by[name]={"true_count":int(m.sum()),"pred_count":int((yp==c).sum()),"confusion_row_recall":float(cm[c,c]/max(cm[c].sum(),1))}
+        by[name]={"true_count":int(m.sum()),"pred_count":int((yp==c).sum()),"confusion_row_recall":float(cm[c,c]/max(cm[c].sum(),1)),"signed_error_before":float(np.mean(eb[m])),"signed_error_after":float(np.mean(ea[m])),"abs_error_before":float(np.mean(np.abs(eb[m]))),"abs_error_after":float(np.mean(np.abs(ea[m]))),"mean_applied_offset":float(np.mean(offv[m]))}
     out["by_class"]=by
     return out
 
