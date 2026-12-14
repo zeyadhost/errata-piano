@@ -121,7 +121,7 @@
       "threshold": "lower 95% Wilson bound for EMOPIA performance-feature 4Q accuracy > chance 0.25",
       "decision_number": 0.4374,
       "passed": true,
-      "cache_used": false
+      "cache_used": true
     },
     "personality_consistency": {
       "test": "personality_consistency",
@@ -153,32 +153,29 @@
     },
     "error_realism": {
       "test": "error_realism",
-      "status": "NOT_RERUN_STALE_STAGE_ARTIFACT",
-      "stale_reason": "published backbone has no stochastic mistake channel",
-      "source_artifact": "outputs/stage4_results.json",
-      "passed": null,
+      "evaluated_model": "errata-14m-30ep-durationw + articulation-head + posthoc Stage 4 mistake channel",
+      "parameter_file": "outputs/stage4_imperfection_params_v2.json",
+      "parameter_provenance": "outputs/stage4_imperfection_params_v2.json; fitted from ASAP train human error statistics in scripts/10_step6_tune_stage4_octave.py, never minimized in a neural loss, post-hoc score-difficulty conditioned; byte-identical values to the imperfection_params.json currently shipped in zeyadhost/errata-1.3m",
       "model_error_rate_per_100": {
-        "mean": 6.077,
-        "median": 6.095,
-        "p05": 4.867,
-        "p95": 6.954
+        "mean": 6.412023023974867,
+        "median": 6.431535269709544,
+        "p05": 5.368526077097505,
+        "p95": 7.390718492169405
       },
-      "human_test_error_rate_per_100": {
-        "mean": 9.278,
-        "median": 7.632,
-        "p05": 2.647,
-        "p95": 21.503
-      },
+      "human_test_error_rate_p05_p95": [
+        2.696,
+        23.032
+      ],
       "median_rate_within_human_p05_p95": true,
-      "pct_pieces_within_human_p05_p95": 100.0,
+      "pct_pieces_within_human_rate_band": 100.0,
       "model_type_mix": {
-        "wrong_note": 0.0451,
-        "wrong_octave": 0.0206,
-        "missed_note": 0.3754,
-        "extra_note": 0.3857,
-        "timing_slip": 0.1023,
-        "dynamic_slip": 0.0448,
-        "pedal_blur": 0.0261
+        "wrong_note": 0.04927817878956135,
+        "wrong_octave": 0.0028687766055894874,
+        "missed_note": 0.36905422913196373,
+        "extra_note": 0.3958449009809365,
+        "timing_slip": 0.10868961687951138,
+        "dynamic_slip": 0.04876920229502128,
+        "pedal_blur": 0.025495095317416252
       },
       "human_test_type_mix": {
         "wrong_note": 0.0478,
@@ -189,47 +186,31 @@
         "dynamic_slip": 0.0655,
         "pedal_blur": 0.0345
       },
-      "type_mix_jsd": 0.0129,
+      "type_mix_jsd": 0.008019717187084753,
       "model_recovery_time_beats": {
-        "mean": 1.032,
-        "median": 0.42,
-        "p05": 0.086,
-        "p95": 3.991
+        "mean": 0.6182774501733795,
+        "median": 0.3453926740103954,
+        "p05": 0.10624393393228422,
+        "p95": 2.0498010455397413
       },
-      "human_test_recovery_time_beats": {
-        "mean": 0.49,
-        "median": 0.258,
-        "p05": 0.052,
-        "p95": 1.708
-      },
-      "model_recovery_time_sec": {
-        "mean": 0.325,
-        "median": 0.227,
-        "p05": 0.08,
-        "p95": 0.927
-      },
-      "human_test_recovery_time_sec": {
-        "mean": 0.253,
-        "median": 0.128,
-        "p05": 0.05,
-        "p95": 0.865
-      },
+      "human_test_recovery_beats_p05_p95": [
+        0.051,
+        1.698
+      ],
       "median_recovery_within_human_p05_p95": true,
-      "pct_events_within_human_recovery_p05_p95": 82.9,
+      "pct_events_within_human_recovery_band": 92.54118082546732,
       "difficulty_conditioning": {
-        "easy_q25_error_rate_per_100": 4.445,
-        "hard_q75_error_rate_per_100": 8.714,
-        "hard_to_easy_ratio": 1.96,
-        "spearman_difficulty": 0.0684,
-        "spearman_density": 0.031,
-        "spearman_leap": 0.0124,
-        "spearman_hand_span": 0.0638
+        "easy_q25_error_rate_per_100": 4.8982096448166335,
+        "hard_q75_error_rate_per_100": 8.462262240802279,
+        "hard_to_easy_ratio": 1.7276235307235541,
+        "spearman_difficulty": 0.05641554783752932,
+        "spearman_density": 0.03724929942998043,
+        "spearman_leap": -0.011055022116951125,
+        "spearman_hand_span": 0.050989354153290124
       },
-      "never_minimized_in_loss": true,
-      "old_passed": true,
-      "decision_number": 1.96,
       "threshold": "median rate/recovery inside human p05-p95 and hard/easy error ratio > 1.2",
-      "stage_dependency": "stage4_imperfection"
+      "decision_number": 1.7276235307235541,
+      "passed": true
     },
     "self_evolution": {
       "test": "self_evolution",
@@ -249,5 +230,5 @@
       "stage_dependency": "stage5_self_evolution"
     }
   },
-  "harness_wall_clock_sec": 81.58
+  "harness_wall_clock_sec": 68.59
 }

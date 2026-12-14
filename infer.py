@@ -26,6 +26,7 @@ from piano_perf.midi_io import (  # noqa: E402
     write_performance_midi,
 )
 from piano_perf.models.stage2_cfm import Stage2CFMModel, TargetNormalizer  # noqa: E402
+from piano_perf.models.stage4_imperfection import StochasticImperfectionChannel  # noqa: E402
 
 V2_BOUNDS = [(-1.85, 1.25), (-0.45, 0.45), (-3.20, 2.80), (0.05, 1.00), (0.00, 1.00)]
 WINDOW_LEN = 128
@@ -183,6 +184,17 @@ def reconstruct(score_notes: List[NoteEvent], targets: np.ndarray) -> tuple[List
 
     perf_notes.sort(key=lambda x: (round(x.onset, 5), x.pitch))
     return perf_notes, pedal_events
+
+
+def difficulty_in_performance_order(perf_notes: List[NoteEvent], difficulty: dict) -> dict:
+    """Reorder score-indexed difficulty arrays to reconstructed performance order using score note ids."""
+    order = []
+    for note in perf_notes:
+        if not note.note_id.startswith("s") or "_" in note.note_id:
+            raise ValueError("imperfection channel requires score-anchored note ids")
+        order.append(int(note.note_id[1:]))
+    idx = np.asarray(order, dtype=np.int64)
+    return {k: np.asarray(v)[idx] for k, v in difficulty.items()}
 
 
 class ArticulationDurationHead(torch.nn.Module):
@@ -347,6 +359,7 @@ def main() -> int:
     parser.add_argument("--steps", type=int, default=None, help="Euler steps per window")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--articulation-head", default=None, help="optional Stage 3 articulation/duration head checkpoint")
+    parser.add_argument("--imperfection-params", default=None, help="optional Stage 4 stochastic mistake-channel parameter JSON")
     args = parser.parse_args()
 
     torch.set_num_threads(min(4, torch.get_num_threads()))
@@ -365,7 +378,7 @@ def main() -> int:
     if not notes:
         print(f"no notes found in {args.score}", file=sys.stderr)
         return 1
-    feats, _ = compute_score_features(notes)
+    feats, difficulty = compute_score_features(notes)
     pitches = np.array([x.pitch for x in notes], dtype=np.int64)
 
     targets = predict_piece(model, normalizer, feats, pitches, vat, txt, steps, cfg_scale, sigma_0, args.seed)
@@ -373,6 +386,21 @@ def main() -> int:
     if args.articulation_head:
         targets, articulation_info = apply_articulation_head(targets, notes, feats, pitches, Path(args.articulation_head))
     perf_notes, pedals = reconstruct(notes, targets)
+    mistake_info = None
+    if args.imperfection_params:
+        channel = StochasticImperfectionChannel.load(Path(args.imperfection_params))
+        perf_notes, pedals, mistakes = channel.apply(
+            perf_notes, pedals, difficulty_in_performance_order(perf_notes, difficulty),
+            seed=int(args.seed), rate_scale=1.0,
+        )
+        type_counts = {}
+        for event in mistakes:
+            type_counts[event.error_type] = type_counts.get(event.error_type, 0) + 1
+        mistake_info = {
+            "events": len(mistakes),
+            "rate_per_100_score_notes": round(100.0 * len(mistakes) / max(len(notes), 1), 4),
+            "type_counts": type_counts,
+        }
     out = write_performance_midi(perf_notes, pedals, args.out)
 
     bpm = 60.0 / np.exp(np.clip(targets[:, 0], -1.85, 1.25))
@@ -394,6 +422,8 @@ def main() -> int:
         "seed": args.seed,
         "articulation_head": str(args.articulation_head) if args.articulation_head else None,
         "articulation": articulation_info,
+        "imperfection_params": str(args.imperfection_params) if args.imperfection_params else None,
+        "mistakes": mistake_info,
     }, indent=2))
     return 0
 

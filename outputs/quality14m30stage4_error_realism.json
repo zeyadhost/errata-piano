@@ -1,0 +1,730 @@
+{
+  "stage": "published14m_stage4_imperfection_v2_posthoc",
+  "parameter_file": "outputs/stage4_imperfection_params_v2.json",
+  "parameter_provenance": "outputs/stage4_imperfection_params_v2.json; fitted from ASAP train human error statistics in scripts/10_step6_tune_stage4_octave.py, never minimized in a neural loss, post-hoc score-difficulty conditioned; byte-identical values to the imperfection_params.json currently shipped in zeyadhost/errata-1.3m",
+  "backbone": "checkpoints/errata-14m-30ep-durationw.pt",
+  "articulation_head": "checkpoints/errata-14m-30ep-durationw-articulation-head.pt",
+  "prediction_source": "outputs/quality14m30stage3_corrected_test_predictions.pkl",
+  "frozen_test_passes": 0,
+  "seed_rule": "42 + first-8-hex SHA256(piece id) modulo 100000",
+  "model_error_rate_per_100": {
+    "mean": 6.412023023974867,
+    "median": 6.431535269709544,
+    "p05": 5.368526077097505,
+    "p95": 7.390718492169405
+  },
+  "human_test_error_rate_p05_p95": [
+    2.696,
+    23.032
+  ],
+  "median_rate_within_human_p05_p95": true,
+  "pct_pieces_within_human_rate_band": 100.0,
+  "model_type_mix": {
+    "wrong_note": 0.04927817878956135,
+    "wrong_octave": 0.0028687766055894874,
+    "missed_note": 0.36905422913196373,
+    "extra_note": 0.3958449009809365,
+    "timing_slip": 0.10868961687951138,
+    "dynamic_slip": 0.04876920229502128,
+    "pedal_blur": 0.025495095317416252
+  },
+  "human_test_type_mix": {
+    "wrong_note": 0.0478,
+    "wrong_octave": 0.0044,
+    "missed_note": 0.3679,
+    "extra_note": 0.3196,
+    "timing_slip": 0.1602,
+    "dynamic_slip": 0.0655,
+    "pedal_blur": 0.0345
+  },
+  "type_mix_jsd": 0.008019717187084753,
+  "model_recovery_time_beats": {
+    "mean": 0.6182774501733795,
+    "median": 0.3453926740103954,
+    "p05": 0.10624393393228422,
+    "p95": 2.0498010455397413
+  },
+  "human_test_recovery_beats_p05_p95": [
+    0.051,
+    1.698
+  ],
+  "median_recovery_within_human_p05_p95": true,
+  "pct_events_within_human_recovery_band": 92.54118082546732,
+  "model_recovery_time_sec": {
+    "mean": 0.24940239744743867,
+    "median": 0.18039358793809157,
+    "p05": 0.08,
+    "p95": 0.6604038718390695
+  },
+  "difficulty_conditioning": {
+    "easy_q25_error_rate_per_100": 4.8982096448166335,
+    "hard_q75_error_rate_per_100": 8.462262240802279,
+    "hard_to_easy_ratio": 1.7276235307235541,
+    "spearman_difficulty": 0.05641554783752932,
+    "spearman_density": 0.03724929942998043,
+    "spearman_leap": -0.011055022116951125,
+    "spearman_hand_span": 0.050989354153290124
+  },
+  "note_count_delta_median": 5.0,
+  "note_count_delta_p25": -5.0,
+  "note_count_delta_p75": 15.0,
+  "n_performances": 109,
+  "total_mistake_events": 21612,
+  "per_piece": [
+    {
+      "id": "Bach/Fugue/bwv_862/Song04M.mid",
+      "events": 56,
+      "rate_per_100": 6.496519721577727,
+      "note_count_delta": 5
+    },
+    {
+      "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+      "events": 49,
+      "rate_per_100": 6.298200514138817,
+      "note_count_delta": 6
+    },
+    {
+      "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+      "events": 50,
+      "rate_per_100": 6.418485237483954,
+      "note_count_delta": 5
+    },
+    {
+      "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+      "events": 43,
+      "rate_per_100": 6.286549707602339,
+      "note_count_delta": -6
+    },
+    {
+      "id": "Bach/Fugue/bwv_876/Song01M.mid",
+      "events": 37,
+      "rate_per_100": 5.285714285714286,
+      "note_count_delta": 8
+    },
+    {
+      "id": "Bach/Fugue/bwv_888/ZhaoK01M.mid",
+      "events": 55,
+      "rate_per_100": 7.382550335570469,
+      "note_count_delta": 1
+    },
+    {
+      "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+      "events": 70,
+      "rate_per_100": 5.3929121725731894,
+      "note_count_delta": 17
+    },
+    {
+      "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+      "events": 92,
+      "rate_per_100": 7.0552147239263805,
+      "note_count_delta": 3
+    },
+    {
+      "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+      "events": 62,
+      "rate_per_100": 6.431535269709544,
+      "note_count_delta": -7
+    },
+    {
+      "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+      "events": 59,
+      "rate_per_100": 6.026557711950971,
+      "note_count_delta": -4
+    },
+    {
+      "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+      "events": 63,
+      "rate_per_100": 6.494845360824742,
+      "note_count_delta": -10
+    },
+    {
+      "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+      "events": 75,
+      "rate_per_100": 6.087662337662338,
+      "note_count_delta": 6
+    },
+    {
+      "id": "Bach/Prelude/bwv_880/Sun02.mid",
+      "events": 88,
+      "rate_per_100": 7.201309328968904,
+      "note_count_delta": 9
+    },
+    {
+      "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+      "events": 52,
+      "rate_per_100": 4.2379788101059495,
+      "note_count_delta": 3
+    },
+    {
+      "id": "Bach/Prelude/bwv_888/ZhaoK01M.mid",
+      "events": 42,
+      "rate_per_100": 6.25,
+      "note_count_delta": -13
+    },
+    {
+      "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+      "events": 47,
+      "rate_per_100": 5.371428571428571,
+      "note_count_delta": 5
+    },
+    {
+      "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+      "events": 46,
+      "rate_per_100": 5.257142857142857,
+      "note_count_delta": 11
+    },
+    {
+      "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+      "events": 65,
+      "rate_per_100": 7.488479262672811,
+      "note_count_delta": -5
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/1-1/KimG01.mid",
+      "events": 92,
+      "rate_per_100": 5.502392344497608,
+      "note_count_delta": -14
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+      "events": 435,
+      "rate_per_100": 6.062717770034843,
+      "note_count_delta": 29
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+      "events": 478,
+      "rate_per_100": 6.832475700400229,
+      "note_count_delta": 19
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+      "events": 468,
+      "rate_per_100": 6.498194945848375,
+      "note_count_delta": 45
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+      "events": 42,
+      "rate_per_100": 4.895104895104895,
+      "note_count_delta": -4
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+      "events": 61,
+      "rate_per_100": 7.035755478662053,
+      "note_count_delta": -3
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+      "events": 53,
+      "rate_per_100": 6.1200923787528865,
+      "note_count_delta": 8
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+      "events": 51,
+      "rate_per_100": 5.909617612977984,
+      "note_count_delta": 12
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+      "events": 61,
+      "rate_per_100": 7.076566125290023,
+      "note_count_delta": 9
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+      "events": 364,
+      "rate_per_100": 6.958516536035175,
+      "note_count_delta": 2
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+      "events": 334,
+      "rate_per_100": 6.518345042935207,
+      "note_count_delta": -30
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+      "events": 202,
+      "rate_per_100": 7.050610820244328,
+      "note_count_delta": 28
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+      "events": 190,
+      "rate_per_100": 6.744763933262336,
+      "note_count_delta": 9
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+      "events": 181,
+      "rate_per_100": 6.473533619456366,
+      "note_count_delta": 0
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+      "events": 202,
+      "rate_per_100": 7.158043940467754,
+      "note_count_delta": 23
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+      "events": 183,
+      "rate_per_100": 6.407563025210084,
+      "note_count_delta": 16
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+      "events": 210,
+      "rate_per_100": 7.417873542917697,
+      "note_count_delta": 17
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+      "events": 160,
+      "rate_per_100": 5.569091541942221,
+      "note_count_delta": 17
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+      "events": 204,
+      "rate_per_100": 7.178043631245601,
+      "note_count_delta": 14
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+      "events": 180,
+      "rate_per_100": 6.364922206506365,
+      "note_count_delta": 37
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+      "events": 175,
+      "rate_per_100": 6.106071179344034,
+      "note_count_delta": 11
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+      "events": 203,
+      "rate_per_100": 7.262969588550984,
+      "note_count_delta": 9
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+      "events": 205,
+      "rate_per_100": 7.21323011963406,
+      "note_count_delta": 8
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+      "events": 167,
+      "rate_per_100": 5.800625217089267,
+      "note_count_delta": 19
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+      "events": 162,
+      "rate_per_100": 5.748757984386089,
+      "note_count_delta": 4
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+      "events": 161,
+      "rate_per_100": 5.619546247818499,
+      "note_count_delta": -3
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+      "events": 184,
+      "rate_per_100": 6.5926191329272665,
+      "note_count_delta": 36
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+      "events": 207,
+      "rate_per_100": 7.222609909281228,
+      "note_count_delta": 11
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+      "events": 167,
+      "rate_per_100": 5.9346126510305615,
+      "note_count_delta": -6
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+      "events": 157,
+      "rate_per_100": 5.441941074523397,
+      "note_count_delta": -9
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+      "events": 206,
+      "rate_per_100": 7.2740112994350286,
+      "note_count_delta": -8
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+      "events": 199,
+      "rate_per_100": 6.916927354883559,
+      "note_count_delta": 15
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+      "events": 251,
+      "rate_per_100": 6.365711387268577,
+      "note_count_delta": -9
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+      "events": 260,
+      "rate_per_100": 6.5772830761447,
+      "note_count_delta": -8
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+      "events": 261,
+      "rate_per_100": 6.557788944723618,
+      "note_count_delta": -40
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+      "events": 248,
+      "rate_per_100": 6.310432569974555,
+      "note_count_delta": -36
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+      "events": 255,
+      "rate_per_100": 6.455696202531645,
+      "note_count_delta": -16
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+      "events": 288,
+      "rate_per_100": 7.265388496468214,
+      "note_count_delta": -35
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+      "events": 202,
+      "rate_per_100": 5.115219042795644,
+      "note_count_delta": 4
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+      "events": 238,
+      "rate_per_100": 6.110397946084724,
+      "note_count_delta": -47
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+      "events": 250,
+      "rate_per_100": 6.353240152477763,
+      "note_count_delta": -1
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+      "events": 143,
+      "rate_per_100": 6.898215147129764,
+      "note_count_delta": 0
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+      "events": 143,
+      "rate_per_100": 6.881616939364774,
+      "note_count_delta": -11
+    },
+    {
+      "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+      "events": 131,
+      "rate_per_100": 6.316297010607522,
+      "note_count_delta": -9
+    },
+    {
+      "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+      "events": 112,
+      "rate_per_100": 6.65083135391924,
+      "note_count_delta": 6
+    },
+    {
+      "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+      "events": 94,
+      "rate_per_100": 5.509964830011723,
+      "note_count_delta": 11
+    },
+    {
+      "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+      "events": 115,
+      "rate_per_100": 6.597819850831899,
+      "note_count_delta": 1
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+      "events": 206,
+      "rate_per_100": 6.257594167679223,
+      "note_count_delta": 18
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+      "events": 216,
+      "rate_per_100": 6.625766871165644,
+      "note_count_delta": 11
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+      "events": 194,
+      "rate_per_100": 5.871670702179177,
+      "note_count_delta": 18
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+      "events": 194,
+      "rate_per_100": 6.096794468887492,
+      "note_count_delta": 5
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+      "events": 185,
+      "rate_per_100": 5.607759927250682,
+      "note_count_delta": 28
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+      "events": 208,
+      "rate_per_100": 6.403940886699507,
+      "note_count_delta": 40
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+      "events": 248,
+      "rate_per_100": 7.612031921424187,
+      "note_count_delta": 20
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+      "events": 210,
+      "rate_per_100": 6.3559322033898304,
+      "note_count_delta": 29
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+      "events": 209,
+      "rate_per_100": 6.337174044875682,
+      "note_count_delta": 41
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+      "events": 201,
+      "rate_per_100": 6.122448979591836,
+      "note_count_delta": -1
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+      "events": 190,
+      "rate_per_100": 5.707419645539201,
+      "note_count_delta": 12
+    },
+    {
+      "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+      "events": 179,
+      "rate_per_100": 5.399698340874812,
+      "note_count_delta": 7
+    },
+    {
+      "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+      "events": 323,
+      "rate_per_100": 6.609371802741968,
+      "note_count_delta": -16
+    },
+    {
+      "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+      "events": 323,
+      "rate_per_100": 6.489853325296363,
+      "note_count_delta": -1
+    },
+    {
+      "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+      "events": 263,
+      "rate_per_100": 6.003195617438941,
+      "note_count_delta": -3
+    },
+    {
+      "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+      "events": 264,
+      "rate_per_100": 6.7831449126413155,
+      "note_count_delta": -2
+    },
+    {
+      "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+      "events": 248,
+      "rate_per_100": 6.143175625464454,
+      "note_count_delta": 4
+    },
+    {
+      "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+      "events": 107,
+      "rate_per_100": 5.461970393057682,
+      "note_count_delta": -10
+    },
+    {
+      "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+      "events": 116,
+      "rate_per_100": 5.927439959121104,
+      "note_count_delta": 13
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+      "events": 279,
+      "rate_per_100": 6.5926275992438566,
+      "note_count_delta": 45
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+      "events": 259,
+      "rate_per_100": 6.355828220858895,
+      "note_count_delta": 28
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+      "events": 271,
+      "rate_per_100": 6.566513205718439,
+      "note_count_delta": 56
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+      "events": 295,
+      "rate_per_100": 7.135945815191098,
+      "note_count_delta": 49
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+      "events": 269,
+      "rate_per_100": 6.320488721804511,
+      "note_count_delta": -13
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+      "events": 261,
+      "rate_per_100": 6.227630637079456,
+      "note_count_delta": 23
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+      "events": 272,
+      "rate_per_100": 6.614785992217898,
+      "note_count_delta": 13
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+      "events": 280,
+      "rate_per_100": 6.903353057199211,
+      "note_count_delta": 4
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+      "events": 273,
+      "rate_per_100": 6.402439024390244,
+      "note_count_delta": 19
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+      "events": 317,
+      "rate_per_100": 7.540437678401522,
+      "note_count_delta": 12
+    },
+    {
+      "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+      "events": 285,
+      "rate_per_100": 7.418011452368558,
+      "note_count_delta": 18
+    },
+    {
+      "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+      "events": 84,
+      "rate_per_100": 6.640316205533597,
+      "note_count_delta": -2
+    },
+    {
+      "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+      "events": 89,
+      "rate_per_100": 7.046714172604909,
+      "note_count_delta": -5
+    },
+    {
+      "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+      "events": 78,
+      "rate_per_100": 6.041828040278854,
+      "note_count_delta": -3
+    },
+    {
+      "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+      "events": 76,
+      "rate_per_100": 5.783866057838661,
+      "note_count_delta": -5
+    },
+    {
+      "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+      "events": 71,
+      "rate_per_100": 5.366591080876796,
+      "note_count_delta": -8
+    },
+    {
+      "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+      "events": 119,
+      "rate_per_100": 6.644332774986041,
+      "note_count_delta": 30
+    },
+    {
+      "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+      "events": 128,
+      "rate_per_100": 7.142857142857143,
+      "note_count_delta": 2
+    },
+    {
+      "id": "Scriabin/Sonatas/5/FaB05M.mid",
+      "events": 423,
+      "rate_per_100": 5.988108720271801,
+      "note_count_delta": 8
+    },
+    {
+      "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+      "events": 526,
+      "rate_per_100": 7.271219242466132,
+      "note_count_delta": -42
+    },
+    {
+      "id": "Scriabin/Sonatas/5/Na03.mid",
+      "events": 459,
+      "rate_per_100": 6.458421274799494,
+      "note_count_delta": 15
+    },
+    {
+      "id": "Scriabin/Sonatas/5/Na07M.mid",
+      "events": 472,
+      "rate_per_100": 6.719817767653758,
+      "note_count_delta": -16
+    },
+    {
+      "id": "Scriabin/Sonatas/5/TET02.mid",
+      "events": 513,
+      "rate_per_100": 7.075862068965518,
+      "note_count_delta": -9
+    },
+    {
+      "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+      "events": 536,
+      "rate_per_100": 7.396163929902029,
+      "note_count_delta": 0
+    },
+    {
+      "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+      "events": 507,
+      "rate_per_100": 7.102829924348557,
+      "note_count_delta": -18
+    }
+  ],
+  "passed": true
+}

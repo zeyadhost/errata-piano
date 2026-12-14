@@ -347,6 +347,37 @@ def run_emotion_controllability() -> Dict[str, Any]:
     return result
 
 
+def run_error_realism() -> Dict[str, Any]:
+    """Current post-hoc Stage 4 mistake channel on the published 14M stack."""
+    path = OUTPUTS_DIR / "quality14m30stage4_error_realism.json"
+    if not path.exists():
+        proc = subprocess.run([sys.executable, "scripts/51_stage4_published14m_error_realism.py"], cwd=str(ROOT), capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(f"error-realism evaluation failed: {proc.stderr[-1000:]}")
+    obj = json.loads(path.read_text())
+    return {
+        "test": "error_realism",
+        "evaluated_model": "errata-14m-30ep-durationw + articulation-head + posthoc Stage 4 mistake channel",
+        "parameter_file": obj["parameter_file"],
+        "parameter_provenance": obj["parameter_provenance"],
+        "model_error_rate_per_100": obj["model_error_rate_per_100"],
+        "human_test_error_rate_p05_p95": obj["human_test_error_rate_p05_p95"],
+        "median_rate_within_human_p05_p95": obj["median_rate_within_human_p05_p95"],
+        "pct_pieces_within_human_rate_band": obj["pct_pieces_within_human_rate_band"],
+        "model_type_mix": obj["model_type_mix"],
+        "human_test_type_mix": obj["human_test_type_mix"],
+        "type_mix_jsd": obj["type_mix_jsd"],
+        "model_recovery_time_beats": obj["model_recovery_time_beats"],
+        "human_test_recovery_beats_p05_p95": obj["human_test_recovery_beats_p05_p95"],
+        "median_recovery_within_human_p05_p95": obj["median_recovery_within_human_p05_p95"],
+        "pct_events_within_human_recovery_band": obj["pct_events_within_human_recovery_band"],
+        "difficulty_conditioning": obj["difficulty_conditioning"],
+        "threshold": "median rate/recovery inside human p05-p95 and hard/easy error ratio > 1.2",
+        "decision_number": obj["difficulty_conditioning"]["hard_to_easy_ratio"],
+        "passed": obj["passed"],
+    }
+
+
 def stale_stage_result(test: str, filename: str, stage: str, reason: str) -> Dict[str, Any]:
     obj = json.loads((OUTPUTS_DIR / filename).read_text())
     base: Dict[str, Any] = {"test": test, "status": "NOT_RERUN_STALE_STAGE_ARTIFACT", "stale_reason": reason, "source_artifact": f"outputs/{filename}", "passed": None}
@@ -405,7 +436,7 @@ def main() -> None:
         elif name == "personality_consistency":
             res = stale_stage_result(name, "stage3_results.json", "stage3_affect", "published backbone has no recurrent affect or performer-identity module")
         elif name == "error_realism":
-            res = stale_stage_result(name, "stage4_results.json", "stage4_imperfection", "published backbone has no stochastic mistake channel")
+            res = run_error_realism()
         elif name == "self_evolution":
             res = stale_stage_result(name, "stage5_results.json", "stage5_self_evolution", "published backbone has no critic/LoRA self-evolution stack")
         else:

@@ -1,6 +1,6 @@
 # Errata Evaluation Harness
 
-One-command evaluation harness covering all 7 required tests against the frozen piece-level (n)ASAP test split (`harness/asap_split_v1.json`). The published configuration is the duration-W1 Errata-14M backbone plus the Stage 3 articulation/duration head. Personality, error-realism, and self-evolution are explicitly marked stale when they cannot be re-run because those stage-specific modules are not part of the published backbone.
+One-command evaluation harness covering all 7 required tests against the frozen piece-level (n)ASAP test split (`harness/asap_split_v1.json`). The published configuration is the duration-W1 Errata-14M backbone plus the Stage 3 articulation/duration head. Error realism is re-run through the optional post-hoc Stage 4 mistake channel. Personality and self-evolution are explicitly marked stale because those stage-specific modules are not part of the published backbone.
 
 ## One-Command Execution
 

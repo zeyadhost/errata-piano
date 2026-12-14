@@ -121,6 +121,12 @@ python infer.py --score score.mid --out performance.mid --checkpoint checkpoints
 
 On the frozen ASAP test this head improves duration JSD from 0.0964 to 0.0859 and mean JSD from 0.0942 to 0.0917. It rewrites note durations only; the pedal expects finger-sustain CC64 from the backbone unchanged.
 
+Optional human-mistake postprocessing uses the scale-free Stage 4 channel, fitted from ASAP train human error statistics and never minimized in the neural loss:
+
+```bash
+python infer.py --score score.mid --out performance.mid --checkpoint checkpoints/errata-14m-30ep-durationw.pt --articulation-head checkpoints/errata-14m-30ep-durationw-articulation-head.pt --imperfection-params outputs/stage4_imperfection_params_v2.json --quadrant 2
+```
+
 A fixed listening pack is indexed in `outputs/listening-pack/index.md`: twelve MP3s and twelve performance MIDIs for three frozen-test excerpts, comparing Errata-1.3M and Errata-14M at seeds 42 and 7 with identical Salamander rendering and loudness normalization.
 
 ## Repository layout
