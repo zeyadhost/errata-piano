@@ -11,9 +11,9 @@ from sklearn.linear_model import Ridge
 
 from frozen_eval_metrics import ROOT, s08
 from piano_perf.evaluation import item_to_score_notes
-from piano_perf.midi_io import extract_performance_distributions, js_divergence_hist
+from piano_perf.midi_io import PedalEvent, extract_performance_distributions, js_divergence_hist
 from piano_perf.models.calibration import (
-    bar_grid, character_features, depth_map, onset_components, rank_velocity, tempo_shift,
+    bar_grid, character_features, depth_map, emitted_depths, onset_components, rank_velocity, tempo_shift,
 )
 
 decoder = importlib.import_module("53_calibration_decode")
@@ -146,15 +146,27 @@ def pedal_scores(p, r):
             js_divergence_hist(p[p >= 32], r[r >= 32], np.linspace(32, 128, 21)))
 
 
+def remapped_pedal_samples(notes, pedals, mapped):
+    # The last event is the renderer's unconditional release. Filter changes
+    # before sampling, since even a short event between grid points can matter.
+    levels = np.array([mapped[p.value] for p in pedals[:-1]]) / 127
+    held = emitted_depths(levels, range(len(levels)))
+    events = [PedalEvent(time=p.time, value=int(v)) for p, v in zip(pedals[:-1], held, strict=True)]
+    events.append(pedals[-1])
+    return extract_performance_distributions(notes, events)["pedal"]
+
+
 def fit_pedal(val):
     data = []
+    before = []
     for item in val:
         notes, pedals = s08.reconstruct_decoupled_performance(item_to_score_notes(item), item["base"])
         samples = extract_performance_distributions(notes, pedals)["pedal"]
-        data.append((np.round(samples).astype(int), item["ref"]["pedal"]))
+        reference = item["ref"]["pedal"]
+        before.append(pedal_scores(samples, reference))
+        data.append((notes, pedals, reference))
     counts = Counter(i["canonical_piece"] for i in val)
     weights = [1 / counts[i["canonical_piece"]] for i in val]
-    before = [pedal_scores(p, r) for p, r in data]
     baseline, depth = np.mean(before, axis=0)
     piece_baseline, piece_depth = np.average(before, axis=0, weights=weights)
     trials = []
@@ -163,7 +175,8 @@ def fit_pedal(val):
     draws = np.random.default_rng(42).integers(len(pieces), size=(5000, len(pieces)))
     for low, high in itertools.product([1., 1.5, 2., 3., 4., 6.], [None, 1., 1.1, 1.2, 1.4, 1.6, 1.8, 2.]):
         mapped = depth_map(np.arange(128), low, high)
-        scores = [pedal_scores(mapped[p], r) for p, r in data]
+        scores = [pedal_scores(remapped_pedal_samples(notes, pedals, mapped), ref)
+                  for notes, pedals, ref in data]
         jsd, active = np.mean(scores, axis=0)
         by_piece, active_piece = np.average(scores, axis=0, weights=weights)
         delta = np.asarray(scores)[:, 1] - np.asarray(before)[:, 1]
