@@ -3,6 +3,19 @@
 Errata is a score-to-performance model for solo piano, and the benchmark used to score it. You give it the notes of a score, as MIDI or MusicXML, and it writes back the performance: onset, offset, velocity and sustain pedal for every note, under an emotion condition (valence, arousal, tension) and an optional text condition. Errata-1.3M is a conditional flow-matching transformer with 1,328,837 parameters and runs on CPU in seconds; Errata-14M is the best-scoring 14,092,037-parameter scale-up. Alongside it sits a seven-test benchmark that scores a symbolic performance against human performances, a human mistake channel that adds wrong notes, wrong octaves and timing slips at human rates, an affect-state variant that was built and is not recommended, and a self-evolution loop that was tested and did not work. Those negatives are part of the contribution. Every number below comes from a checkpoint on a frozen, piece-level (n)ASAP test split, at a stated cfg scale and seed, and every raw result file is in `outputs/`.
 
 
+## Calibrated Errata-14M
+
+The calibrated checkpoint passed expressive distance on one frozen ASAP run. Mean JSD fell from 0.09169 to **0.08457** and velocity MAE from 14.114 to **12.230** MIDI units. All four expressive JSDs improved, as did active depth and dwell. The reference recording supplied the emotion quadrant for each of 109 performances across 26 pieces. [Full report and limitations](outputs/calibration_report.md) · [Frozen measurements](outputs/calibration_frozen.json)
+
+The decoder ranks stochastic velocities with a second, zero-noise solve, expands predicted tempos around 0.45 seconds per beat and reduces residual pedal values below CC64 32. Matched duration and IOI correlations fell slightly. Dwell remains worse than the human reference, 32 takes exceeded 13 velocity MAE and blind listening has zero votes. The other harness results belong to earlier checkpoints.
+
+Download [the combined checkpoint](https://github.com/zeyadhost/errata-piano/releases/download/v4-14m-calibrated/errata-14m-calibrated.pt) into `checkpoints/` and use the code at [v4-14m-calibrated](https://github.com/zeyadhost/errata-piano/tree/v4-14m-calibrated). It includes the duration-W1 backbone, articulation head, quadrant prompt embeddings and calibration. SHA256 `134983213f85919f959bf31f1027d1b746e421f9f890fed09db734ccff831a74`.
+
+```bash
+python infer.py --checkpoint checkpoints/errata-14m-calibrated.pt --quadrant 2 --score score.mid --out take.mid
+python harness/run_harness.py --test expressive_distance --calibrated
+```
+
 ## Correction and continuation, 2026-12-13
 
 The original published human floors were weighted incorrectly. Equal-pair weighting counts every human-human pair once, so pieces with more performances dominate quadratically, while the model metric is a plain per-performance mean. The matched leave-one-performance-out floor is the right comparison: each performance is compared with the other performances of the same piece, then averaged per performance. Both weightings are shown here because the older weighting is already public.
@@ -107,7 +120,7 @@ pip install -r requirements.txt
 python infer.py --score score.mid --out performance.mid --quadrant 2
 ```
 
-Torch CPU is enough for inference. No GPU is needed at any point in this repo. `infer.py` reads a score MIDI or MusicXML and writes a performance MIDI with CC64 pedal. `--quadrant` picks an EMOPIA mood: 0 joyful, 1 stormy, 2 melancholic, 3 calm. Without it, the valence, arousal and tension sliders default to 0. `--sigma0 0.0` gives the deterministic mean ODE; for the published 30-epoch Errata-14M this decode has 0.5413 matched velocity correlation, while 0.4801 is the historical Errata-1.3M row. `--text "hushed and hesitant"` adds the text condition and pulls in `sentence-transformers`.
+Torch CPU is enough for inference. The calibration experiment scripts use CUDA. `infer.py` reads a score MIDI or MusicXML and writes a performance MIDI with CC64 pedal. `--quadrant` picks an EMOPIA mood: 0 joyful, 1 stormy, 2 melancholic, 3 calm. Without it, the valence, arousal and tension sliders default to 0. `--sigma0 0.0` gives the deterministic mean ODE; for the published 30-epoch Errata-14M this decode has 0.5413 matched velocity correlation, while 0.4801 is the historical Errata-1.3M row. `--text "hushed and hesitant"` adds the text condition and pulls in `sentence-transformers`.
 
 ### Backbone plus articulation head
 
@@ -148,7 +161,7 @@ The other 20 checkpoints from the original run are not here. Each is regenerable
 
 ## The benchmark
 
-Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 834 performances, 122 train, 25 validation, 27 test, with zero test piece in train, validation, MAESTRO or PianoCoRe. The split is `harness/asap_split_v1.json`, SHA256 `738e0d811e80b3b3...`, and `harness/test_invariants.py` checks the zero-leakage invariant.
+Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 834 performances, 122 train, 25 validation, 27 test, with zero test piece in train, validation, MAESTRO or PianoCoRe. The split is `harness/asap_split_v1.json`, file SHA256 `850b33b688d30f76...`, and `harness/test_invariants.py` checks the zero-leakage invariant.
 
 | Test | What it measures |
 | --- | --- |
@@ -160,7 +173,7 @@ Seven tests, all run against a frozen piece-level split of (n)ASAP: 174 pieces, 
 | `error_realism` | Whether the mistake channel sounds human: error rate per 100 notes, the 7-type Morsi-2024 mix as a JSD, difficulty conditioning by piece difficulty, and recovery time against the human 5th to 95th percentile. |
 | `self_evolution` | Whether rejection-based self evolution improves the composite score across rounds, and whether it catastrophically forgets held-out pieces. |
 
-`harness/run_harness.py --all` runs all seven. `harness/README.md` has the per-test commands and the blind A/B server. `harness/harness_results.json` is the pass-one record and its numbers are older and worse than the table above, which is expected: it ran before the duration fix, before the data policy change and before the closing pass. The final numbers are the closing-pass rows in `outputs/cpass_step3_pedal_interval_head.json` and `outputs/cpass_step1_matched_agreement.json`, with the per-dimension values in `outputs/step2_3_duration_and_data_policy.json`. The table above is copied from the project handoff summary; the JSON records the same runs and can differ in the third decimal with the decode and the seed (for example mean JSD 0.1118 for the Gaussian pedal row, 0.1114 with the interval head).
+The [seven-test results](harness/harness_results.json) cover the duration-W1 backbone and articulation head before calibration. The [harness guide](harness/README.md) includes the command to read the calibrated expressive-distance result separately.
 
 ## Model card
 
