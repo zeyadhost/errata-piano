@@ -1,0 +1,2240 @@
+{
+  "script": "scripts/46_card_14m30_decode_metrics.py",
+  "checkpoint": "checkpoints/errata-14m-30ep.pt",
+  "wall_clock_sec": 47.54637813568115,
+  "mean_ode": {
+    "matched_velocity_r": 0.5413,
+    "velocity_contour_direction_accuracy": 0.7398,
+    "full_aggregate": {
+      "n_pieces": 26,
+      "n_evals": 109,
+      "pearson_vel_r": 0.5413,
+      "pearson_vel_r_std": 0.1108,
+      "pearson_ioi_r": 0.8973,
+      "pearson_ioi_r_std": 0.0712,
+      "pearson_dur_r": 0.746,
+      "pearson_dur_r_std": 0.1526,
+      "vel_contour_dir_acc": 0.7398,
+      "vel_contour_dir_acc_std": 0.062,
+      "ioi_contour_dir_acc": 0.8381,
+      "ioi_contour_dir_acc_std": 0.0652,
+      "vel_r2": 0.3073,
+      "vel_r2_std": 0.1193
+    }
+  },
+  "raw_backbone_stochastic": {
+    "pedal_start_err_beats": 2.127623813574127,
+    "pedal_end_err_beats": 2.17143266917859,
+    "depth_spread": {
+      "n_pieces": 22,
+      "human_to_piece_mean_piece_mean": 0.1748708788550886,
+      "model_to_piece_mean_piece_mean": 0.27544752812517215,
+      "model_percentile_vs_all_human_values": 77.14285714285715,
+      "pieces_model_mean_inside_or_below_max_human": 9,
+      "model_piece_mean_percentile_mean": 80.18267086448905,
+      "model_piece_mean_percentile_median": 100.0,
+      "rows": [
+        {
+          "canonical_piece": "bach/fugue/bwv_875",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+              "jsd_to_piece_mean": 0.3203918642554666
+            },
+            {
+              "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+              "jsd_to_piece_mean": 0.3980600371086262
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+              "jsd_to_piece_mean": 0.42320605581032683
+            },
+            {
+              "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+              "jsd_to_piece_mean": 0.4264315858028894
+            }
+          ],
+          "human_mean": 0.35922595068204644,
+          "model_mean": 0.42481882080660816,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_876",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+              "jsd_to_piece_mean": 0.1859834822292948
+            },
+            {
+              "id": "Bach/Fugue/bwv_876/Song01M.mid",
+              "jsd_to_piece_mean": 0.2704910160742498
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+              "jsd_to_piece_mean": 0.4426057596175814
+            },
+            {
+              "id": "Bach/Fugue/bwv_876/Song01M.mid",
+              "jsd_to_piece_mean": 0.42430157890025433
+            }
+          ],
+          "human_mean": 0.2282372491517723,
+          "model_mean": 0.4334536692589179,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_892",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+              "jsd_to_piece_mean": 0.14512612271008912
+            },
+            {
+              "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+              "jsd_to_piece_mean": 0.16124179170184108
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+              "jsd_to_piece_mean": 0.19108921287425698
+            },
+            {
+              "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+              "jsd_to_piece_mean": 0.2996062953863686
+            }
+          ],
+          "human_mean": 0.15318395720596512,
+          "model_mean": 0.2453477541303128,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_893",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.4058706417279599
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.38404638397035556
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.3519938737577506
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.482606896752065
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.25803270584178173
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.3824766532207412
+            }
+          ],
+          "human_mean": 0.38063696648535533,
+          "model_mean": 0.37437208527152926,
+          "model_mean_percentile_in_human_spread": 33.33333333333333
+        },
+        {
+          "canonical_piece": "bach/prelude/bwv_880",
+          "human": [
+            {
+              "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+              "jsd_to_piece_mean": 0.3113114622623618
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/Sun02.mid",
+              "jsd_to_piece_mean": 0.27897455868518206
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+              "jsd_to_piece_mean": 0.26595945153960776
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+              "jsd_to_piece_mean": 0.2648362822637568
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/Sun02.mid",
+              "jsd_to_piece_mean": 0.27018136671209503
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+              "jsd_to_piece_mean": 0.23301281387789194
+            }
+          ],
+          "human_mean": 0.28541515749571716,
+          "model_mean": 0.25601015428458124,
+          "model_mean_percentile_in_human_spread": 0.0
+        },
+        {
+          "canonical_piece": "bach/prelude/bwv_893",
+          "human": [
+            {
+              "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.3291624202753052
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.2509194659535391
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.3408099358302253
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.640115808245193
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.43629051711621814
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.46186310466386
+            }
+          ],
+          "human_mean": 0.3069639406863565,
+          "model_mean": 0.5127564766750904,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/21-3",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+              "jsd_to_piece_mean": 0.09978924422158426
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+              "jsd_to_piece_mean": 0.19430022039911365
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+              "jsd_to_piece_mean": 0.14511988391235459
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+              "jsd_to_piece_mean": 0.27828005276550444
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+              "jsd_to_piece_mean": 0.23705835901755595
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+              "jsd_to_piece_mean": 0.294062938541061
+            }
+          ],
+          "human_mean": 0.14640311617768417,
+          "model_mean": 0.2698004501080405,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/26-2",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+              "jsd_to_piece_mean": 0.17396503911668232
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+              "jsd_to_piece_mean": 0.20311797363772083
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+              "jsd_to_piece_mean": 0.20613871368986805
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+              "jsd_to_piece_mean": 0.29866325039434394
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+              "jsd_to_piece_mean": 0.1587216159547541
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+              "jsd_to_piece_mean": 0.2385155367166932
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+              "jsd_to_piece_mean": 0.24707406611761426
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+              "jsd_to_piece_mean": 0.3440307702518938
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+              "jsd_to_piece_mean": 0.15253601945729045
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+              "jsd_to_piece_mean": 0.17966648186383763
+            }
+          ],
+          "human_mean": 0.20812131855867383,
+          "model_mean": 0.23236457488146586,
+          "model_mean_percentile_in_human_spread": 80.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/26-3",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+              "jsd_to_piece_mean": 0.18212178652918
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+              "jsd_to_piece_mean": 0.17260627267234144
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+              "jsd_to_piece_mean": 0.20762774490874916
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+              "jsd_to_piece_mean": 0.16347856460973684
+            }
+          ],
+          "human_mean": 0.17736402960076073,
+          "model_mean": 0.185553154759243,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/31-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+              "jsd_to_piece_mean": 0.2545443918978209
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+              "jsd_to_piece_mean": 0.18117728044427872
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+              "jsd_to_piece_mean": 0.19407715404458376
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+              "jsd_to_piece_mean": 0.18150489110580523
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+              "jsd_to_piece_mean": 0.23964326427821336
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+              "jsd_to_piece_mean": 0.18057479425356765
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+              "jsd_to_piece_mean": 0.15185277257447974
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+              "jsd_to_piece_mean": 0.21744061205814122
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+              "jsd_to_piece_mean": 0.13482539996632606
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+              "jsd_to_piece_mean": 0.07548943314383078
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+              "jsd_to_piece_mean": 0.44124139263142187
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+              "jsd_to_piece_mean": 0.0863052325705772
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+              "jsd_to_piece_mean": 0.14369831498155422
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+              "jsd_to_piece_mean": 0.32481632915034864
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+              "jsd_to_piece_mean": 0.17525277361965882
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+              "jsd_to_piece_mean": 0.10509787101942576
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+              "jsd_to_piece_mean": 0.2554198367729866
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+              "jsd_to_piece_mean": 0.1092144265086551
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+              "jsd_to_piece_mean": 0.10541501249757887
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+              "jsd_to_piece_mean": 0.2266005602819823
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+              "jsd_to_piece_mean": 0.40593049760616
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+              "jsd_to_piece_mean": 0.20927390766807072
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+              "jsd_to_piece_mean": 0.2453649439233632
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+              "jsd_to_piece_mean": 0.1710800553759917
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+              "jsd_to_piece_mean": 0.2005445554283951
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+              "jsd_to_piece_mean": 0.18631891759498248
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+              "jsd_to_piece_mean": 0.19361959097823123
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+              "jsd_to_piece_mean": 0.116375895436773
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+              "jsd_to_piece_mean": 0.16665690223117188
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+              "jsd_to_piece_mean": 0.1968136260481421
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+              "jsd_to_piece_mean": 0.21446691251462088
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+              "jsd_to_piece_mean": 0.17344660682564234
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+              "jsd_to_piece_mean": 0.26433428944595655
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+              "jsd_to_piece_mean": 0.1456764568253127
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+              "jsd_to_piece_mean": 0.1926362252134052
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+              "jsd_to_piece_mean": 0.18088087024716626
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+              "jsd_to_piece_mean": 0.19295221202603857
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+              "jsd_to_piece_mean": 0.17687698470127644
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+              "jsd_to_piece_mean": 0.1793891793487999
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+              "jsd_to_piece_mean": 0.1503141684979348
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+              "jsd_to_piece_mean": 0.19895255421893035
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+              "jsd_to_piece_mean": 0.20116562232154991
+            }
+          ],
+          "human_mean": 0.1995296305432094,
+          "model_mean": 0.1884352608034169,
+          "model_mean_percentile_in_human_spread": 57.14285714285714
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/4-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+              "jsd_to_piece_mean": 0.13191964633883932
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+              "jsd_to_piece_mean": 0.269349458649069
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+              "jsd_to_piece_mean": 0.10124456816853025
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+              "jsd_to_piece_mean": 0.18409166738692684
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+              "jsd_to_piece_mean": 0.19738910154610587
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+              "jsd_to_piece_mean": 0.11467379581955177
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+              "jsd_to_piece_mean": 0.22694075614328002
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+              "jsd_to_piece_mean": 0.11445704780532069
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+              "jsd_to_piece_mean": 0.16078463471132032
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+              "jsd_to_piece_mean": 0.16496482287915043
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+              "jsd_to_piece_mean": 0.17205690851027555
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+              "jsd_to_piece_mean": 0.17856553163083416
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+              "jsd_to_piece_mean": 0.16051578135328545
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+              "jsd_to_piece_mean": 0.20763000973545734
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+              "jsd_to_piece_mean": 0.1540822002687297
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+              "jsd_to_piece_mean": 0.20190270125008913
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+              "jsd_to_piece_mean": 0.20575543993988163
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+              "jsd_to_piece_mean": 0.1553798241413413
+            }
+          ],
+          "human_mean": 0.16676118628543823,
+          "model_mean": 0.17787257996767164,
+          "model_mean_percentile_in_human_spread": 55.55555555555556
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/5-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+              "jsd_to_piece_mean": 0.08688822977757374
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+              "jsd_to_piece_mean": 0.2108863234912403
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+              "jsd_to_piece_mean": 0.2302708843199618
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+              "jsd_to_piece_mean": 0.20388895910265836
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+              "jsd_to_piece_mean": 0.1886987700603453
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+              "jsd_to_piece_mean": 0.10660453827039398
+            }
+          ],
+          "human_mean": 0.1760151458629253,
+          "model_mean": 0.1663974224777992,
+          "model_mean_percentile_in_human_spread": 33.33333333333333
+        },
+        {
+          "canonical_piece": "chopin/etudes_op_10/7",
+          "human": [
+            {
+              "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+              "jsd_to_piece_mean": 0.10734694790864349
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+              "jsd_to_piece_mean": 0.1577585063661818
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+              "jsd_to_piece_mean": 0.15989723146091844
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+              "jsd_to_piece_mean": 0.18166906007760697
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+              "jsd_to_piece_mean": 0.19731544319254513
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+              "jsd_to_piece_mean": 0.17175105453962064
+            }
+          ],
+          "human_mean": 0.14166756191191457,
+          "model_mean": 0.18357851926992427,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "chopin/etudes_op_25/10",
+          "human": [
+            {
+              "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+              "jsd_to_piece_mean": 0.19215158082111664
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+              "jsd_to_piece_mean": 0.12042469274618482
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+              "jsd_to_piece_mean": 0.12643750689908312
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+              "jsd_to_piece_mean": 0.13125068207262458
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+              "jsd_to_piece_mean": 0.054547624797463445
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+              "jsd_to_piece_mean": 0.20120313236055223
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+              "jsd_to_piece_mean": 0.15899384556279603
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+              "jsd_to_piece_mean": 0.14416603935534067
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+              "jsd_to_piece_mean": 0.125031750335823
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+              "jsd_to_piece_mean": 0.059142624123977174
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+              "jsd_to_piece_mean": 0.27474481490361324
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+              "jsd_to_piece_mean": 0.05881222809082987
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+              "jsd_to_piece_mean": 0.19253587479878245
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+              "jsd_to_piece_mean": 0.2749785861149707
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+              "jsd_to_piece_mean": 0.19967026620369835
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+              "jsd_to_piece_mean": 0.22112105138899904
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+              "jsd_to_piece_mean": 0.1999933996253391
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+              "jsd_to_piece_mean": 0.24019711713783523
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+              "jsd_to_piece_mean": 0.2158875465434651
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+              "jsd_to_piece_mean": 0.2357431209847808
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+              "jsd_to_piece_mean": 0.24845587681704778
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+              "jsd_to_piece_mean": 0.21128430623048175
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+              "jsd_to_piece_mean": 0.17740646286169906
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+              "jsd_to_piece_mean": 0.16023372776434894
+            }
+          ],
+          "human_mean": 0.1372422101724504,
+          "model_mean": 0.21479227803928738,
+          "model_mean_percentile_in_human_spread": 91.66666666666666
+        },
+        {
+          "canonical_piece": "chopin/scherzos/39",
+          "human": [
+            {
+              "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+              "jsd_to_piece_mean": 0.06416400495241696
+            },
+            {
+              "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+              "jsd_to_piece_mean": 0.06635639500398008
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+              "jsd_to_piece_mean": 0.2521522483317362
+            },
+            {
+              "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+              "jsd_to_piece_mean": 0.2501092781805731
+            }
+          ],
+          "human_mean": 0.06526019997819851,
+          "model_mean": 0.2511307632561547,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "chopin/sonata_2/2nd",
+          "human": [
+            {
+              "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+              "jsd_to_piece_mean": 0.07382908656858538
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+              "jsd_to_piece_mean": 0.08137153319774197
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+              "jsd_to_piece_mean": 0.0789194897470653
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+              "jsd_to_piece_mean": 0.27321113255499485
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+              "jsd_to_piece_mean": 0.3133509348461754
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+              "jsd_to_piece_mean": 0.23430246541725866
+            }
+          ],
+          "human_mean": 0.07804003650446421,
+          "model_mean": 0.2736215109394763,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "haydn/keyboard_sonatas/48-1",
+          "human": [
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+              "jsd_to_piece_mean": 0.05501402858740154
+            },
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+              "jsd_to_piece_mean": 0.05374437065157732
+            }
+          ],
+          "model": [
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+              "jsd_to_piece_mean": 0.361506084117551
+            },
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+              "jsd_to_piece_mean": 0.2949917674206728
+            }
+          ],
+          "human_mean": 0.05437919961948943,
+          "model_mean": 0.3282489257691119,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "liszt/transcendental_etudes/5",
+          "human": [
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+              "jsd_to_piece_mean": 0.32090327472621316
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+              "jsd_to_piece_mean": 0.15356553920895583
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+              "jsd_to_piece_mean": 0.3665260056160352
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+              "jsd_to_piece_mean": 0.19574399164512143
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+              "jsd_to_piece_mean": 0.21822887663601362
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+              "jsd_to_piece_mean": 0.20606738184388138
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+              "jsd_to_piece_mean": 0.21895235031176544
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+              "jsd_to_piece_mean": 0.10127065327886417
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+              "jsd_to_piece_mean": 0.18341053506064744
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+              "jsd_to_piece_mean": 0.12136349641980382
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+              "jsd_to_piece_mean": 0.08440805756327976
+            }
+          ],
+          "model": [
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+              "jsd_to_piece_mean": 0.15296329266499406
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+              "jsd_to_piece_mean": 0.15463423833688514
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+              "jsd_to_piece_mean": 0.15275580320057328
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+              "jsd_to_piece_mean": 0.16407796234528338
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+              "jsd_to_piece_mean": 0.10145665643158343
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+              "jsd_to_piece_mean": 0.15190710644363514
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+              "jsd_to_piece_mean": 0.14108501854773176
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+              "jsd_to_piece_mean": 0.12629736270185268
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+              "jsd_to_piece_mean": 0.11674665347661152
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+              "jsd_to_piece_mean": 0.1638474870223155
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+              "jsd_to_piece_mean": 0.15097407222684284
+            }
+          ],
+          "human_mean": 0.19731274202823465,
+          "model_mean": 0.14334051394530078,
+          "model_mean_percentile_in_human_spread": 27.27272727272727
+        },
+        {
+          "canonical_piece": "mozart/piano_sonatas/12-2",
+          "human": [
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+              "jsd_to_piece_mean": 0.045418378246386594
+            },
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+              "jsd_to_piece_mean": 0.04456477364599385
+            }
+          ],
+          "model": [
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+              "jsd_to_piece_mean": 0.19322544009603013
+            },
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+              "jsd_to_piece_mean": 0.16798353081570974
+            }
+          ],
+          "human_mean": 0.04499157594619022,
+          "model_mean": 0.18060448545586993,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "rachmaninoff/preludes_op_23/4",
+          "human": [
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+              "jsd_to_piece_mean": 0.06128189084136138
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+              "jsd_to_piece_mean": 0.054813082087734055
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+              "jsd_to_piece_mean": 0.056339018337162323
+            }
+          ],
+          "model": [
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+              "jsd_to_piece_mean": 0.39902330732968616
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+              "jsd_to_piece_mean": 0.4124558303574299
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+              "jsd_to_piece_mean": 0.3638363026656619
+            }
+          ],
+          "human_mean": 0.057477997088752585,
+          "model_mean": 0.391771813450926,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "schumann/kreisleriana/1",
+          "human": [
+            {
+              "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+              "jsd_to_piece_mean": 0.15282429438237927
+            },
+            {
+              "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+              "jsd_to_piece_mean": 0.12827648518942256
+            }
+          ],
+          "model": [
+            {
+              "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+              "jsd_to_piece_mean": 0.3229857216328488
+            },
+            {
+              "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+              "jsd_to_piece_mean": 0.32018546050692764
+            }
+          ],
+          "human_mean": 0.1405503897859009,
+          "model_mean": 0.3215855910698882,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "scriabin/sonatas/5",
+          "human": [
+            {
+              "id": "Scriabin/Sonatas/5/FaB05M.mid",
+              "jsd_to_piece_mean": 0.34164890792821323
+            },
+            {
+              "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+              "jsd_to_piece_mean": 0.18841596907362537
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na03.mid",
+              "jsd_to_piece_mean": 0.06574481326313077
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na07M.mid",
+              "jsd_to_piece_mean": 0.03738131609390273
+            },
+            {
+              "id": "Scriabin/Sonatas/5/TET02.mid",
+              "jsd_to_piece_mean": 0.059121656469859424
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+              "jsd_to_piece_mean": 0.09258748951131658
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+              "jsd_to_piece_mean": 0.21175825894309253
+            }
+          ],
+          "model": [
+            {
+              "id": "Scriabin/Sonatas/5/FaB05M.mid",
+              "jsd_to_piece_mean": 0.34655588297922996
+            },
+            {
+              "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+              "jsd_to_piece_mean": 0.2620288632030714
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na03.mid",
+              "jsd_to_piece_mean": 0.28883848397520057
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na07M.mid",
+              "jsd_to_piece_mean": 0.3911162849687176
+            },
+            {
+              "id": "Scriabin/Sonatas/5/TET02.mid",
+              "jsd_to_piece_mean": 0.23718715286734338
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+              "jsd_to_piece_mean": 0.3428983301043039
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+              "jsd_to_piece_mean": 0.2592967008343399
+            }
+          ],
+          "human_mean": 0.14237977304044866,
+          "model_mean": 0.30398881413317236,
+          "model_mean_percentile_in_human_spread": 85.71428571428571
+        }
+      ]
+    }
+  },
+  "explicit_segment_head_reevaluation": {
+    "retrained": false,
+    "pedal_checkpoint": "checkpoints/stage3_pedal_segment_head_v1.pt",
+    "backbone_checkpoint": "checkpoints/errata-14m-30ep.pt",
+    "decode_config": {
+      "tau_hold": 0.2,
+      "bridge_gap": 1.0,
+      "tau_onset": 0.45,
+      "duration_mode": "empirical_train",
+      "depth_mode": "sample_empirical_g1.5_m0.3",
+      "dur_scale": 1.0,
+      "dur_bias": 0.0,
+      "repress_gap": 0.05,
+      "end_pad": 0.5,
+      "min_before_split": 0.75,
+      "onset_pick": "strongest",
+      "fallback_single": false
+    },
+    "summary": {
+      "active_depth_jsd_mean": 0.17493505181926666,
+      "dwell_jsd_mean": 0.24964488328721587,
+      "pedal_interval_iou_mean": 0.6558213138676765,
+      "pedal_start_err_beats_mean": 0.961997200834323,
+      "pedal_end_err_beats_mean": 0.9779075959175612,
+      "pooled_pedal_jsd_mean": 0.19667537856591794,
+      "n_pred_segments_mean": 219.05504587155963
+    },
+    "depth_spread": {
+      "n_pieces": 22,
+      "human_to_piece_mean_piece_mean": 0.1748708788550886,
+      "model_to_piece_mean_piece_mean": 0.29427310332043893,
+      "model_percentile_vs_all_human_values": 81.9047619047619,
+      "pieces_model_mean_inside_or_below_max_human": 5,
+      "model_piece_mean_percentile_mean": 95.04296208841664,
+      "model_piece_mean_percentile_median": 100.0,
+      "rows": [
+        {
+          "canonical_piece": "bach/fugue/bwv_875",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+              "jsd_to_piece_mean": 0.3203918642554666
+            },
+            {
+              "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+              "jsd_to_piece_mean": 0.3980600371086262
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_875/Ahfat01M.mid",
+              "jsd_to_piece_mean": 0.46879183190573354
+            },
+            {
+              "id": "Bach/Fugue/bwv_875/CaoJ01M.mid",
+              "jsd_to_piece_mean": 0.43770190703911804
+            }
+          ],
+          "human_mean": 0.35922595068204644,
+          "model_mean": 0.45324686947242576,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_876",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+              "jsd_to_piece_mean": 0.1859834822292948
+            },
+            {
+              "id": "Bach/Fugue/bwv_876/Song01M.mid",
+              "jsd_to_piece_mean": 0.2704910160742498
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_876/SirajA01M.mid",
+              "jsd_to_piece_mean": 0.4012011046753315
+            },
+            {
+              "id": "Bach/Fugue/bwv_876/Song01M.mid",
+              "jsd_to_piece_mean": 0.4477951664648664
+            }
+          ],
+          "human_mean": 0.2282372491517723,
+          "model_mean": 0.42449813557009897,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_892",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+              "jsd_to_piece_mean": 0.14512612271008912
+            },
+            {
+              "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+              "jsd_to_piece_mean": 0.16124179170184108
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_892/Hou01M.mid",
+              "jsd_to_piece_mean": 0.293432522478896
+            },
+            {
+              "id": "Bach/Fugue/bwv_892/KabuliL01M.mid",
+              "jsd_to_piece_mean": 0.3155155464213249
+            }
+          ],
+          "human_mean": 0.15318395720596512,
+          "model_mean": 0.30447403445011045,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/fugue/bwv_893",
+          "human": [
+            {
+              "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.4058706417279599
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.38404638397035556
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.3519938737577506
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Fugue/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.4517070087284309
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.38251051247768153
+            },
+            {
+              "id": "Bach/Fugue/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.38534985819516077
+            }
+          ],
+          "human_mean": 0.38063696648535533,
+          "model_mean": 0.4065224598004244,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/prelude/bwv_880",
+          "human": [
+            {
+              "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+              "jsd_to_piece_mean": 0.3113114622623618
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/Sun02.mid",
+              "jsd_to_piece_mean": 0.27897455868518206
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+              "jsd_to_piece_mean": 0.26595945153960776
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Prelude/bwv_880/LeungR01M.mid",
+              "jsd_to_piece_mean": 0.40817085499030586
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/Sun02.mid",
+              "jsd_to_piece_mean": 0.31580598270081034
+            },
+            {
+              "id": "Bach/Prelude/bwv_880/WangA04M.mid",
+              "jsd_to_piece_mean": 0.33486433856641834
+            }
+          ],
+          "human_mean": 0.28541515749571716,
+          "model_mean": 0.3529470587525115,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "bach/prelude/bwv_893",
+          "human": [
+            {
+              "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.3291624202753052
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.2509194659535391
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.3408099358302253
+            }
+          ],
+          "model": [
+            {
+              "id": "Bach/Prelude/bwv_893/Kleisen04M.mid",
+              "jsd_to_piece_mean": 0.6916863374074098
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Levitsky04M.mid",
+              "jsd_to_piece_mean": 0.7501347271819016
+            },
+            {
+              "id": "Bach/Prelude/bwv_893/Wong01M.mid",
+              "jsd_to_piece_mean": 0.5202318199617446
+            }
+          ],
+          "human_mean": 0.3069639406863565,
+          "model_mean": 0.6540176281836853,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/21-3",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+              "jsd_to_piece_mean": 0.09978924422158426
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+              "jsd_to_piece_mean": 0.19430022039911365
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+              "jsd_to_piece_mean": 0.14511988391235459
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/KimSY04M.mid",
+              "jsd_to_piece_mean": 0.2343928204675006
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/Sekino05M.mid",
+              "jsd_to_piece_mean": 0.2733964642936508
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/21-3/YOO05M.mid",
+              "jsd_to_piece_mean": 0.2654114033321733
+            }
+          ],
+          "human_mean": 0.14640311617768417,
+          "model_mean": 0.25773356269777487,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/26-2",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+              "jsd_to_piece_mean": 0.17396503911668232
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+              "jsd_to_piece_mean": 0.20311797363772083
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+              "jsd_to_piece_mean": 0.20613871368986805
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+              "jsd_to_piece_mean": 0.29866325039434394
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+              "jsd_to_piece_mean": 0.1587216159547541
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/HONG05M.mid",
+              "jsd_to_piece_mean": 0.31121394382083817
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Huang02.mid",
+              "jsd_to_piece_mean": 0.34882194999264476
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/LEE_K05M.mid",
+              "jsd_to_piece_mean": 0.413535371617519
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Tysman01.mid",
+              "jsd_to_piece_mean": 0.3295535164927902
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-2/Zhdanov05.mid",
+              "jsd_to_piece_mean": 0.3020450957644918
+            }
+          ],
+          "human_mean": 0.20812131855867383,
+          "model_mean": 0.34103397553765674,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/26-3",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+              "jsd_to_piece_mean": 0.18212178652918
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+              "jsd_to_piece_mean": 0.17260627267234144
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/LEE_K05.mid",
+              "jsd_to_piece_mean": 0.2298254086669873
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/26-3/Zhdanov05M.mid",
+              "jsd_to_piece_mean": 0.2253310224113371
+            }
+          ],
+          "human_mean": 0.17736402960076073,
+          "model_mean": 0.2275782155391622,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/31-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+              "jsd_to_piece_mean": 0.2545443918978209
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+              "jsd_to_piece_mean": 0.18117728044427872
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+              "jsd_to_piece_mean": 0.19407715404458376
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+              "jsd_to_piece_mean": 0.18150489110580523
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+              "jsd_to_piece_mean": 0.23964326427821336
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+              "jsd_to_piece_mean": 0.18057479425356765
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+              "jsd_to_piece_mean": 0.15185277257447974
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+              "jsd_to_piece_mean": 0.21744061205814122
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+              "jsd_to_piece_mean": 0.13482539996632606
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+              "jsd_to_piece_mean": 0.07548943314383078
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+              "jsd_to_piece_mean": 0.44124139263142187
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+              "jsd_to_piece_mean": 0.0863052325705772
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+              "jsd_to_piece_mean": 0.14369831498155422
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+              "jsd_to_piece_mean": 0.32481632915034864
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+              "jsd_to_piece_mean": 0.17525277361965882
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+              "jsd_to_piece_mean": 0.10509787101942576
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+              "jsd_to_piece_mean": 0.2554198367729866
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+              "jsd_to_piece_mean": 0.1092144265086551
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+              "jsd_to_piece_mean": 0.10541501249757887
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+              "jsd_to_piece_mean": 0.2266005602819823
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+              "jsd_to_piece_mean": 0.40593049760616
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/ADIG05M.mid",
+              "jsd_to_piece_mean": 0.22486899051620146
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/AbdelmoulaJS03M.mid",
+              "jsd_to_piece_mean": 0.188109349826424
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahfat02M.mid",
+              "jsd_to_piece_mean": 0.2394392311157435
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Ahn01.mid",
+              "jsd_to_piece_mean": 0.2462424715922381
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/BrendleA03M.mid",
+              "jsd_to_piece_mean": 0.2781012334711454
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Goh02.mid",
+              "jsd_to_piece_mean": 0.1804180821825275
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HUAN_B01.mid",
+              "jsd_to_piece_mean": 0.22741521582191712
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Huang01.mid",
+              "jsd_to_piece_mean": 0.20566736777625524
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/HuangSW08M.mid",
+              "jsd_to_piece_mean": 0.22892861268346065
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Karpeyev01.mid",
+              "jsd_to_piece_mean": 0.2711933072987112
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Kavalerova01.mid",
+              "jsd_to_piece_mean": 0.2527023494567507
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/LeungM03M.mid",
+              "jsd_to_piece_mean": 0.252393411895887
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Mikhailoff04.mid",
+              "jsd_to_piece_mean": 0.2496829449087857
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Na06M.mid",
+              "jsd_to_piece_mean": 0.26396451919049313
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SINKEV02.mid",
+              "jsd_to_piece_mean": 0.2424503561444784
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/SOLOM04.mid",
+              "jsd_to_piece_mean": 0.17769452386605375
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Stahievitch02.mid",
+              "jsd_to_piece_mean": 0.2392824863548469
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Sun01.mid",
+              "jsd_to_piece_mean": 0.24313674158415566
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Tang01.mid",
+              "jsd_to_piece_mean": 0.19982984578691942
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/YOU01.mid",
+              "jsd_to_piece_mean": 0.21901658041694513
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/31-1/Zuber04M.mid",
+              "jsd_to_piece_mean": 0.23953026077124673
+            }
+          ],
+          "human_mean": 0.1995296305432094,
+          "model_mean": 0.23190799441243745,
+          "model_mean_percentile_in_human_spread": 71.42857142857143
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/4-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+              "jsd_to_piece_mean": 0.13191964633883932
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+              "jsd_to_piece_mean": 0.269349458649069
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+              "jsd_to_piece_mean": 0.10124456816853025
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+              "jsd_to_piece_mean": 0.18409166738692684
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+              "jsd_to_piece_mean": 0.19738910154610587
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+              "jsd_to_piece_mean": 0.11467379581955177
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+              "jsd_to_piece_mean": 0.22694075614328002
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+              "jsd_to_piece_mean": 0.11445704780532069
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+              "jsd_to_piece_mean": 0.16078463471132032
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/BENABD01.mid",
+              "jsd_to_piece_mean": 0.21607016504031054
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Benabdallah01.mid",
+              "jsd_to_piece_mean": 0.24079744898292343
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/CaiC01.mid",
+              "jsd_to_piece_mean": 0.22358649319066454
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Chon03M.mid",
+              "jsd_to_piece_mean": 0.2387204109368984
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LeeE02M.mid",
+              "jsd_to_piece_mean": 0.2554106593652778
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/LiA04M.mid",
+              "jsd_to_piece_mean": 0.2557856140872641
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Shamray01.mid",
+              "jsd_to_piece_mean": 0.23360748216754898
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/SirajA02M.mid",
+              "jsd_to_piece_mean": 0.2233729369339402
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/4-1/Zhao01.mid",
+              "jsd_to_piece_mean": 0.24147750440261068
+            }
+          ],
+          "human_mean": 0.16676118628543823,
+          "model_mean": 0.2365365239008265,
+          "model_mean_percentile_in_human_spread": 88.88888888888889
+        },
+        {
+          "canonical_piece": "beethoven/piano_sonatas/5-1",
+          "human": [
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+              "jsd_to_piece_mean": 0.08688822977757374
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+              "jsd_to_piece_mean": 0.2108863234912403
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+              "jsd_to_piece_mean": 0.2302708843199618
+            }
+          ],
+          "model": [
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Colafelice02M.mid",
+              "jsd_to_piece_mean": 0.3322015836899188
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/SunD02M.mid",
+              "jsd_to_piece_mean": 0.27134930309337346
+            },
+            {
+              "id": "Beethoven/Piano_Sonatas/5-1/Wong01.mid",
+              "jsd_to_piece_mean": 0.29731846742566437
+            }
+          ],
+          "human_mean": 0.1760151458629253,
+          "model_mean": 0.3002897847363189,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "chopin/etudes_op_10/7",
+          "human": [
+            {
+              "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+              "jsd_to_piece_mean": 0.10734694790864349
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+              "jsd_to_piece_mean": 0.1577585063661818
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+              "jsd_to_piece_mean": 0.15989723146091844
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Etudes_op_10/7/ChenL02.mid",
+              "jsd_to_piece_mean": 0.2519581591296424
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/Namirovsky02.mid",
+              "jsd_to_piece_mean": 0.26238420580443567
+            },
+            {
+              "id": "Chopin/Etudes_op_10/7/SINKEV03.mid",
+              "jsd_to_piece_mean": 0.2530177468102213
+            }
+          ],
+          "human_mean": 0.14166756191191457,
+          "model_mean": 0.2557867039147665,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "chopin/etudes_op_25/10",
+          "human": [
+            {
+              "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+              "jsd_to_piece_mean": 0.19215158082111664
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+              "jsd_to_piece_mean": 0.12042469274618482
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+              "jsd_to_piece_mean": 0.12643750689908312
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+              "jsd_to_piece_mean": 0.13125068207262458
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+              "jsd_to_piece_mean": 0.054547624797463445
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+              "jsd_to_piece_mean": 0.20120313236055223
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+              "jsd_to_piece_mean": 0.15899384556279603
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+              "jsd_to_piece_mean": 0.14416603935534067
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+              "jsd_to_piece_mean": 0.125031750335823
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+              "jsd_to_piece_mean": 0.059142624123977174
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+              "jsd_to_piece_mean": 0.27474481490361324
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+              "jsd_to_piece_mean": 0.05881222809082987
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Etudes_op_25/10/Ahn02.mid",
+              "jsd_to_piece_mean": 0.27035515530393056
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/DANILO02.mid",
+              "jsd_to_piece_mean": 0.2438790321660794
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Goh01.mid",
+              "jsd_to_piece_mean": 0.24510845492591507
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Guo02M.mid",
+              "jsd_to_piece_mean": 0.2428572909665842
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/KorchinskayaKogan03.mid",
+              "jsd_to_piece_mean": 0.22605630986168307
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/McNamara03.mid",
+              "jsd_to_piece_mean": 0.2498382479441012
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Ozel05M.mid",
+              "jsd_to_piece_mean": 0.24486269731219867
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shelest01.mid",
+              "jsd_to_piece_mean": 0.21460188455230933
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Shybayeva01.mid",
+              "jsd_to_piece_mean": 0.27752859269072755
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/WangA03M.mid",
+              "jsd_to_piece_mean": 0.2692546100490329
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zagalskaia03.mid",
+              "jsd_to_piece_mean": 0.2020715847373996
+            },
+            {
+              "id": "Chopin/Etudes_op_25/10/Zhao02.mid",
+              "jsd_to_piece_mean": 0.2766898973037457
+            }
+          ],
+          "human_mean": 0.1372422101724504,
+          "model_mean": 0.24692531315114222,
+          "model_mean_percentile_in_human_spread": 91.66666666666666
+        },
+        {
+          "canonical_piece": "chopin/scherzos/39",
+          "human": [
+            {
+              "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+              "jsd_to_piece_mean": 0.06416400495241696
+            },
+            {
+              "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+              "jsd_to_piece_mean": 0.06635639500398008
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Scherzos/39/Arciglione13M.mid",
+              "jsd_to_piece_mean": 0.1553838023847236
+            },
+            {
+              "id": "Chopin/Scherzos/39/Bult-ItoS05M.mid",
+              "jsd_to_piece_mean": 0.14675160172255555
+            }
+          ],
+          "human_mean": 0.06526019997819851,
+          "model_mean": 0.15106770205363956,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "chopin/sonata_2/2nd",
+          "human": [
+            {
+              "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+              "jsd_to_piece_mean": 0.07382908656858538
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+              "jsd_to_piece_mean": 0.08137153319774197
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+              "jsd_to_piece_mean": 0.0789194897470653
+            }
+          ],
+          "model": [
+            {
+              "id": "Chopin/Sonata_2/2nd/KaszoS14.mid",
+              "jsd_to_piece_mean": 0.18733704319936736
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Giltburg02.mid",
+              "jsd_to_piece_mean": 0.20907042731734382
+            },
+            {
+              "id": "Chopin/Sonata_2/2nd_no_repeat/Knoll10.mid",
+              "jsd_to_piece_mean": 0.19396999377726062
+            }
+          ],
+          "human_mean": 0.07804003650446421,
+          "model_mean": 0.19679248809799063,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "haydn/keyboard_sonatas/48-1",
+          "human": [
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+              "jsd_to_piece_mean": 0.05501402858740154
+            },
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+              "jsd_to_piece_mean": 0.05374437065157732
+            }
+          ],
+          "model": [
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/GarritsonL02M.mid",
+              "jsd_to_piece_mean": 0.19540597234660184
+            },
+            {
+              "id": "Haydn/Keyboard_Sonatas/48-1/PrjevalskayaM02M.mid",
+              "jsd_to_piece_mean": 0.2381512881800465
+            }
+          ],
+          "human_mean": 0.05437919961948943,
+          "model_mean": 0.21677863026332417,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "liszt/transcendental_etudes/5",
+          "human": [
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+              "jsd_to_piece_mean": 0.32090327472621316
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+              "jsd_to_piece_mean": 0.15356553920895583
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+              "jsd_to_piece_mean": 0.3665260056160352
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+              "jsd_to_piece_mean": 0.19574399164512143
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+              "jsd_to_piece_mean": 0.21822887663601362
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+              "jsd_to_piece_mean": 0.20606738184388138
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+              "jsd_to_piece_mean": 0.21895235031176544
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+              "jsd_to_piece_mean": 0.10127065327886417
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+              "jsd_to_piece_mean": 0.18341053506064744
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+              "jsd_to_piece_mean": 0.12136349641980382
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+              "jsd_to_piece_mean": 0.08440805756327976
+            }
+          ],
+          "model": [
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Gryaznov02.mid",
+              "jsd_to_piece_mean": 0.2730697612204739
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/HUAN_B03.mid",
+              "jsd_to_piece_mean": 0.22174430363855016
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+              "jsd_to_piece_mean": 0.25413839678473416
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Huangci01.mid",
+              "jsd_to_piece_mean": 0.22694551706315635
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/KIM_W02.mid",
+              "jsd_to_piece_mean": 0.23257830082978798
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/LiuY06M.mid",
+              "jsd_to_piece_mean": 0.2654682874797589
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Min03M.mid",
+              "jsd_to_piece_mean": 0.2859433969830627
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Park03M.mid",
+              "jsd_to_piece_mean": 0.33302428947206214
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Sun09.mid",
+              "jsd_to_piece_mean": 0.2424518184764991
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/Wang06M.mid",
+              "jsd_to_piece_mean": 0.2454717370780103
+            },
+            {
+              "id": "Liszt/Transcendental_Etudes/5/WangY02M.mid",
+              "jsd_to_piece_mean": 0.23910288868731086
+            }
+          ],
+          "human_mean": 0.19731274202823465,
+          "model_mean": 0.2563580634284915,
+          "model_mean_percentile_in_human_spread": 81.81818181818183
+        },
+        {
+          "canonical_piece": "mozart/piano_sonatas/12-2",
+          "human": [
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+              "jsd_to_piece_mean": 0.045418378246386594
+            },
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+              "jsd_to_piece_mean": 0.04456477364599385
+            }
+          ],
+          "model": [
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/MunA04.mid",
+              "jsd_to_piece_mean": 0.3536991295269072
+            },
+            {
+              "id": "Mozart/Piano_Sonatas/12-2/WuuE03.mid",
+              "jsd_to_piece_mean": 0.27317233720792333
+            }
+          ],
+          "human_mean": 0.04499157594619022,
+          "model_mean": 0.31343573336741526,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "rachmaninoff/preludes_op_23/4",
+          "human": [
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+              "jsd_to_piece_mean": 0.06128189084136138
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+              "jsd_to_piece_mean": 0.054813082087734055
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+              "jsd_to_piece_mean": 0.056339018337162323
+            }
+          ],
+          "model": [
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/ChenGuang12M.mid",
+              "jsd_to_piece_mean": 0.28115528496965736
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/MorozovS09.mid",
+              "jsd_to_piece_mean": 0.3774123857040239
+            },
+            {
+              "id": "Rachmaninoff/Preludes_op_23/4/WuuE07M.mid",
+              "jsd_to_piece_mean": 0.2554230545162707
+            }
+          ],
+          "human_mean": 0.057477997088752585,
+          "model_mean": 0.3046635750633173,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "schumann/kreisleriana/1",
+          "human": [
+            {
+              "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+              "jsd_to_piece_mean": 0.15282429438237927
+            },
+            {
+              "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+              "jsd_to_piece_mean": 0.12827648518942256
+            }
+          ],
+          "model": [
+            {
+              "id": "Schumann/Kreisleriana/1/ParkJH04M.mid",
+              "jsd_to_piece_mean": 0.2467970994880983
+            },
+            {
+              "id": "Schumann/Kreisleriana/1/Yarden09M.mid",
+              "jsd_to_piece_mean": 0.2482181820089363
+            }
+          ],
+          "human_mean": 0.1405503897859009,
+          "model_mean": 0.2475076407485173,
+          "model_mean_percentile_in_human_spread": 100.0
+        },
+        {
+          "canonical_piece": "scriabin/sonatas/5",
+          "human": [
+            {
+              "id": "Scriabin/Sonatas/5/FaB05M.mid",
+              "jsd_to_piece_mean": 0.34164890792821323
+            },
+            {
+              "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+              "jsd_to_piece_mean": 0.18841596907362537
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na03.mid",
+              "jsd_to_piece_mean": 0.06574481326313077
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na07M.mid",
+              "jsd_to_piece_mean": 0.03738131609390273
+            },
+            {
+              "id": "Scriabin/Sonatas/5/TET02.mid",
+              "jsd_to_piece_mean": 0.059121656469859424
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+              "jsd_to_piece_mean": 0.09258748951131658
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+              "jsd_to_piece_mean": 0.21175825894309253
+            }
+          ],
+          "model": [
+            {
+              "id": "Scriabin/Sonatas/5/FaB05M.mid",
+              "jsd_to_piece_mean": 0.10391023246263811
+            },
+            {
+              "id": "Scriabin/Sonatas/5/GarritsonL06M.mid",
+              "jsd_to_piece_mean": 0.0788085866638197
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na03.mid",
+              "jsd_to_piece_mean": 0.09686111688359834
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Na07M.mid",
+              "jsd_to_piece_mean": 0.08807700371233623
+            },
+            {
+              "id": "Scriabin/Sonatas/5/TET02.mid",
+              "jsd_to_piece_mean": 0.08423118468971937
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy02.mid",
+              "jsd_to_piece_mean": 0.11103056715211446
+            },
+            {
+              "id": "Scriabin/Sonatas/5/Yeletskiy07M.mid",
+              "jsd_to_piece_mean": 0.09442456778911183
+            }
+          ],
+          "human_mean": 0.14237977304044866,
+          "model_mean": 0.09390617990761971,
+          "model_mean_percentile_in_human_spread": 57.14285714285714
+        }
+      ]
+    }
+  },
+  "reference_values": {
+    "explicit_segment_head_prior_summary": {
+      "active_depth_jsd_mean": 0.1745087396969414,
+      "dwell_jsd_mean": 0.24964488328721587,
+      "pedal_interval_iou_mean": 0.6558213138676765,
+      "pedal_start_err_beats_mean": 0.961997200834323,
+      "pedal_end_err_beats_mean": 0.9779075959175612,
+      "pooled_pedal_jsd_mean": 0.19573199572640715,
+      "n_pred_segments_mean": 219.05504587155963,
+      "n_ref_segments_mean": 133.9724770642202
+    },
+    "raw_backbone_boundary_references": {
+      "baseline_1p3m_stochastic_sigma1": {
+        "pedal_start_err_beats": 2.3087461987477504,
+        "pedal_end_err_beats": 2.3440688151541,
+        "pedal_interval_iou": 0.6161586964710298
+      },
+      "scale14m_t4_stochastic_sigma1": {
+        "pedal_start_err_beats": 2.1745720166237805,
+        "pedal_end_err_beats": 2.19081788062325,
+        "pedal_interval_iou": 0.6216935567678248
+      },
+      "scale14m_t4_mean_ode_sigma0": {
+        "pedal_start_err_beats": 3.967660550458716,
+        "pedal_end_err_beats": 3.9683486238532106,
+        "pedal_interval_iou": 0.632042724140019
+      }
+    },
+    "published_card_context": {
+      "meanode_velocity_r_10ep": 0.5309,
+      "velocity_contour_direction_1p3m": 0.728,
+      "raw_depth_spread_14m10ep": {
+        "percentile": 68.8,
+        "inside": "11/22"
+      },
+      "explicit_depth_spread_prior": {
+        "percentile": 95.0,
+        "inside": "5/22"
+      }
+    }
+  }
+}
