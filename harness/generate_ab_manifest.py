@@ -16,6 +16,7 @@ import hashlib
 import json
 import pickle
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -32,6 +33,7 @@ from piano_perf.models.stage1_baseline import ScoreTokenizer, Stage1BaselineTran
 from piano_perf.models.stage2_cfm import Stage2CFMModel, TargetNormalizer
 from piano_perf.models.stage3_affect import Stage3AffectCFMModel
 from piano_perf.models.stage5_lora import inject_lora
+import infer
 
 
 def _excerpt_events_from_notes(notes: List[NoteEvent], max_notes: int = 128) -> List[Dict[str, Any]]:
@@ -49,6 +51,35 @@ def _excerpt_events_from_notes(notes: List[NoteEvent], max_notes: int = 128) -> 
         }
         for n in sub
     ]
+
+
+@lru_cache(maxsize=2)
+def _published_model(cache_key: str):
+    return infer.load_model(Path(cache_key))
+
+
+def _render_published_excerpt(ckpt_path: Path, item: Dict[str, Any], seed: int, articulation_head: Path | None) -> List[Dict[str, Any]]:
+    """Render a short excerpt with the published backbone exactly through the infer.py composition path."""
+    model, normalizer, _, ckpt = _published_model(str(ckpt_path))
+    n = len(item["pitches"])
+    st = max(0, (n - 128) // 2)
+    en = min(n, st + 128)
+    sf = item["score_feats"][st:en]
+    pit = item["pitches"][st:en]
+    s_notes = [
+        NoteEvent(int(p), float(o), float(o + max(0.05, d)), 80, note_id=f"s{i}")
+        for i, (p, o, d) in enumerate(zip(pit, item["score_onsets"][st:en], item["score_durs"][st:en]))
+    ]
+    vat = np.zeros(3, dtype=np.float32)
+    txt = np.zeros(384, dtype=np.float32)
+    cfg = float(ckpt.get("selected_cfg_scale", 1.6))
+    sigma = float(ckpt.get("selected_sigma_0", 1.0))
+    steps = int(ckpt["hyperparams"].get("ode_steps", 12))
+    y = infer.predict_piece(model, normalizer, sf, pit, vat, txt, steps, cfg, sigma, seed)
+    if articulation_head is not None:
+        y, _ = infer.apply_articulation_head(y, s_notes, sf, pit, articulation_head)
+    pn, _ = infer.reconstruct(s_notes, y)
+    return _excerpt_events_from_notes(pn, max_notes=128)
 
 
 def _render_model_excerpt(ckpt_path: Path, item: Dict[str, Any], seed: int) -> List[Dict[str, Any]]:
@@ -128,13 +159,20 @@ def _render_model_excerpt(ckpt_path: Path, item: Dict[str, Any], seed: int) -> L
 def generate_manifest(
     checkpoint_path: Path,
     out_path: Path,
+    articulation_head_path: Path | None = None,
     n_model_pairs: int = 12,
     n_control_pairs: int = 4,
     seed: int = DEFAULT_SEED,
 ) -> Dict[str, Any]:
-    with open(DATA_PROCESSED / "aligned_bundle.pkl", "rb") as f:
+    bundle_path = DATA_PROCESSED / "aligned_bundle.pkl"
+    if not bundle_path.exists():
+        bundle_path = DATA_PROCESSED / "scaleup_asap_bundle.pkl"
+    with open(bundle_path, "rb") as f:
         bundle = pickle.load(f)
     test_items = bundle["asap_test"]
+    for item in test_items:
+        if "targets" not in item and "targets_v2" in item:
+            item["targets"] = item["targets_v2"]
 
     # Group frozen ASAP test performances by canonical piece
     by_piece: Dict[str, List[Dict[str, Any]]] = {}
@@ -158,8 +196,12 @@ def generate_manifest(
             NoteEvent(int(p), float(o), float(o + max(0.05, d)))
             for p, o, d in zip(item["pitches"][st:en], item["score_onsets"][st:en], item["score_durs"][st:en])
         ]
-        human_notes, _ = targets_to_performance(s_notes, item["targets"][st:en])
-        model_events = _render_model_excerpt(checkpoint_path, item, seed=seed + idx)
+        human_notes, _ = infer.reconstruct(s_notes, item["targets"][st:en])
+        model_events = (
+            _render_published_excerpt(checkpoint_path, item, seed=seed + idx, articulation_head=articulation_head_path)
+            if "errata" in checkpoint_path.name
+            else _render_model_excerpt(checkpoint_path, item, seed=seed + idx)
+        )
         human_events = _excerpt_events_from_notes(human_notes, max_notes=128)
 
         pairs.append(
@@ -188,8 +230,8 @@ def generate_manifest(
                 "pair_type": "human_control",
                 "piece_label": f"{item_a['composer']} — {item_a['title']}",
                 "canonical_piece": cp,
-                "performer_a": item_a["performer_id"],
-                "performer_b": item_b["performer_id"],
+                "performer_a": item_a.get("performer_id", item_a["id"]),
+                "performer_b": item_b.get("performer_id", item_b["id"]),
                 # Stored under identical schema keys so blind frontend sees zero structural difference
                 "model_events": events_a,
                 "human_events": events_b,
@@ -202,6 +244,7 @@ def generate_manifest(
         "min_listeners": 30,
         "asap_split_sha256": split_sha,
         "checkpoint": str(checkpoint_path.relative_to(ROOT) if checkpoint_path.is_absolute() else checkpoint_path),
+        "articulation_head": str(articulation_head_path.relative_to(ROOT) if articulation_head_path and articulation_head_path.is_absolute() else articulation_head_path),
         "n_model_vs_human_pairs": n_model_pairs,
         "n_human_control_pairs": n_control_pairs,
         "total_pairs": len(pairs),
@@ -219,12 +262,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate frozen Blind A/B manifest (12 model-vs-human + 4 human-control pairs)")
     parser.add_argument("--checkpoint", type=Path, required=True, help="Path to model checkpoint (.pt)")
     parser.add_argument("--out", type=Path, default=ROOT / "harness" / "blind_ab_app" / "pairs_manifest.json")
+    parser.add_argument("--articulation-head", type=Path, default=None)
     parser.add_argument("--n-model", type=int, default=12)
     parser.add_argument("--n-control", type=int, default=4)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
 
-    m = generate_manifest(args.checkpoint, args.out, args.n_model, args.n_control, args.seed)
+    m = generate_manifest(args.checkpoint, args.out, args.articulation_head, args.n_model, args.n_control, args.seed)
     print(f"Manifest written to {args.out}: {m['n_model_vs_human_pairs']} model-vs-human + {m['n_human_control_pairs']} human-control pairs (SHA256={m['sha256'][:16]})")
 
 

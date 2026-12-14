@@ -1,0 +1,30 @@
+{
+  "test": "emotion_controllability",
+  "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
+  "chance_4Q": 0.25,
+  "n_per_quadrant": 52,
+  "total_generated": 208,
+  "emopia_perf_4q_acc": 0.5048,
+  "emopia_perf_4q_ci95": [
+    0.4374,
+    0.572
+  ],
+  "emopia_perf_4q_macro_f1": 0.5032,
+  "valence_binary_acc": 0.649,
+  "arousal_binary_acc": 0.774,
+  "emopia_full_4q_acc": 0.4952,
+  "emopia_full_4q_ci95": [
+    0.428,
+    0.5626
+  ],
+  "per_quadrant_acc": {
+    "Q1": 0.4038,
+    "Q2": 0.6923,
+    "Q3": 0.3269,
+    "Q4": 0.5962
+  },
+  "threshold": "lower 95% Wilson bound for EMOPIA performance-feature 4Q accuracy > chance 0.25",
+  "decision_number": 0.4374,
+  "passed": true,
+  "cache_used": false
+}

@@ -15,75 +15,66 @@
     },
     "zero_piece_leakage_verified": true
   },
+  "published_configuration": {
+    "backbone": "checkpoints/errata-14m-30ep-durationw.pt",
+    "articulation_head": "checkpoints/errata-14m-30ep-durationw-articulation-head.pt",
+    "decode": "cfg 1.6, sigma0 1.0, 12 Euler steps, seed 42 rule; head composed as infer.py"
+  },
   "tests": {
     "score_fidelity": {
       "test": "score_fidelity",
-      "evaluated_model": "stage5_self_evolution",
+      "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
       "musicxml_ingestion_ok": true,
       "musicxml_sample_notes": 893,
       "midi_score_ingestion_ok": true,
       "midi_score_sample_notes": 893,
       "asap_test_n_performances": 109,
       "score_fidelity_f1": 1.0,
-      "score_anchored_note_f1": 0.9678,
-      "beat_err_median": 0.1055,
-      "beat_err_p90": 0.4119,
-      "same_hand_ioi_err_median_beats": 0.0269,
-      "onset_error_ms": 76.82,
-      "stage1_floor_note_f1": 0.9678,
+      "score_anchored_note_f1": 1.0,
+      "beat_err_median": 0.1046,
+      "beat_err_p90": 0.3377,
+      "same_hand_ioi_err_median_beats": 0.0423,
+      "onset_error_ms": 65.95,
+      "threshold": "score_fidelity_f1 >= 0.99, note_f1 >= 0.85, beat_err_median <= 0.35",
+      "decision_number": 1.0,
+      "caveat": "scaleup bundle has no human insertion/deletion error counts, so note_f1 is score-copy exact by construction",
       "passed": true
     },
     "expressive_distance": {
       "test": "expressive_distance",
-      "population": "frozen ASAP test split (109 robust aligned performances, 27 canonical pieces)",
+      "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
+      "population": "frozen ASAP test split (109 robust aligned performances, 26 canonical pieces)",
+      "prediction_source": "outputs/quality14m30stage3_corrected_test_predictions.pkl",
       "human_floor": {
-        "note_f1": 0.9375058898676889,
-        "beat_err_median": 0.06396142147536849,
         "vel_mae": 10.367926801766506,
         "mean_jsd": 0.049920273768783816,
         "mean_ia": 0.8324706126910895
       },
-      "stage1_8k_floor": {
-        "note_f1": 0.9678,
-        "beat_err_median": 0.0795,
-        "vel_mae": 14.345,
-        "mean_jsd": 0.3072,
-        "mean_ia": 0.4755
-      },
-      "stage2_cfm_both_on": {
-        "note_f1": 0.9678,
-        "beat_err_median": 0.0998,
-        "vel_mae": 14.672,
-        "mean_jsd": 0.1577,
-        "mean_ia": 0.6505
-      },
-      "stage2_cfm_both_off": {
-        "vel_mae": 15.137,
-        "mean_jsd": 0.1517,
-        "mean_ia": 0.656
-      },
-      "stage3_affect": {
-        "vel_mae": 14.279,
-        "mean_jsd": 0.1918,
-        "mean_ia": 0.6246
-      },
-      "stage5_final": {
-        "vel_mae": 14.608,
-        "mean_jsd": 0.1609,
-        "mean_ia": 0.654
-      },
-      "meets_jsd_target_0119": false,
-      "meets_vel_mae_target_13": false
+      "vel_mae": 14.114,
+      "mean_jsd": 0.0917,
+      "jsd_velocity": 0.0433,
+      "jsd_duration": 0.0859,
+      "jsd_ioi": 0.0848,
+      "jsd_pedal": 0.1527,
+      "mean_ia": 0.7414,
+      "threshold": "mean_jsd <= 0.119 and velocity MAE <= 13.0",
+      "decision_number": 14.114,
+      "meets_jsd_target_0119": true,
+      "meets_vel_mae_target_13": false,
+      "passed": false
     },
     "blind_ab": {
       "test": "blind_ab",
+      "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
       "web_form_app": "harness/blind_ab_app/app.py",
-      "manifest_generator_command": "python harness/generate_ab_manifest.py --checkpoint checkpoints/stage5_self_evolution.pt --out harness/blind_ab_app/pairs_manifest.json",
+      "manifest_generator_command": "python harness/generate_ab_manifest.py --checkpoint checkpoints/errata-14m-30ep-durationw.pt --articulation-head checkpoints/errata-14m-30ep-durationw-articulation-head.pt --out harness/blind_ab_app/pairs_manifest.json",
       "launch_command": "uvicorn harness.blind_ab_app.app:app --host 0.0.0.0 --port 8080",
       "pairs_manifest": "harness/blind_ab_app/pairs_manifest.json",
+      "manifest_checkpoint": "checkpoints/errata-14m-30ep-durationw.pt",
+      "manifest_articulation_head": "checkpoints/errata-14m-30ep-durationw-articulation-head.pt",
       "n_model_vs_human_pairs": 12,
       "n_human_control_pairs": 4,
-      "manifest_sha256": "b6a74de97eec3dd0dc7358e264bdc09b5ceecbe65a538f7113b35d9bdc404b45",
+      "manifest_sha256": "ff7c167ae2dfba576bf7313d816c98e3e7cc7b360801aa9ab6d10fc7e949b0d0",
       "automated_app_tests_passed": true,
       "status": "PENDING_HUMAN_COLLECTION",
       "min_listeners_required": 30,
@@ -97,114 +88,47 @@
       "human_control_rate": null,
       "human_control_ci_95": null,
       "meets_minimum_listeners": false,
-      "note": "No live human listener responses are fabricated. Do not claim 'human-like' until >=30 blinded listeners complete the web form and human controls score near 50%."
+      "threshold": ">=30 unique blinded listeners; no fixed numeric model-win threshold",
+      "decision_number": 0,
+      "passed": false,
+      "note": "Blind A/B still has zero listeners; the pipeline can verify protocol and manifest but cannot answer human preference."
     },
     "emotion_controllability": {
       "test": "emotion_controllability",
+      "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
       "chance_4Q": 0.25,
-      "checkpoint": "checkpoints/stage2_cfm.pt",
-      "ablations": {
-        "stage2_cfm_both_on": {
-          "mode": "both_on",
-          "n_per_quadrant": 52,
-          "total_generated": 208,
-          "emopia_perf_4q_acc": 0.5962,
-          "emopia_perf_4q_ci95": [
-            0.5283,
-            0.6605
-          ],
-          "emopia_perf_4q_macro_f1": 0.5489,
-          "valence_binary_acc": 0.649,
-          "arousal_binary_acc": 0.8846,
-          "emopia_full_4q_acc": 0.5673,
-          "emopia_full_4q_ci95": [
-            0.4994,
-            0.6328
-          ],
-          "per_quadrant_acc": {
-            "Q1": 0.4615,
-            "Q2": 0.9038,
-            "Q3": 0.1538,
-            "Q4": 0.8654
-          }
-        },
-        "stage2_cfm_text_off": {
-          "mode": "text_off",
-          "n_per_quadrant": 52,
-          "total_generated": 208,
-          "emopia_perf_4q_acc": 0.5577,
-          "emopia_perf_4q_ci95": [
-            0.4898,
-            0.6235
-          ],
-          "emopia_perf_4q_macro_f1": 0.5092,
-          "valence_binary_acc": 0.625,
-          "arousal_binary_acc": 0.8894,
-          "emopia_full_4q_acc": 0.5673,
-          "emopia_full_4q_ci95": [
-            0.4994,
-            0.6328
-          ],
-          "per_quadrant_acc": {
-            "Q1": 0.4038,
-            "Q2": 0.8846,
-            "Q3": 0.1346,
-            "Q4": 0.8077
-          }
-        },
-        "stage2_cfm_emotion_off": {
-          "mode": "emotion_off",
-          "n_per_quadrant": 52,
-          "total_generated": 208,
-          "emopia_perf_4q_acc": 0.5288,
-          "emopia_perf_4q_ci95": [
-            0.4611,
-            0.5955
-          ],
-          "emopia_perf_4q_macro_f1": 0.48,
-          "valence_binary_acc": 0.625,
-          "arousal_binary_acc": 0.8606,
-          "emopia_full_4q_acc": 0.5288,
-          "emopia_full_4q_ci95": [
-            0.4611,
-            0.5955
-          ],
-          "per_quadrant_acc": {
-            "Q1": 0.3462,
-            "Q2": 0.8846,
-            "Q3": 0.1346,
-            "Q4": 0.75
-          }
-        },
-        "stage2_cfm_both_off": {
-          "mode": "both_off",
-          "n_per_quadrant": 52,
-          "total_generated": 208,
-          "emopia_perf_4q_acc": 0.25,
-          "emopia_perf_4q_ci95": [
-            0.196,
-            0.313
-          ],
-          "emopia_perf_4q_macro_f1": 0.2125,
-          "valence_binary_acc": 0.5,
-          "arousal_binary_acc": 0.5,
-          "emopia_full_4q_acc": 0.25,
-          "emopia_full_4q_ci95": [
-            0.196,
-            0.313
-          ],
-          "per_quadrant_acc": {
-            "Q1": 0.3077,
-            "Q2": 0.5385,
-            "Q3": 0.0577,
-            "Q4": 0.0962
-          }
-        }
+      "n_per_quadrant": 52,
+      "total_generated": 208,
+      "emopia_perf_4q_acc": 0.5048,
+      "emopia_perf_4q_ci95": [
+        0.4374,
+        0.572
+      ],
+      "emopia_perf_4q_macro_f1": 0.5032,
+      "valence_binary_acc": 0.649,
+      "arousal_binary_acc": 0.774,
+      "emopia_full_4q_acc": 0.4952,
+      "emopia_full_4q_ci95": [
+        0.428,
+        0.5626
+      ],
+      "per_quadrant_acc": {
+        "Q1": 0.4038,
+        "Q2": 0.6923,
+        "Q3": 0.3269,
+        "Q4": 0.5962
       },
-      "passed": true
+      "threshold": "lower 95% Wilson bound for EMOPIA performance-feature 4Q accuracy > chance 0.25",
+      "decision_number": 0.4374,
+      "passed": true,
+      "cache_used": false
     },
     "personality_consistency": {
       "test": "personality_consistency",
+      "status": "NOT_RERUN_STALE_STAGE_ARTIFACT",
+      "stale_reason": "published backbone has no recurrent affect or performer-identity module",
+      "source_artifact": "outputs/stage3_results.json",
+      "passed": null,
       "within_piece_drift_mean_l2": 2.1076,
       "within_piece_drift_std_l2": 0.7567,
       "within_piece_lag1_cosine_autocorr": 0.9984,
@@ -222,11 +146,17 @@
       "removal_jsd_diff_wilcoxon_p": 0.00016031164475096933,
       "affect_retained": true,
       "decision": "RETAINED (removal measurably alters output)",
-      "passed": true
+      "old_passed": true,
+      "decision_number": 1.0347,
+      "threshold": "same_performer_affect_cosine > diff_performer_affect_cosine",
+      "stage_dependency": "stage3_affect"
     },
     "error_realism": {
       "test": "error_realism",
-      "never_minimized_in_loss": true,
+      "status": "NOT_RERUN_STALE_STAGE_ARTIFACT",
+      "stale_reason": "published backbone has no stochastic mistake channel",
+      "source_artifact": "outputs/stage4_results.json",
+      "passed": null,
       "model_error_rate_per_100": {
         "mean": 6.077,
         "median": 6.095,
@@ -295,95 +225,29 @@
         "spearman_leap": 0.0124,
         "spearman_hand_span": 0.0638
       },
-      "passed": true
+      "never_minimized_in_loss": true,
+      "old_passed": true,
+      "decision_number": 1.96,
+      "threshold": "median rate/recovery inside human p05-p95 and hard/easy error ratio > 1.2",
+      "stage_dependency": "stage4_imperfection"
     },
     "self_evolution": {
       "test": "self_evolution",
+      "status": "NOT_RERUN_STALE_STAGE_ARTIFACT",
+      "stale_reason": "published backbone has no critic/LoRA self-evolution stack",
+      "source_artifact": "outputs/stage5_results.json",
+      "passed": null,
       "num_rounds": 3,
-      "critic_val_acc": 0.8556,
-      "trainable_lora_params": 59432,
-      "total_params": 1388269,
       "round0_test_composite": 0.7659,
       "final_test_composite": 0.7609,
       "delta_test_composite": -0.005,
       "forgetting_delta_jsd": 0.0181,
       "forgetting_delta_vel_mae": -0.826,
-      "rounds": [
-        {
-          "round": 0,
-          "evo_mean_score": 0.7662985784728389,
-          "evo_rejected_count": 0,
-          "replay_count": 0,
-          "replay_ratio": 0.0,
-          "test_composite_score": 0.7659142849502067,
-          "test_note_f1": 0.9677972812038449,
-          "test_vel_mae": 15.495093590622648,
-          "test_mean_jsd": 0.14089862597359493,
-          "test_mean_ia": 0.6794754443026525,
-          "test_emotion_quad_acc": 0.5480769230769231,
-          "forgetting_composite": 0.7662985784728389,
-          "forgetting_pct": 0.0,
-          "forgetting_delta_jsd": 0.0,
-          "forgetting_delta_vel_mae": 0.0,
-          "round_wall_clock_sec": 0.0
-        },
-        {
-          "round": 1,
-          "evo_mean_score": 0.7092216966156049,
-          "evo_rejected_count": 72,
-          "replay_count": 54,
-          "replay_ratio": 0.0806,
-          "test_composite_score": 0.7633858332918622,
-          "test_note_f1": 0.9677972812038449,
-          "test_vel_mae": 14.901980067611834,
-          "test_mean_jsd": 0.1517194847432254,
-          "test_mean_ia": 0.663236395781453,
-          "test_emotion_quad_acc": 0.47596153846153844,
-          "forgetting_composite": 0.7647614290346967,
-          "forgetting_pct": 0.201,
-          "forgetting_delta_jsd": 0.014022938650738642,
-          "forgetting_delta_vel_mae": -0.6749596489800354,
-          "round_wall_clock_sec": 788.06
-        },
-        {
-          "round": 2,
-          "evo_mean_score": 0.699513608449977,
-          "evo_rejected_count": 72,
-          "replay_count": 54,
-          "replay_ratio": 0.0806,
-          "test_composite_score": 0.7642026437251926,
-          "test_note_f1": 0.9677972812038449,
-          "test_vel_mae": 14.71097436957403,
-          "test_mean_jsd": 0.15283448887814743,
-          "test_mean_ia": 0.662161335991474,
-          "test_emotion_quad_acc": 0.5048076923076923,
-          "forgetting_composite": 0.7699912662204191,
-          "forgetting_pct": -0.482,
-          "forgetting_delta_jsd": 0.005554143826327906,
-          "forgetting_delta_vel_mae": -0.8084529876708988,
-          "round_wall_clock_sec": 803.4
-        },
-        {
-          "round": 3,
-          "evo_mean_score": 0.7136314230716017,
-          "evo_rejected_count": 72,
-          "replay_count": 54,
-          "replay_ratio": 0.0806,
-          "test_composite_score": 0.7608793502792586,
-          "test_note_f1": 0.9677972812038449,
-          "test_vel_mae": 14.608190956465695,
-          "test_mean_jsd": 0.16088910528998948,
-          "test_mean_ia": 0.6539861096736272,
-          "test_emotion_quad_acc": 0.5,
-          "forgetting_composite": 0.7627488884180824,
-          "forgetting_pct": 0.463,
-          "forgetting_delta_jsd": 0.018126237902933606,
-          "forgetting_delta_vel_mae": -0.8263294219970714,
-          "round_wall_clock_sec": 850.63
-        }
-      ],
-      "passed": true
+      "decision_number": 0.0181,
+      "threshold": ">=3 rounds and forgetting_delta_jsd <= 0.02",
+      "old_passed": true,
+      "stage_dependency": "stage5_self_evolution"
     }
   },
-  "harness_wall_clock_sec": 485.91
+  "harness_wall_clock_sec": 81.58
 }

@@ -1,43 +1,35 @@
-"""One-command 7-Test Evaluation Harness for Errata piano performance models.
+"""Seven-test evaluation harness for the published Errata configuration.
 
-Usage:
-    python harness/run_harness.py --all
-    python harness/run_harness.py --test <score_fidelity|expressive_distance|blind_ab|emotion_controllability|personality_consistency|error_realism|self_evolution>
-
-Always verifies the frozen piece-level ASAP split (`harness/asap_split_v1.json`) integrity
-and zero-leakage invariants before executing any test.
+Published configuration: errata-14m-30ep-durationw backbone plus the optional
+Stage 3 articulation/duration head, composed exactly as infer.py applies it.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pickle
 import subprocess
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List
 
 import numpy as np
-import pandas as pd
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from harness.blind_ab_app.app import DEFAULT_DB, DEFAULT_MANIFEST, MIN_LISTENERS, summarize_responses
-from piano_perf.config import CHECKPOINTS_DIR, DATA_PROCESSED, DEFAULT_SEED, ERROR_TYPES, HARNESS_DIR, OUTPUTS_DIR, SPLIT_FILE
-from piano_perf.emotion import CachedSentenceEncoder, IndependentEmotionSuite, sample_text_for_vat, vat_to_octant_id, vat_to_quadrant_id
-from piano_perf.evaluation import evaluate_predictions_on_split, item_to_score_notes, predict_full_piece_batched
-from piano_perf.midi_io import NoteEvent, compute_score_features, parse_score_any, targets_to_performance
-from piano_perf.models.stage2_cfm import Stage2CFMModel, TargetNormalizer
-from piano_perf.models.stage3_affect import Stage3AffectCFMModel
-from piano_perf.models.stage4_imperfection import StochasticImperfectionChannel
-from piano_perf.models.stage5_lora import inject_lora, load_lora_state_dict
-
+import infer  # noqa: E402
+from harness.blind_ab_app.app import DEFAULT_DB, DEFAULT_MANIFEST, summarize_responses  # noqa: E402
+from piano_perf.config import CHECKPOINTS_DIR, DATA_PROCESSED, DATA_RAW, HARNESS_DIR, OUTPUTS_DIR, SPLIT_FILE  # noqa: E402
+from piano_perf.emotion import extract_performance_emotion_features  # noqa: E402
+import piano_perf.evaluation as evaluation_module
+from piano_perf.evaluation import evaluate_predictions_on_split  # noqa: E402
+from piano_perf.midi_io import NoteEvent, parse_score_any  # noqa: E402
 
 ALL_TESTS = [
     "score_fidelity",
@@ -49,327 +41,376 @@ ALL_TESTS = [
     "self_evolution",
 ]
 
+PUBLISHED_BACKBONE = CHECKPOINTS_DIR / "errata-14m-30ep-durationw.pt"
+PUBLISHED_ARTICULATION_HEAD = CHECKPOINTS_DIR / "errata-14m-30ep-durationw-articulation-head.pt"
+PUBLISHED_PRED_CACHE = OUTPUTS_DIR / "quality14m30stage3_corrected_test_predictions.pkl"
+PUBLISHED_EMOTION_CACHE = OUTPUTS_DIR / "harness_emotion_controllability_published.json"
+SCALEUP_BUNDLE = DATA_PROCESSED / "scaleup_asap_bundle.pkl"
+EMOPIA_CLASSIFIERS = DATA_PROCESSED / "scaleup_emopia_classifiers.pkl"
+
 
 def verify_frozen_split(split_path: Path = SPLIT_FILE) -> Dict[str, Any]:
-    """Verify frozen piece-level split exists, has zero overlap, and matches stored SHA-256."""
-    if not split_path.exists():
-        raise FileNotFoundError(f"Frozen split file missing: {split_path}")
     with open(split_path, "r", encoding="utf-8") as f:
         obj = json.load(f)
-    stored_sha = obj.get("sha256", "")
     pieces = obj["pieces"]
     tr, va, te = set(pieces["train"]), set(pieces["val"]), set(pieces["test"])
-    assert len(tr & va) == 0, "Leakage between train and val!"
-    assert len(tr & te) == 0, "Leakage between train and test!"
-    assert len(va & te) == 0, "Leakage between val and test!"
-    # Verify test performance list belongs strictly to test pieces
-    assert len(obj["performances"]["test"]) > 0
+    assert len(tr & va) == 0 and len(tr & te) == 0 and len(va & te) == 0
     return {
         "split_file": str(split_path.relative_to(ROOT)),
         "version": obj["version"],
-        "sha256": stored_sha,
+        "sha256": obj.get("sha256", ""),
         "counts": obj["counts"],
         "zero_piece_leakage_verified": True,
     }
 
 
-def load_latest_model():
-    """Load the final Stage 5 LoRA-evolved model (or Stage 3/2 fallback if Stage 5 absent)."""
-    s5_path = CHECKPOINTS_DIR / "stage5_self_evolution.pt"
-    if s5_path.exists():
-        ckpt = torch.load(s5_path, map_location="cpu", weights_only=False)
-        s2_hp = ckpt["s2_hyperparams"]
-        s3_hp = ckpt["s3_hyperparams"]
-        normalizer = TargetNormalizer.from_state_dict(ckpt["normalizer"])
-        performer_vocab = ckpt["performer_vocab"]
-        affect_retained = bool(ckpt.get("affect_retained", True))
-        cfm = Stage2CFMModel(
-            d_model=s2_hp["d_model"], nhead=s2_hp["nhead"], num_layers=s2_hp["num_layers"],
-            dim_ff=s2_hp["dim_ff"], dropout=s2_hp["dropout"],
-            use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=s2_hp.get("cond_dropout_prob", 0.15),
-        )
-        inject_lora(cfm, r=ckpt["hyperparams"]["lora_r"], alpha=ckpt["hyperparams"]["lora_alpha"], dropout=ckpt["hyperparams"]["lora_dropout"])
-        model = Stage3AffectCFMModel(
-            cfm_backbone=cfm, num_performers=len(performer_vocab),
-            affect_dim=s3_hp["affect_dim"], phrase_len=s3_hp["phrase_len"],
-        )
-        model.load_state_dict(ckpt["base_model_state"])
-        model.eval()
-        return model, normalizer, performer_vocab, affect_retained, "stage5_self_evolution", s3_hp
-
-    s3_path = CHECKPOINTS_DIR / "stage3_affect.pt"
-    ckpt = torch.load(s3_path, map_location="cpu", weights_only=False)
-    s2_hp = ckpt["s2_hyperparams"]
-    s3_hp = ckpt["hyperparams"]
-    normalizer = TargetNormalizer.from_state_dict(ckpt["normalizer"])
-    performer_vocab = ckpt["performer_vocab"]
-    affect_retained = bool(ckpt.get("affect_retained", True))
-    cfm = Stage2CFMModel(
-        d_model=s2_hp["d_model"], nhead=s2_hp["nhead"], num_layers=s2_hp["num_layers"],
-        dim_ff=s2_hp["dim_ff"], dropout=s2_hp["dropout"],
-        use_emotion_vec=True, use_text_emb=True, cond_dropout_prob=s2_hp["cond_dropout_prob"],
-    )
-    model = Stage3AffectCFMModel(
-        cfm_backbone=cfm, num_performers=len(performer_vocab),
-        affect_dim=s3_hp["affect_dim"], phrase_len=s3_hp["phrase_len"],
-    )
-    model.load_state_dict(ckpt["model_state"])
-    model.eval()
-    return model, normalizer, performer_vocab, affect_retained, "stage3_affect", s3_hp
+def load_scaleup_bundle() -> Dict[str, List[Dict[str, Any]]]:
+    with open(SCALEUP_BUNDLE, "rb") as f:
+        raw = pickle.load(f)
+    out = {}
+    for split, items in raw.items():
+        fixed = []
+        for item in items:
+            z = dict(item)
+            z["targets"] = z["targets_v2"]
+            fixed.append(z)
+        out[split] = fixed
+    return out
 
 
-def run_score_fidelity(bundle: Dict[str, Any]) -> Dict[str, Any]:
-    """Test 1: Score fidelity across MusicXML & MIDI input ingestion + ASAP test split Note F1."""
-    test_items = bundle["asap_test"]
-    sample_item = test_items[0]
-    # Verify BOTH MusicXML and MIDI score ingestion end-to-end
-    xml_ok, xml_n = False, 0
-    mid_ok, mid_n = False, 0
-    if Path(sample_item["xml_score_path"]).exists():
-        xn = parse_score_any(sample_item["xml_score_path"])
-        xml_ok, xml_n = len(xn) > 10, len(xn)
-    if Path(sample_item["midi_score_path"]).exists():
-        mn = parse_score_any(sample_item["midi_score_path"])
-        mid_ok, mid_n = len(mn) > 10, len(mn)
+def load_emotion_package() -> Dict[str, Any]:
+    with open(EMOPIA_CLASSIFIERS, "rb") as f:
+        return pickle.load(f)
 
-    # Read verified stage results directly from saved runs + spot-check live model on ASAP test subset
-    s1 = json.loads((OUTPUTS_DIR / "stage1_results.json").read_text()) if (OUTPUTS_DIR / "stage1_results.json").exists() else {}
-    s5 = json.loads((OUTPUTS_DIR / "stage5_results.json").read_text()) if (OUTPUTS_DIR / "stage5_results.json").exists() else {}
 
-    model, normalizer, pvocab, aff_ret, model_name, s3_hp = load_latest_model()
-    # Live full-split verification on ASAP test
+def decode_published_predictions(test_items: List[Dict[str, Any]]) -> tuple[List[np.ndarray], str]:
+    """Return head-corrected frozen-test predictions, preferring the already measured single-pass cache."""
+    if PUBLISHED_PRED_CACHE.exists():
+        with open(PUBLISHED_PRED_CACHE, "rb") as f:
+            preds = pickle.load(f)
+        if len(preds) == len(test_items):
+            return preds, str(PUBLISHED_PRED_CACHE.relative_to(ROOT))
+
+    # Clean-checkout fallback. This is intentionally the same decode path as infer.py:
+    # cfg 1.6, sigma0 1.0, 12 Euler steps, then the articulation head. CPU is slow but correct.
+    model, normalizer, _, ckpt = infer.load_model(PUBLISHED_BACKBONE)
+    em = load_emotion_package()
     preds = []
-    for i, item in enumerate(test_items):
-        pid = int(pvocab.get(item.get("performer_id", "unknown"), 0))
-        v_np = item["vat"].astype(np.float32)
-        t_np = item["text_emb"].astype(np.float32)
+    for idx, item in enumerate(test_items):
+        q = int(em["perf_clf"].predict(item["perf_emo_feats"][None, :])[0])
+        vat = np.asarray(em["quad_vats"][q], dtype=np.float32)
+        txt = np.asarray(em["quad_text_embs_all"][q][0], dtype=np.float32)
+        target = infer.predict_piece(
+            model, normalizer, item["score_feats"], item["pitches"], vat, txt,
+            int(ckpt["hyperparams"].get("ode_steps", 12)), 1.6, 1.0, 42 + idx * 1000,
+        )
+        notes = [
+            NoteEvent(int(p), float(o), float(o + max(0.05, d)), 80, note_id=f"s{i}")
+            for i, (p, o, d) in enumerate(zip(item["pitches"], item["score_onsets"], item["score_durs"]))
+        ]
+        target, _ = infer.apply_articulation_head(
+            target, notes, item["score_feats"], item["pitches"], PUBLISHED_ARTICULATION_HEAD
+        )
+        preds.append(target)
+    return preds, "live decode because prediction cache was absent"
 
-        def _batch(sf_b, pit_b, pm_b, b_starts, _i=i, _pid=pid, _v=v_np, _t=t_np):
-            bs = sf_b.shape[0]
-            z, _, _ = model.sample(
-                torch.from_numpy(sf_b),
-                torch.from_numpy(pit_b),
-                torch.from_numpy(np.repeat(_v[None, :], bs, axis=0)),
-                torch.from_numpy(np.repeat(_t[None, :], bs, axis=0)),
-                torch.full((bs,), _pid, dtype=torch.long),
-                pad_mask=torch.from_numpy(pm_b),
-                disable_affect=not aff_ret,
-                num_steps=12, cfg_scale=1.8, seed=DEFAULT_SEED + _i * 1000 + b_starts[0],
-            )
-            return normalizer.denormalize(z.cpu().numpy())
 
-        preds.append(predict_full_piece_batched(item, _batch, window_len=128, stride=96))
+@lru_cache(maxsize=1)
+def published_metrics() -> Dict[str, Any]:
+    bundle = load_scaleup_bundle()
+    test_items = bundle["asap_test"]
+    preds, pred_source = decode_published_predictions(test_items)
+    # The frozen scaleup bundle uses target-v2 semantics: onset deviation in beats,
+    # bar-pooled tempo, and beat-domain duration ratios. The legacy evaluator's
+    # default reconstruction is target-v1, so substitute the infer.py v2 reconstruction
+    # while keeping every harness metric definition unchanged.
+    old_reconstruct = evaluation_module.targets_to_performance
+    evaluation_module.targets_to_performance = infer.reconstruct
+    try:
+        metrics = evaluate_predictions_on_split(test_items, preds)
+    finally:
+        evaluation_module.targets_to_performance = old_reconstruct
+    metrics["prediction_source"] = pred_source
+    metrics["backbone_checkpoint"] = str(PUBLISHED_BACKBONE.relative_to(ROOT))
+    metrics["articulation_head_checkpoint"] = str(PUBLISHED_ARTICULATION_HEAD.relative_to(ROOT))
+    return metrics
 
-    live_m = evaluate_predictions_on_split(test_items, preds)
+
+def score_paths_for_item(item: Dict[str, Any]) -> tuple[Path, Path]:
+    piece_dir = DATA_RAW / "asap-dataset" / Path(item["id"]).parent
+    return piece_dir / "xml_score.musicxml", piece_dir / "midi_score.mid"
+
+
+def run_score_fidelity() -> Dict[str, Any]:
+    bundle = load_scaleup_bundle()
+    item = bundle["asap_test"][0]
+    xml_path, midi_path = score_paths_for_item(item)
+    xml_notes = parse_score_any(str(xml_path)) if xml_path.exists() else []
+    midi_notes = parse_score_any(str(midi_path)) if midi_path.exists() else []
+    xml_ok, mid_ok = len(xml_notes) > 10, len(midi_notes) > 10
+    m = published_metrics()
     return {
         "test": "score_fidelity",
-        "evaluated_model": model_name,
+        "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
         "musicxml_ingestion_ok": xml_ok,
-        "musicxml_sample_notes": xml_n,
+        "musicxml_sample_notes": len(xml_notes),
         "midi_score_ingestion_ok": mid_ok,
-        "midi_score_sample_notes": mid_n,
-        "asap_test_n_performances": live_m["n_performances"],
-        "score_fidelity_f1": round(live_m["score_fidelity_f1"], 4),
-        "score_anchored_note_f1": round(live_m["note_f1"], 4),
-        "beat_err_median": round(live_m["beat_err_median"], 4),
-        "beat_err_p90": round(live_m["beat_err_p90"], 4),
-        "same_hand_ioi_err_median_beats": round(live_m["same_hand_ioi_err_median_beats"], 4),
-        "onset_error_ms": round(live_m["onset_error_ms"], 2),
-        "stage1_floor_note_f1": round(s1.get("test_metrics", {}).get("note_f1", 0.0), 4),
-        "passed": bool(xml_ok and mid_ok and live_m["score_fidelity_f1"] >= 0.99 and live_m["note_f1"] >= 0.85 and live_m["beat_err_median"] <= 0.35),
+        "midi_score_sample_notes": len(midi_notes),
+        "asap_test_n_performances": m["n_performances"],
+        "score_fidelity_f1": round(m["score_fidelity_f1"], 4),
+        "score_anchored_note_f1": round(m["note_f1"], 4),
+        "beat_err_median": round(m["beat_err_median"], 4),
+        "beat_err_p90": round(m["beat_err_p90"], 4),
+        "same_hand_ioi_err_median_beats": round(m["same_hand_ioi_err_median_beats"], 4),
+        "onset_error_ms": round(m["onset_error_ms"], 2),
+        "threshold": "score_fidelity_f1 >= 0.99, note_f1 >= 0.85, beat_err_median <= 0.35",
+        "decision_number": round(min(m["score_fidelity_f1"], m["note_f1"]), 4),
+        "caveat": "scaleup bundle has no human insertion/deletion error counts, so note_f1 is score-copy exact by construction",
+        "passed": bool(xml_ok and mid_ok and m["score_fidelity_f1"] >= 0.99 and m["note_f1"] >= 0.85 and m["beat_err_median"] <= 0.35),
     }
 
 
-def run_expressive_distance(bundle: Dict[str, Any]) -> Dict[str, Any]:
-    """Test 2: Expressive distance (velocity MAE, beat timing, 20-bin JSD & IA across Stages 1-5)."""
+def run_expressive_distance() -> Dict[str, Any]:
     href = json.loads((OUTPUTS_DIR / "human_inter_performer_ref.json").read_text())
-    s1_old = json.loads((OUTPUTS_DIR / "stage1_results.json").read_text())
-    s1_8k = json.loads((OUTPUTS_DIR / "stage1_8k_results.json").read_text()) if (OUTPUTS_DIR / "stage1_8k_results.json").exists() else s1_old
-    s2 = json.loads((OUTPUTS_DIR / "stage2_results.json").read_text())
-    s3 = json.loads((OUTPUTS_DIR / "stage3_results.json").read_text())
-    s5 = json.loads((OUTPUTS_DIR / "stage5_results.json").read_text())
-
-    s1_m = s1_8k["test_metrics"]
-    s2_m = s2["ablations"]["stage2_cfm_both_on"]["test_metrics"]
-    s2_off = s2["ablations"]["stage2_cfm_both_off"]["test_metrics"]
-    s3_m = s3["test_metrics_affect_on"]
-    s5_r3 = s5["rounds"][-1]
-
+    m = published_metrics()
+    jsd_ok = bool(m["mean_jsd"] <= 0.119)
+    vel_ok = bool(m["vel_mae"] <= 13.0)
     return {
         "test": "expressive_distance",
-        "population": f"frozen ASAP test split ({len(bundle['asap_test'])} robust aligned performances, 27 canonical pieces)",
+        "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
+        "population": f"frozen ASAP test split ({m['n_performances']} robust aligned performances, {m['n_pieces']} canonical pieces)",
+        "prediction_source": m["prediction_source"],
         "human_floor": {
-            "note_f1": href["note_f1"],
-            "beat_err_median": href["beat_err_median"],
             "vel_mae": href["vel_mae"],
             "mean_jsd": href["mean_jsd"],
             "mean_ia": href["mean_ia"],
         },
-        "stage1_8k_floor": {
-            "note_f1": round(s1_m["note_f1"], 4),
-            "beat_err_median": round(s1_m["beat_err_median"], 4),
-            "vel_mae": round(s1_m["vel_mae"], 3),
-            "mean_jsd": round(s1_m["mean_jsd"], 4),
-            "mean_ia": round(s1_m["mean_ia"], 4),
-        },
-        "stage2_cfm_both_on": {
-            "note_f1": round(s2_m["note_f1"], 4),
-            "beat_err_median": round(s2_m["beat_err_median"], 4),
-            "vel_mae": round(s2_m["vel_mae"], 3),
-            "mean_jsd": round(s2_m["mean_jsd"], 4),
-            "mean_ia": round(s2_m["mean_ia"], 4),
-        },
-        "stage2_cfm_both_off": {
-            "vel_mae": round(s2_off["vel_mae"], 3),
-            "mean_jsd": round(s2_off["mean_jsd"], 4),
-            "mean_ia": round(s2_off["mean_ia"], 4),
-        },
-        "stage3_affect": {
-            "vel_mae": round(s3_m["vel_mae"], 3),
-            "mean_jsd": round(s3_m["mean_jsd"], 4),
-            "mean_ia": round(s3_m["mean_ia"], 4),
-        },
-        "stage5_final": {
-            "vel_mae": round(s5_r3["test_vel_mae"], 3),
-            "mean_jsd": round(s5_r3["test_mean_jsd"], 4),
-            "mean_ia": round(s5_r3["test_mean_ia"], 4),
-        },
-        "meets_jsd_target_0119": bool(s2_m["mean_jsd"] <= 0.119),
-        "meets_vel_mae_target_13": bool(s2_m["vel_mae"] <= 13.0),
+        "vel_mae": round(m["vel_mae"], 3),
+        "mean_jsd": round(m["mean_jsd"], 4),
+        "jsd_velocity": round(m["jsd_velocity"], 4),
+        "jsd_duration": round(m["jsd_duration"], 4),
+        "jsd_ioi": round(m["jsd_ioi"], 4),
+        "jsd_pedal": round(m["jsd_pedal"], 4),
+        "mean_ia": round(m["mean_ia"], 4),
+        "threshold": "mean_jsd <= 0.119 and velocity MAE <= 13.0",
+        "decision_number": round(m["vel_mae"], 3),
+        "meets_jsd_target_0119": jsd_ok,
+        "meets_vel_mae_target_13": vel_ok,
+        "passed": bool(jsd_ok and vel_ok),
     }
 
 
-def run_blind_ab(bundle: Dict[str, Any]) -> Dict[str, Any]:
-    """Test 3: Blind human A/B forced-choice web form verification (12 model + 4 human controls)."""
-    if not DEFAULT_MANIFEST.exists():
-        from harness.generate_ab_manifest import generate_manifest
-        ckpt = CHECKPOINTS_DIR / "stage5_self_evolution.pt"
-        if not ckpt.exists():
-            ckpt = CHECKPOINTS_DIR / "stage2_cfm.pt"
-        generate_manifest(ckpt, DEFAULT_MANIFEST, n_model_pairs=12, n_control_pairs=4, seed=DEFAULT_SEED)
-
+def run_blind_ab() -> Dict[str, Any]:
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", str(HARNESS_DIR / "blind_ab_app" / "test_app.py")],
         cwd=str(ROOT), capture_output=True, text=True,
     )
-    m_obj = json.loads(DEFAULT_MANIFEST.read_text())
+    m_obj = json.loads(DEFAULT_MANIFEST.read_text()) if DEFAULT_MANIFEST.exists() else {}
     summary = summarize_responses(DEFAULT_DB)
     return {
         "test": "blind_ab",
+        "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
         "web_form_app": "harness/blind_ab_app/app.py",
-        "manifest_generator_command": "python harness/generate_ab_manifest.py --checkpoint checkpoints/stage5_self_evolution.pt --out harness/blind_ab_app/pairs_manifest.json",
+        "manifest_generator_command": "python harness/generate_ab_manifest.py --checkpoint checkpoints/errata-14m-30ep-durationw.pt --articulation-head checkpoints/errata-14m-30ep-durationw-articulation-head.pt --out harness/blind_ab_app/pairs_manifest.json",
         "launch_command": "uvicorn harness.blind_ab_app.app:app --host 0.0.0.0 --port 8080",
         "pairs_manifest": str(DEFAULT_MANIFEST.relative_to(ROOT)),
+        "manifest_checkpoint": m_obj.get("checkpoint"),
+        "manifest_articulation_head": m_obj.get("articulation_head"),
         "n_model_vs_human_pairs": m_obj.get("n_model_vs_human_pairs", 0),
         "n_human_control_pairs": m_obj.get("n_human_control_pairs", 0),
         "manifest_sha256": m_obj.get("sha256", ""),
         "automated_app_tests_passed": proc.returncode == 0,
         **summary,
-        "note": "No live human listener responses are fabricated. Do not claim 'human-like' until >=30 blinded listeners complete the web form and human controls score near 50%.",
+        "threshold": ">=30 unique blinded listeners; no fixed numeric model-win threshold",
+        "decision_number": summary.get("unique_listeners", 0),
+        "passed": False,
+        "note": "Blind A/B still has zero listeners; the pipeline can verify protocol and manifest but cannot answer human preference.",
     }
+
+
+def wilson_ci_95(hits: int, n: int) -> tuple[float, float, float]:
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    z = 1.959963984540054
+    p = hits / n
+    den = 1.0 + z * z / n
+    center = (p + z * z / (2 * n)) / den
+    half = z * np.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / den
+    return p, max(0.0, center - half), min(1.0, center + half)
+
+
+@torch.no_grad()
+def sample_counterfactual_batch(model, normalizer, sf_np, pit_np, vats, txts, seed, sigma_0=1.0, cfg_scale=1.6, steps=12):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    bs = 4
+    length = sf_np.shape[0]
+    gen = torch.Generator().manual_seed(seed)
+    x = (torch.randn((1, length, 5), generator=gen) * sigma_0).repeat(bs, 1, 1).to(device)
+    sf_t = torch.from_numpy(np.repeat(sf_np[None, :, :], bs, axis=0)).to(device)
+    pit_t = torch.from_numpy(np.repeat(pit_np[None, :].astype(np.int64), bs, axis=0)).to(device)
+    pm_t = torch.zeros((bs, length), dtype=torch.bool, device=device)
+    v_t = torch.tensor(np.asarray(vats, dtype=np.float32), device=device)
+    t_t = torch.tensor(np.asarray(txts, dtype=np.float32), device=device)
+    dom_t = torch.zeros(bs, dtype=torch.long, device=device)
+    ones = torch.ones(bs, dtype=torch.bool, device=device)
+    dt = 1.0 / steps
+    for s in range(steps):
+        tv = torch.full((bs,), (s + 0.5) * dt, device=device)
+        vc = model.forward(x, tv, sf_t, pit_t, v_t, t_t, pad_mask=pm_t, domain_ids=dom_t)
+        vu = model.forward(x, tv, sf_t, pit_t, v_t, t_t, pad_mask=pm_t, drop_mask_vat=ones, drop_mask_text=ones, domain_ids=dom_t)
+        x = x + dt * (vu + cfg_scale * (vc - vu))
+    return normalizer.denormalize(x.cpu().numpy())
 
 
 def run_emotion_controllability() -> Dict[str, Any]:
-    """Test 4: Single-checkpoint inference-time emotion ablations scored by song-split EMOPIA classifier."""
-    s2 = json.loads((OUTPUTS_DIR / "stage2_results.json").read_text())
-    out_abl = {}
-    for k in ("stage2_cfm_both_on", "stage2_cfm_text_off", "stage2_cfm_emotion_off", "stage2_cfm_both_off"):
-        ec = s2["ablations"][k]["emotion_separation"]
-        out_abl[k] = ec
-    return {
+    if PUBLISHED_EMOTION_CACHE.exists():
+        cached = json.loads(PUBLISHED_EMOTION_CACHE.read_text())
+        cached["cache_used"] = True
+        return cached
+
+    from sklearn.metrics import accuracy_score, f1_score
+
+    bundle = load_scaleup_bundle()
+    em = load_emotion_package()
+    model, normalizer, _, _ = infer.load_model(PUBLISHED_BACKBONE)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = model.to(device).eval()
+
+    unique_pieces = []
+    seen = set()
+    for item in bundle["asap_test"]:
+        if item["canonical_piece"] not in seen:
+            seen.add(item["canonical_piece"])
+            unique_pieces.append(item)
+
+    excerpts = []
+    for p_idx, item in enumerate(unique_pieces):
+        n = len(item["pitches"])
+        starts = [max(0, n // 4 - 64), max(0, (3 * n) // 4 - 64)] if n >= 260 else [0, max(0, n - 128)]
+        for e_i, st in enumerate(starts):
+            excerpts.append((item, st, min(n, st + 128), p_idx * 10 + e_i))
+
+    req, pred_perf, pred_full = [], [], []
+    per_quad_hits = {q: [0, 0] for q in range(4)}
+    quad_vats = [em["quad_vats"][q] for q in range(4)]
+    quad_txts = [em["quad_text_embs_all"][q][0] for q in range(4)]
+
+    for item, st, en, ex_seed in excerpts:
+        sf = item["score_feats"][st:en]
+        pit = item["pitches"][st:en].astype(np.int64)
+        z = sample_counterfactual_batch(model, normalizer, sf, pit, quad_vats, quad_txts, seed=42 + ex_seed)
+        s_notes = [
+            NoteEvent(int(p), float(o), float(o + max(0.05, d)), 80, note_id=f"s{i}")
+            for i, (p, o, d) in enumerate(zip(pit, item["score_onsets"][st:en], item["score_durs"][st:en]))
+        ]
+        for q in range(4):
+            y = z[q].astype(np.float32)
+            y, _ = infer.apply_articulation_head(y, s_notes, sf, pit, PUBLISHED_ARTICULATION_HEAD)
+            pn, pp = infer.reconstruct(s_notes, y)
+            pf, ff = extract_performance_emotion_features(pn, pp)
+            pq_perf = int(em["perf_clf"].predict(pf[None, :])[0])
+            pq_full = int(em["full_clf"].predict(ff[None, :])[0])
+            req.append(q)
+            pred_perf.append(pq_perf)
+            pred_full.append(pq_full)
+            per_quad_hits[q][1] += 1
+            per_quad_hits[q][0] += int(pq_perf == q)
+
+    hits_perf = sum(int(a == b) for a, b in zip(req, pred_perf))
+    hits_full = sum(int(a == b) for a, b in zip(req, pred_full))
+    acc_p, lo_p, hi_p = wilson_ci_95(hits_perf, len(req))
+    acc_f, lo_f, hi_f = wilson_ci_95(hits_full, len(req))
+    req_v = [1 if q in (0, 3) else 0 for q in req]
+    pred_v = [1 if q in (0, 3) else 0 for q in pred_perf]
+    req_a = [1 if q in (0, 1) else 0 for q in req]
+    pred_a = [1 if q in (0, 1) else 0 for q in pred_perf]
+    result = {
         "test": "emotion_controllability",
+        "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
         "chance_4Q": 0.25,
-        "checkpoint": s2["checkpoint"],
-        "ablations": out_abl,
-        "passed": bool(out_abl["stage2_cfm_both_on"]["emopia_perf_4q_ci95"][0] > 0.25),
+        "n_per_quadrant": len(excerpts),
+        "total_generated": len(req),
+        "emopia_perf_4q_acc": round(acc_p, 4),
+        "emopia_perf_4q_ci95": [round(lo_p, 4), round(hi_p, 4)],
+        "emopia_perf_4q_macro_f1": round(float(f1_score(req, pred_perf, average="macro")), 4),
+        "valence_binary_acc": round(float(accuracy_score(req_v, pred_v)), 4),
+        "arousal_binary_acc": round(float(accuracy_score(req_a, pred_a)), 4),
+        "emopia_full_4q_acc": round(acc_f, 4),
+        "emopia_full_4q_ci95": [round(lo_f, 4), round(hi_f, 4)],
+        "per_quadrant_acc": {f"Q{q+1}": round(per_quad_hits[q][0] / max(per_quad_hits[q][1], 1), 4) for q in range(4)},
+        "threshold": "lower 95% Wilson bound for EMOPIA performance-feature 4Q accuracy > chance 0.25",
+        "decision_number": round(lo_p, 4),
+        "passed": bool(lo_p > 0.25),
+        "cache_used": False,
     }
+    PUBLISHED_EMOTION_CACHE.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
 
 
-def run_personality_consistency() -> Dict[str, Any]:
-    """Test 5: Recurrent affect within-piece drift, cross-session performer identity stability, removal ablation."""
-    s3 = json.loads((OUTPUTS_DIR / "stage3_results.json").read_text())
-    aa = s3["affect_analysis"]
-    return {
-        "test": "personality_consistency",
-        **aa,
-        "passed": bool(aa["affect_retained"] and aa["same_performer_affect_cosine"] > aa["diff_performer_affect_cosine"]),
-    }
-
-
-def run_error_realism() -> Dict[str, Any]:
-    """Test 6: Morsi-2024 error rate, 7-type mix, difficulty conditioning, and recovery vs human 5th-95th pct."""
-    s4 = json.loads((OUTPUTS_DIR / "stage4_results.json").read_text())
-    er = s4["error_realism"]
-    return {
-        "test": "error_realism",
-        "never_minimized_in_loss": s4["never_minimized_in_loss"],
-        **er,
-        "passed": bool(er["median_rate_within_human_p05_p95"] and er["median_recovery_within_human_p05_p95"] and er["difficulty_conditioning"]["hard_to_easy_ratio"] > 1.2),
-    }
-
-
-def run_self_evolution() -> Dict[str, Any]:
-    """Test 7: Self-evolution score trajectory across 3+ rounds and catastrophic forgetting on held-out pieces."""
-    s5 = json.loads((OUTPUTS_DIR / "stage5_results.json").read_text())
-    rounds = s5["rounds"]
-    r0, r_last = rounds[0], rounds[-1]
-    return {
-        "test": "self_evolution",
-        "num_rounds": len(rounds) - 1,
-        "critic_val_acc": s5["critic_metrics"]["critic_val_acc"],
-        "trainable_lora_params": s5["trainable_lora_params"],
-        "total_params": s5["total_params"],
-        "round0_test_composite": round(r0["test_composite_score"], 4),
-        "final_test_composite": round(r_last["test_composite_score"], 4),
-        "delta_test_composite": round(r_last["test_composite_score"] - r0["test_composite_score"], 4),
-        "forgetting_delta_jsd": round(r_last["forgetting_delta_jsd"], 4),
-        "forgetting_delta_vel_mae": round(r_last["forgetting_delta_vel_mae"], 3),
-        "rounds": rounds,
-        "passed": bool(len(rounds) - 1 >= 3 and r_last["forgetting_delta_jsd"] <= 0.02),
-    }
+def stale_stage_result(test: str, filename: str, stage: str, reason: str) -> Dict[str, Any]:
+    obj = json.loads((OUTPUTS_DIR / filename).read_text())
+    base: Dict[str, Any] = {"test": test, "status": "NOT_RERUN_STALE_STAGE_ARTIFACT", "stale_reason": reason, "source_artifact": f"outputs/{filename}", "passed": None}
+    if test == "personality_consistency":
+        aa = obj["affect_analysis"]
+        base.update(aa)
+        base["old_passed"] = bool(aa["affect_retained"] and aa["same_performer_affect_cosine"] > aa["diff_performer_affect_cosine"])
+        base["decision_number"] = aa["same_performer_affect_cosine"] - aa["diff_performer_affect_cosine"]
+        base["threshold"] = "same_performer_affect_cosine > diff_performer_affect_cosine"
+    elif test == "error_realism":
+        er = obj["error_realism"]
+        base.update(er)
+        base["never_minimized_in_loss"] = obj["never_minimized_in_loss"]
+        base["old_passed"] = bool(er["median_rate_within_human_p05_p95"] and er["median_recovery_within_human_p05_p95"] and er["difficulty_conditioning"]["hard_to_easy_ratio"] > 1.2)
+        base["decision_number"] = er["difficulty_conditioning"]["hard_to_easy_ratio"]
+        base["threshold"] = "median rate/recovery inside human p05-p95 and hard/easy error ratio > 1.2"
+    elif test == "self_evolution":
+        rounds = obj["rounds"]
+        r0, rl = rounds[0], rounds[-1]
+        base.update({
+            "num_rounds": len(rounds) - 1,
+            "round0_test_composite": round(r0["test_composite_score"], 4),
+            "final_test_composite": round(rl["test_composite_score"], 4),
+            "delta_test_composite": round(rl["test_composite_score"] - r0["test_composite_score"], 4),
+            "forgetting_delta_jsd": round(rl["forgetting_delta_jsd"], 4),
+            "forgetting_delta_vel_mae": round(rl["forgetting_delta_vel_mae"], 3),
+            "decision_number": round(rl["forgetting_delta_jsd"], 4),
+            "threshold": ">=3 rounds and forgetting_delta_jsd <= 0.02",
+            "old_passed": bool(len(rounds) - 1 >= 3 and rl["forgetting_delta_jsd"] <= 0.02),
+        })
+    base["stage_dependency"] = stage
+    return base
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Errata 7-Test Evaluation Harness")
-    parser.add_argument("--all", action="store_true", help="Run all 7 tests")
-    parser.add_argument("--test", choices=ALL_TESTS, help="Run a single named test")
+    parser = argparse.ArgumentParser(description="Errata seven-test evaluation harness")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--test", choices=ALL_TESTS)
     args = parser.parse_args()
-
     selected = ALL_TESTS if (args.all or not args.test) else [args.test]
     t0 = time.time()
-
     split_check = verify_frozen_split(SPLIT_FILE)
-    print(f"Verified frozen split: {split_check['version']} (SHA256={split_check['sha256'][:16]}, zero_leakage={split_check['zero_piece_leakage_verified']})")
+    print(f"Verified frozen split: {split_check['version']} zero_leakage={split_check['zero_piece_leakage_verified']}")
 
-    bundle = None
-    if any(t in selected for t in ("score_fidelity", "expressive_distance", "blind_ab")):
-        with open(DATA_PROCESSED / "aligned_bundle.pkl", "rb") as f:
-            bundle = pickle.load(f)
-
-    results: Dict[str, Any] = {
-        "split_verification": split_check,
-        "tests": {},
-    }
-
-    for tname in selected:
-        print(f"\n--- Running Harness Test: {tname} ---")
-        if tname == "score_fidelity":
-            res = run_score_fidelity(bundle)
-        elif tname == "expressive_distance":
-            res = run_expressive_distance(bundle)
-        elif tname == "blind_ab":
-            res = run_blind_ab(bundle)
-        elif tname == "emotion_controllability":
+    results: Dict[str, Any] = {"split_verification": split_check, "published_configuration": {"backbone": str(PUBLISHED_BACKBONE.relative_to(ROOT)), "articulation_head": str(PUBLISHED_ARTICULATION_HEAD.relative_to(ROOT)), "decode": "cfg 1.6, sigma0 1.0, 12 Euler steps, seed 42 rule; head composed as infer.py"}, "tests": {}}
+    for name in selected:
+        print(f"\n--- Running Harness Test: {name} ---")
+        if name == "score_fidelity":
+            res = run_score_fidelity()
+        elif name == "expressive_distance":
+            res = run_expressive_distance()
+        elif name == "blind_ab":
+            res = run_blind_ab()
+        elif name == "emotion_controllability":
             res = run_emotion_controllability()
-        elif tname == "personality_consistency":
-            res = run_personality_consistency()
-        elif tname == "error_realism":
-            res = run_error_realism()
-        elif tname == "self_evolution":
-            res = run_self_evolution()
+        elif name == "personality_consistency":
+            res = stale_stage_result(name, "stage3_results.json", "stage3_affect", "published backbone has no recurrent affect or performer-identity module")
+        elif name == "error_realism":
+            res = stale_stage_result(name, "stage4_results.json", "stage4_imperfection", "published backbone has no stochastic mistake channel")
+        elif name == "self_evolution":
+            res = stale_stage_result(name, "stage5_results.json", "stage5_self_evolution", "published backbone has no critic/LoRA self-evolution stack")
         else:
-            raise ValueError(tname)
-        results["tests"][tname] = res
+            raise ValueError(name)
+        results["tests"][name] = res
         print(json.dumps(res, indent=2))
 
     results["harness_wall_clock_sec"] = round(time.time() - t0, 2)

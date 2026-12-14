@@ -22,3 +22,9 @@ uvicorn==0.56.0
 
 # PianoCoRe parquet shards in src/piano_perf/datasets.py
 pyarrow==26.0.1
+
+# MusicXML score ingestion in infer.py and the harness
+partitura==1.9.1
+
+# harness protocol tests
+pytest==9.2.0

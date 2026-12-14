@@ -1,6 +1,6 @@
 # Errata Evaluation Harness
 
-One-command evaluation harness covering all 7 required tests against the frozen piece-level (n)ASAP test split (`harness/asap_split_v1.json`).
+One-command evaluation harness covering all 7 required tests against the frozen piece-level (n)ASAP test split (`harness/asap_split_v1.json`). The published configuration is the duration-W1 Errata-14M backbone plus the Stage 3 articulation/duration head. Personality, error-realism, and self-evolution are explicitly marked stale when they cannot be re-run because those stage-specific modules are not part of the published backbone.
 
 ## One-Command Execution
 
@@ -25,7 +25,7 @@ python harness/run_harness.py --test self_evolution
 Generate a fresh frozen manifest (12 model-vs-human pairs from the frozen ASAP test split + 4 blinded human-vs-human control pairs that must score near 50%) from **any** checkpoint with one command:
 
 ```bash
-python harness/generate_ab_manifest.py --checkpoint checkpoints/stage5_self_evolution.pt --out harness/blind_ab_app/pairs_manifest.json
+python harness/generate_ab_manifest.py --checkpoint checkpoints/errata-14m-30ep-durationw.pt --articulation-head checkpoints/errata-14m-30ep-durationw-articulation-head.pt --out harness/blind_ab_app/pairs_manifest.json
 ```
 
 Launch the interactive forced-choice web form (30 unique listeners minimum; client-side WebAudio MIDI playback; cryptographically randomized A/B order per participant and excerpt; SQLite logging):
