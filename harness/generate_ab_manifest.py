@@ -75,9 +75,14 @@ def _render_published_excerpt(ckpt_path: Path, item: Dict[str, Any], seed: int, 
     cfg = float(ckpt.get("selected_cfg_scale", 1.6))
     sigma = float(ckpt.get("selected_sigma_0", 1.0))
     steps = int(ckpt["hyperparams"].get("ode_steps", 12))
-    y = infer.predict_piece(model, normalizer, sf, pit, vat, txt, steps, cfg, sigma, seed)
-    if articulation_head is not None:
-        y, _ = infer.apply_articulation_head(y, s_notes, sf, pit, articulation_head)
+    if "calibration" in ckpt:
+        if articulation_head is not None:
+            raise ValueError("Calibrated checkpoint includes its own articulation head")
+        y, _ = infer.predict_calibrated(model, normalizer, s_notes, sf, pit, vat, txt, steps, cfg, sigma, seed, ckpt)
+    else:
+        y = infer.predict_piece(model, normalizer, sf, pit, vat, txt, steps, cfg, sigma, seed)
+        if articulation_head is not None:
+            y, _ = infer.apply_articulation_head(y, s_notes, sf, pit, articulation_head)
     pn, _ = infer.reconstruct(s_notes, y)
     return _excerpt_events_from_notes(pn, max_notes=128)
 

@@ -4,6 +4,12 @@ One-command evaluation harness covering all 7 required tests against the frozen 
 
 ## One-Command Execution
 
+Read the calibrated Errata-14M expressive-distance result from the single frozen pass. This checks the split and checkpoint identities and prints the verdict. The full seven-test run below covers the earlier duration-W1 plus articulation configuration.
+
+```bash
+python harness/run_harness.py --test expressive_distance --calibrated
+```
+
 Run all 7 tests:
 ```bash
 python harness/run_harness.py --all

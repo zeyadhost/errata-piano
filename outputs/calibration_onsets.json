@@ -1,0 +1,422 @@
+{
+  "baseline": {
+    "attack_scale": 1.0,
+    "chord_scale": 1.0,
+    "jsd_ioi": 0.0648600524409299
+  },
+  "best": {
+    "attack_scale": 1.2,
+    "chord_scale": 1.2,
+    "jsd_ioi": 0.06230888898866417
+  },
+  "gain": 0.002551163452265734,
+  "accepted": false,
+  "trials": [
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.24182439953760196
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.20001491161556276
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.16739858440035674
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.14346240554273548
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.12637429643579398
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.11370941043507252
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.0985706804636109
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.09135331307520854
+    },
+    {
+      "attack_scale": 0.1,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.08841167858919137
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.2341230556875284
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.19335450540429705
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.161552672606045
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.13820991108700276
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.12153943151265241
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.10935687720392356
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.09474094101767869
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.08759490085862275
+    },
+    {
+      "attack_scale": 0.2,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.08508175706751604
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.22643636333692146
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.18629463216713096
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.15501644518650856
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.1322706906619859
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.11604241862664286
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.1044521236907351
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.09043012426772604
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.08364431210053704
+    },
+    {
+      "attack_scale": 0.3,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.08147752037473603
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.21865324081805854
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.17888616981821084
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.14818725088736193
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.1261178264148919
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.11029238474319046
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.09914622926427441
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.08584346200369622
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.0795424053490201
+    },
+    {
+      "attack_scale": 0.4,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.07760193333574204
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.2120289118264006
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.1730110944360622
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.14271605963985504
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.12087241952124197
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.10547781995283616
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.0946145639083896
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.0819404520563069
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.0760246536449413
+    },
+    {
+      "attack_scale": 0.5,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.07443608848819275
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.20583591017653075
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.1673585570225716
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.1374259940253594
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.11606403981307109
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.10107148295937858
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.09056481354463093
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.07829273536545012
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.07286731415377877
+    },
+    {
+      "attack_scale": 0.6,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.07154298204352366
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.19598060744774803
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.15857541599941186
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.1294499323300078
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.10876516209049542
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.0942025046899936
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.08408835852240333
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.07271717778756964
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.06778408411740791
+    },
+    {
+      "attack_scale": 0.8,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.06717209547633475
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.18836393675702975
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.15224412507416915
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.12397208217775538
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.1038171319997203
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.08983164741561223
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.0800828850525388
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.06923607247398457
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.0648600524409299
+    },
+    {
+      "attack_scale": 1.0,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.06439928738849249
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.1,
+      "jsd_ioi": 0.18245011958224036
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.2,
+      "jsd_ioi": 0.14727754955423886
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.3,
+      "jsd_ioi": 0.11961000207991733
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.4,
+      "jsd_ioi": 0.10021433869382704
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.5,
+      "jsd_ioi": 0.08662276699104662
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.6,
+      "jsd_ioi": 0.07723542307694503
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 0.8,
+      "jsd_ioi": 0.0668547872097714
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 1.0,
+      "jsd_ioi": 0.06278172998607442
+    },
+    {
+      "attack_scale": 1.2,
+      "chord_scale": 1.2,
+      "jsd_ioi": 0.06230888898866417
+    }
+  ],
+  "cpu_wall_seconds": 7.362116981000099
+}

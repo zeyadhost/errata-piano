@@ -1,0 +1,832 @@
+{
+  "backbone_sha256": "2bc8d7624428c70db542e90538aa0c49d746c9d3aabdbc0156a1dafd4e537430",
+  "manifest_sha256": "850b33b688d30f76f2f953aebeebd5ce65a043ad41854daf986f08acc6a0a386",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "decode_seconds": 821.175100703,
+  "counts": {
+    "train": {
+      "performances": 555,
+      "pieces": 121,
+      "matched_notes": 1560295,
+      "quadrants": [
+        25,
+        369,
+        147,
+        14
+      ]
+    },
+    "val": {
+      "performances": 154,
+      "pieces": 25,
+      "matched_notes": 402508,
+      "quadrants": [
+        7,
+        107,
+        39,
+        1
+      ]
+    }
+  },
+  "missing_alignment": {
+    "train": [
+      "Schubert/Impromptu_op.90_D.899/1/Duepree08M.mid",
+      "Schubert/Impromptu_op.90_D.899/1/Jin05M.mid",
+      "Schubert/Impromptu_op.90_D.899/1/Sun03.mid",
+      "Schubert/Impromptu_op.90_D.899/1/Teo06M.mid"
+    ],
+    "val": []
+  },
+  "conditioning": "EMOPIA script 37, reference-derived quadrant, VAT and first text prompt",
+  "sampler": "script 37, cfg 1.6, 12 steps, sigma 1/0, seed 42 + 1000 * filtered split index + first batch window start",
+  "metrics": "MAE on aligned float velocities x127, velocity JSD on rendered vs full disk MIDI (20 bins), both averaged by performance. Pearson r averaged by canonical piece.",
+  "selection": "Require MAE drop >=1.2 and JSD change <=0.005. Minimize velocity JSD among passing MAE <=13, otherwise minimize MAE among passing candidates.",
+  "fit": "Ridge alpha 25, train only, model mean/std in MIDI units of stochastic then ODE, one-hot quadrants 0-3, predict disk velocity mean/std",
+  "fit_params": {
+    "coef": [
+      [
+        0.3586296036292447,
+        -0.4666803898359697,
+        0.5334457308303103,
+        0.3203422240121952,
+        -0.6350769637961631,
+        -0.3318847288336585,
+        0.29903879829621577,
+        1.7504878904723318
+      ],
+      [
+        -0.014399150788837283,
+        0.6875525590101137,
+        0.0910861217675872,
+        0.3699295787201823,
+        -0.9188589626453345,
+        -0.40313398810592593,
+        0.5461520517585845,
+        0.9357755397980785
+      ]
+    ],
+    "bias": [
+      9.396287165756782,
+      -2.7189259831886687
+    ]
+  },
+  "train": {
+    "stochastic": {
+      "config": {
+        "mode": "stochastic"
+      },
+      "mae": 11.62053051682206,
+      "jsd": 0.0273415556084474,
+      "r": 0.39516015659190573
+    },
+    "ode": {
+      "config": {
+        "mode": "ode"
+      },
+      "mae": 8.667442178296612,
+      "jsd": 0.0871339913508022,
+      "r": 0.6068775014152575
+    },
+    "rank": {
+      "config": {
+        "mode": "rank"
+      },
+      "mae": 9.197851744643202,
+      "jsd": 0.0273415556084474,
+      "r": 0.6012475748287994
+    },
+    "selected": {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 1.0
+      },
+      "mae": 9.607168250040965,
+      "jsd": 0.02149584589952591,
+      "r": 0.6013663465726345
+    },
+    "lowest_mae_jsd_gain_ge_005": {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 1.0
+      },
+      "mae": 9.355829061903394,
+      "jsd": 0.022547385195878428,
+      "r": 0.6012986553889735
+    }
+  },
+  "validation": [
+    {
+      "config": {
+        "mode": "stochastic"
+      },
+      "mae": 12.715125331630954,
+      "jsd": 0.04868905265904343,
+      "r": 0.32017741889688706,
+      "mae_drop": 0.0,
+      "jsd_change": 0.0,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "ode"
+      },
+      "mae": 10.289645931937478,
+      "jsd": 0.14322286501994558,
+      "r": 0.5222880398177439,
+      "mae_drop": 2.425479399693476,
+      "jsd_change": 0.09453381236090215,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "rank"
+      },
+      "mae": 10.897988142905298,
+      "jsd": 0.04868905265904343,
+      "r": 0.51178739866515,
+      "mae_drop": 1.8171371887256562,
+      "jsd_change": 0.0,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "linear",
+        "mix": 0.25
+      },
+      "mae": 11.688949953426015,
+      "jsd": 0.0699201820118079,
+      "r": 0.37823895443048733,
+      "mae_drop": 1.0261753782049396,
+      "jsd_change": 0.021231129352764472,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "linear",
+        "mix": 0.5
+      },
+      "mae": 10.905121716586025,
+      "jsd": 0.10141561116517585,
+      "r": 0.4429367112851806,
+      "mae_drop": 1.8100036150449288,
+      "jsd_change": 0.05272655850613242,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "linear",
+        "mix": 0.75
+      },
+      "mae": 10.419621483072058,
+      "jsd": 0.1326898618818006,
+      "r": 0.5000261637836695,
+      "mae_drop": 2.295503848558896,
+      "jsd_change": 0.08400080922275717,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "linear",
+        "mix": 0.9
+      },
+      "mae": 10.296057214984646,
+      "jsd": 0.1421513428908205,
+      "r": 0.5192241935408777,
+      "mae_drop": 2.419068116646308,
+      "jsd_change": 0.09346229023177706,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "partial",
+        "mix": 0.25
+      },
+      "mae": 11.725184908160916,
+      "jsd": 0.058955169924578374,
+      "r": 0.3990577286746766,
+      "mae_drop": 0.9899404234700384,
+      "jsd_change": 0.010266117265534946,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "partial",
+        "mix": 0.5
+      },
+      "mae": 11.049773141935274,
+      "jsd": 0.06437628051942547,
+      "r": 0.4656185609698295,
+      "mae_drop": 1.66535218969568,
+      "jsd_change": 0.01568722786038204,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "partial",
+        "mix": 0.75
+      },
+      "mae": 10.756008046013969,
+      "jsd": 0.059059208350602584,
+      "r": 0.5037607090827492,
+      "mae_drop": 1.9591172856169852,
+      "jsd_change": 0.010370155691559156,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "partial",
+        "mix": 0.9
+      },
+      "mae": 10.786855564488993,
+      "jsd": 0.05297383356125193,
+      "r": 0.5116297979086638,
+      "mae_drop": 1.9282697671419609,
+      "jsd_change": 0.004284780902208504,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "blend",
+        "mix": 0.25
+      },
+      "mae": 10.615484491571204,
+      "jsd": 0.05917307071330632,
+      "r": 0.5142914640204773,
+      "mae_drop": 2.0996408400597506,
+      "jsd_change": 0.01048401805426289,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "blend",
+        "mix": 0.5
+      },
+      "mae": 10.414352023756349,
+      "jsd": 0.07731049529654525,
+      "r": 0.5169634732398722,
+      "mae_drop": 2.3007733078746053,
+      "jsd_change": 0.028621442637501826,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "blend",
+        "mix": 0.75
+      },
+      "mae": 10.303393463035682,
+      "jsd": 0.10448024927748159,
+      "r": 0.5197149897952875,
+      "mae_drop": 2.4117318685952718,
+      "jsd_change": 0.05579119661843816,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "blend",
+        "mix": 0.9
+      },
+      "mae": 10.28356731712044,
+      "jsd": 0.12643615079232323,
+      "r": 0.5213104541715649,
+      "mae_drop": 2.4315580145105145,
+      "jsd_change": 0.0777470981332798,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 0.8
+      },
+      "mae": 10.445904713172418,
+      "jsd": 0.08528951720332403,
+      "r": 0.5117874027086629,
+      "mae_drop": 2.2692206184585366,
+      "jsd_change": 0.036600464544280606,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 0.85
+      },
+      "mae": 10.52305267383526,
+      "jsd": 0.0729803374952869,
+      "r": 0.5117874030189382,
+      "mae_drop": 2.192072657795695,
+      "jsd_change": 0.024291284836243474,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 0.9
+      },
+      "mae": 10.624837578117074,
+      "jsd": 0.06287221133727618,
+      "r": 0.5117874059283072,
+      "mae_drop": 2.0902877535138806,
+      "jsd_change": 0.014183158678232749,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 0.95
+      },
+      "mae": 10.749999990710965,
+      "jsd": 0.05473685655800352,
+      "r": 0.5117874039646652,
+      "mae_drop": 1.9651253409199896,
+      "jsd_change": 0.006047803898960091,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 1.0
+      },
+      "mae": 10.897988093363775,
+      "jsd": 0.04868905265904343,
+      "r": 0.5117874004433552,
+      "mae_drop": 1.817137238267179,
+      "jsd_change": 0.0,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.0,
+        "scale": 1.05
+      },
+      "mae": 11.06714974750172,
+      "jsd": 0.04433996010912037,
+      "r": 0.5118461211966143,
+      "mae_drop": 1.6479755841292345,
+      "jsd_change": -0.004349092549923057,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 0.8
+      },
+      "mae": 10.491180054553144,
+      "jsd": 0.0714655658993501,
+      "r": 0.5117874000416862,
+      "mae_drop": 2.22394527707781,
+      "jsd_change": 0.022776513240306676,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 0.85
+      },
+      "mae": 10.597573673570311,
+      "jsd": 0.06044509773189741,
+      "r": 0.5117873975157738,
+      "mae_drop": 2.117551658060643,
+      "jsd_change": 0.01175604507285398,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 0.9
+      },
+      "mae": 10.730371366847645,
+      "jsd": 0.05182649381939767,
+      "r": 0.5117876858062214,
+      "mae_drop": 1.9847539647833088,
+      "jsd_change": 0.0031374411603542415,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 0.95
+      },
+      "mae": 10.889093739645821,
+      "jsd": 0.04538805653792119,
+      "r": 0.5118026950905721,
+      "mae_drop": 1.8260315919851333,
+      "jsd_change": -0.0033009961211222377,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 1.0
+      },
+      "mae": 11.07143005767426,
+      "jsd": 0.041161397671084426,
+      "r": 0.5118635665949849,
+      "mae_drop": 1.6436952739566948,
+      "jsd_change": -0.007527654987959001,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 0.5,
+        "scale": 1.05
+      },
+      "mae": 11.276909623827253,
+      "jsd": 0.0384888404097642,
+      "r": 0.5119323449333509,
+      "mae_drop": 1.4382157078037014,
+      "jsd_change": -0.01020021224927923,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 0.8
+      },
+      "mae": 10.613010140208456,
+      "jsd": 0.0612754845983241,
+      "r": 0.5117875452313158,
+      "mae_drop": 2.1021151914224987,
+      "jsd_change": 0.01258643193928067,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 0.85
+      },
+      "mae": 10.749456303460258,
+      "jsd": 0.051835863340438056,
+      "r": 0.5117894579771493,
+      "mae_drop": 1.965669028170696,
+      "jsd_change": 0.003146810681394628,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 0.9
+      },
+      "mae": 10.914693104756342,
+      "jsd": 0.04499514349012065,
+      "r": 0.5118145386083259,
+      "mae_drop": 1.8004322268746122,
+      "jsd_change": -0.0036939091689227807,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 0.95
+      },
+      "mae": 11.106775677049315,
+      "jsd": 0.04031538761092792,
+      "r": 0.5118751212153171,
+      "mae_drop": 1.6083496545816391,
+      "jsd_change": -0.008373665048115507,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 1.0
+      },
+      "mae": 11.324395037316657,
+      "jsd": 0.03735677679999992,
+      "r": 0.5119506700406472,
+      "mae_drop": 1.390730294314297,
+      "jsd_change": -0.011332275859043506,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "rank",
+        "strength": 1.0,
+        "scale": 1.05
+      },
+      "mae": 11.565807980376405,
+      "jsd": 0.036165557177939615,
+      "r": 0.5120420143475135,
+      "mae_drop": 1.149317351254549,
+      "jsd_change": -0.012523495481103812,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 0.8
+      },
+      "mae": 10.368061266936264,
+      "jsd": 0.0913301969444733,
+      "r": 0.522288023391366,
+      "mae_drop": 2.34706406469469,
+      "jsd_change": 0.042641144285429866,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 0.85
+      },
+      "mae": 10.443475463173606,
+      "jsd": 0.07908247183049942,
+      "r": 0.5222880321409967,
+      "mae_drop": 2.2716498684573487,
+      "jsd_change": 0.030393419171455993,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 0.9
+      },
+      "mae": 10.544074572526016,
+      "jsd": 0.06913993287526803,
+      "r": 0.5222880278428395,
+      "mae_drop": 2.171050759104938,
+      "jsd_change": 0.0204508802162246,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 0.95
+      },
+      "mae": 10.66989194572746,
+      "jsd": 0.06090118350255148,
+      "r": 0.5222880356338289,
+      "mae_drop": 2.0452333859034937,
+      "jsd_change": 0.01221213084350805,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 1.0
+      },
+      "mae": 10.820035829172506,
+      "jsd": 0.054631074745408764,
+      "r": 0.5222880309816863,
+      "mae_drop": 1.8950895024584486,
+      "jsd_change": 0.005942022086365337,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.0,
+        "scale": 1.05
+      },
+      "mae": 10.993097673762929,
+      "jsd": 0.05014429616418423,
+      "r": 0.5222880263166296,
+      "mae_drop": 1.7220276578680256,
+      "jsd_change": 0.0014552435051407991,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 0.8
+      },
+      "mae": 10.414418022353928,
+      "jsd": 0.07724815774624053,
+      "r": 0.522288027137518,
+      "mae_drop": 2.3007073092770263,
+      "jsd_change": 0.028559105087197098,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 0.85
+      },
+      "mae": 10.52094335679884,
+      "jsd": 0.06647451377629071,
+      "r": 0.522288025877542,
+      "mae_drop": 2.194181974832114,
+      "jsd_change": 0.017785461117247284,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 0.9
+      },
+      "mae": 10.655384472438268,
+      "jsd": 0.05795689989127937,
+      "r": 0.5222880320794053,
+      "mae_drop": 2.0597408591926865,
+      "jsd_change": 0.009267847232235941,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 0.95
+      },
+      "mae": 10.817322461636035,
+      "jsd": 0.05142217682824479,
+      "r": 0.5222880280239715,
+      "mae_drop": 1.8978028699949192,
+      "jsd_change": 0.0027331241692013647,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 1.0
+      },
+      "mae": 11.005138078293243,
+      "jsd": 0.047073282537174244,
+      "r": 0.5222880174951421,
+      "mae_drop": 1.7099872533377116,
+      "jsd_change": -0.001615770121869184,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 0.5,
+        "scale": 1.05
+      },
+      "mae": 11.217088039819297,
+      "jsd": 0.0445872184485954,
+      "r": 0.5222874617523617,
+      "mae_drop": 1.4980372918116576,
+      "jsd_change": -0.004101834210448026,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 0.8
+      },
+      "mae": 10.540308410471136,
+      "jsd": 0.0672432227012531,
+      "r": 0.5222880401826567,
+      "mae_drop": 2.1748169211598185,
+      "jsd_change": 0.018554170042209675,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 0.85
+      },
+      "mae": 10.679487844566246,
+      "jsd": 0.05777828803281467,
+      "r": 0.5222880314913061,
+      "mae_drop": 2.035637487064708,
+      "jsd_change": 0.009089235373771244,
+      "passes": false
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 0.9
+      },
+      "mae": 10.849219436769362,
+      "jsd": 0.05074789538006694,
+      "r": 0.5222880304465692,
+      "mae_drop": 1.8659058948615925,
+      "jsd_change": 0.00205884272102351,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 0.95
+      },
+      "mae": 11.047547213442915,
+      "jsd": 0.046147463771405293,
+      "r": 0.5222879794064496,
+      "mae_drop": 1.6675781181880396,
+      "jsd_change": -0.002541588887638134,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 1.0
+      },
+      "mae": 11.273372863794302,
+      "jsd": 0.04363758798822622,
+      "r": 0.5222861356738541,
+      "mae_drop": 1.4417524678366522,
+      "jsd_change": -0.005051464670817206,
+      "passes": true
+    },
+    {
+      "config": {
+        "mode": "moments",
+        "shape": "ode",
+        "strength": 1.0,
+        "scale": 1.05
+      },
+      "mae": 11.525076962136604,
+      "jsd": 0.042845043116368595,
+      "r": 0.5222803140819073,
+      "mae_drop": 1.1900483694943507,
+      "jsd_change": -0.005844009542674833,
+      "passes": false
+    }
+  ],
+  "selected": {
+    "config": {
+      "mode": "moments",
+      "shape": "rank",
+      "strength": 1.0,
+      "scale": 1.0
+    },
+    "mae": 11.324395037316657,
+    "jsd": 0.03735677679999992,
+    "r": 0.5119506700406472,
+    "mae_drop": 1.390730294314297,
+    "jsd_change": -0.011332275859043506,
+    "passes": true
+  },
+  "lowest_mae_jsd_gain_ge_005": {
+    "config": {
+      "mode": "moments",
+      "shape": "rank",
+      "strength": 0.5,
+      "scale": 1.0
+    },
+    "mae": 11.07143005767426,
+    "jsd": 0.041161397671084426,
+    "r": 0.5118635665949849,
+    "mae_drop": 1.6436952739566948,
+    "jsd_change": -0.007527654987959001,
+    "passes": true
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "sha256": "134983213f85919f959bf31f1027d1b746e421f9f890fed09db734ccff831a74",
+  "split_sha256": "850b33b688d30f76f2f953aebeebd5ce65a043ad41854daf986f08acc6a0a386",
+  "backbone_sha256": "2bc8d7624428c70db542e90538aa0c49d746c9d3aabdbc0156a1dafd4e537430",
+  "head_sha256": "ed2fe7dc49dee0d9fe7bd805581c86ca5abffede34744ae983a53a104ad0613c",
+  "condition_cache_sha256": "61fe5ba052a2ef4238dedd553e4fadb4120a77b5f653c20100ee952f55b3fdfe",
+  "config": {
+    "velocity": {
+      "mix": 1.0,
+      "spread": 1.05,
+      "bias": -1
+    },
+    "tempo": {
+      "pivot": 0.45,
+      "expansion": 0.2
+    },
+    "pedal": {
+      "low": 6.0,
+      "high": null
+    }
+  },
+  "validation": {
+    "baseline": {
+      "jsd_velocity": 0.04868905265904343,
+      "jsd_ioi": 0.0648600524409299,
+      "jsd_duration": 0.06172819173024835,
+      "jsd_pedal": 0.16826752151924887,
+      "mean_jsd": 0.08588620458736763,
+      "vel_mae": 12.715125331630954,
+      "active_depth_jsd": 0.18287223169446523,
+      "dwell_jsd": 0.34215922557441525
+    },
+    "candidate": {
+      "jsd_velocity": 0.043106972823730216,
+      "jsd_ioi": 0.059771726333975525,
+      "jsd_duration": 0.05996329873658028,
+      "jsd_pedal": 0.15144123292490352,
+      "mean_jsd": 0.07857080770479738,
+      "vel_mae": 11.03472019790055,
+      "active_depth_jsd": 0.1828146145872796,
+      "dwell_jsd": 0.34215922557441525
+    },
+    "switch_check_performances": 154,
+    "piece_active_delta_p95": 0.0001652883096235315,
+    "piece_deltas": {
+      "bach/fugue/bwv_858": {
+        "jsd_velocity": -0.01094431625921122,
+        "jsd_ioi": 0.021878977121802992,
+        "jsd_duration": 0.016193766958214444,
+        "jsd_pedal": -0.08528824784723163,
+        "mean_jsd": -0.014539955006606348,
+        "vel_mae": -1.7844877243041992,
+        "active_depth_jsd": 0.0012565116527841341,
+        "dwell_jsd": 0.0
+      },
+      "bach/fugue/bwv_883": {
+        "jsd_velocity": -0.00010976868318511204,
+        "jsd_ioi": -0.011404436853231406,
+        "jsd_duration": 0.008304422685853146,
+        "jsd_pedal": -0.0062941068040769585,
+        "mean_jsd": -0.0023759724136600685,
+        "vel_mae": -1.2226796944936116,
+        "active_depth_jsd": -0.001540624728125985,
+        "dwell_jsd": 0.0
+      },
+      "bach/fugue/bwv_889": {
+        "jsd_velocity": 0.005004841611489909,
+        "jsd_ioi": -0.014250333560418682,
+        "jsd_duration": 0.01903464456292275,
+        "jsd_pedal": -0.0129955754466193,
+        "mean_jsd": -0.0008016057081563314,
+        "vel_mae": -0.6521639823913574,
+        "active_depth_jsd": 0.003569433462846499,
+        "dwell_jsd": 0.0
+      },
+      "bach/italian_concerto": {
+        "jsd_velocity": -0.012803467024114395,
+        "jsd_ioi": -0.02336852700340138,
+        "jsd_duration": -0.025296688303234505,
+        "jsd_pedal": -0.011942687295740884,
+        "mean_jsd": -0.018352842406622782,
+        "vel_mae": -3.2809648513793945,
+        "active_depth_jsd": -0.0005373093599624947,
+        "dwell_jsd": 0.0
+      },
+      "bach/prelude/bwv_848": {
+        "jsd_velocity": 0.0051722908692349535,
+        "jsd_ioi": 0.0401485708634243,
+        "jsd_duration": -0.03535219962169051,
+        "jsd_pedal": -0.0921711216784086,
+        "mean_jsd": -0.020550614891859963,
+        "vel_mae": -0.7906506856282552,
+        "active_depth_jsd": 0.002970140139027059,
+        "dwell_jsd": 0.0
+      },
+      "bach/prelude/bwv_857": {
+        "jsd_velocity": -0.0022274080430263097,
+        "jsd_ioi": -0.06667175516248176,
+        "jsd_duration": -0.01869443989705547,
+        "jsd_pedal": -0.04221542120141938,
+        "mean_jsd": -0.03245225607599573,
+        "vel_mae": -2.3544764518737793,
+        "active_depth_jsd": -0.00041485698484106104,
+        "dwell_jsd": 0.0
+      },
+      "bach/prelude/bwv_864": {
+        "jsd_velocity": 0.010756487755953545,
+        "jsd_ioi": -0.0156151470736475,
+        "jsd_duration": -0.009421123784608895,
+        "jsd_pedal": -0.1532271797683178,
+        "mean_jsd": -0.04187674071765518,
+        "vel_mae": -1.1010780334472656,
+        "active_depth_jsd": -0.015413342877678315,
+        "dwell_jsd": 0.0
+      },
+      "bach/prelude/bwv_883": {
+        "jsd_velocity": -0.003908184487313758,
+        "jsd_ioi": -0.021116439311431395,
+        "jsd_duration": 0.01106167128448302,
+        "jsd_pedal": 0.04073016293601539,
+        "mean_jsd": 0.006691802605438317,
+        "vel_mae": -2.463276227315267,
+        "active_depth_jsd": 0.001211262133163013,
+        "dwell_jsd": 0.0
+      },
+      "bach/prelude/bwv_891": {
+        "jsd_velocity": -0.022179647336444182,
+        "jsd_ioi": 0.020912876149122277,
+        "jsd_duration": 0.006145990441169848,
+        "jsd_pedal": 0.04886074500440346,
+        "mean_jsd": 0.013434991064562828,
+        "vel_mae": -1.4230833053588867,
+        "active_depth_jsd": -0.009442801722893523,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/11-1": {
+        "jsd_velocity": -0.004140012387041411,
+        "jsd_ioi": -0.0008997983423543136,
+        "jsd_duration": -0.0009971891540194223,
+        "jsd_pedal": -0.013896959516867341,
+        "mean_jsd": -0.004983489850070621,
+        "vel_mae": -1.9008768399556477,
+        "active_depth_jsd": -0.00010253757320591884,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/11-2": {
+        "jsd_velocity": 0.0013261467623427899,
+        "jsd_ioi": 0.004093658049449764,
+        "jsd_duration": 0.008710467290384327,
+        "jsd_pedal": -0.04660472178742614,
+        "mean_jsd": -0.008118612421312316,
+        "vel_mae": -2.691443920135498,
+        "active_depth_jsd": -6.799128580425862e-05,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/17-3": {
+        "jsd_velocity": -0.009806664298464683,
+        "jsd_ioi": -0.06349351065579065,
+        "jsd_duration": -0.005508814258648636,
+        "jsd_pedal": -0.003612695420765144,
+        "mean_jsd": -0.020605421158417278,
+        "vel_mae": -0.5614891052246094,
+        "active_depth_jsd": -0.000641698254559453,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/18-4": {
+        "jsd_velocity": 0.0012693300228869752,
+        "jsd_ioi": -0.05175543942927313,
+        "jsd_duration": -0.011980369595669081,
+        "jsd_pedal": -0.05967514110586093,
+        "mean_jsd": -0.03053540502697903,
+        "vel_mae": -1.1478009223937988,
+        "active_depth_jsd": -0.0015508209098304832,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/28-1": {
+        "jsd_velocity": -0.006456921770709681,
+        "jsd_ioi": 0.005805788532110655,
+        "jsd_duration": 0.004306350326931599,
+        "jsd_pedal": -0.010297609323454407,
+        "mean_jsd": -0.0016605980587804602,
+        "vel_mae": -1.8893232345581055,
+        "active_depth_jsd": -0.0014273887350560537,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/7-2": {
+        "jsd_velocity": -0.011224418165530704,
+        "jsd_ioi": -0.007777146869323605,
+        "jsd_duration": -0.007455777154969451,
+        "jsd_pedal": -0.022126615738921315,
+        "mean_jsd": -0.012145989482186273,
+        "vel_mae": -1.449592113494873,
+        "active_depth_jsd": -0.00011120069619269257,
+        "dwell_jsd": 0.0
+      },
+      "beethoven/piano_sonatas/7-4": {
+        "jsd_velocity": -0.004377322987149294,
+        "jsd_ioi": 0.0007140654814222318,
+        "jsd_duration": 0.0001957579003154762,
+        "jsd_pedal": -0.03590161048783253,
+        "mean_jsd": -0.00984227752331103,
+        "vel_mae": -1.8508014678955078,
+        "active_depth_jsd": 0.0031629332196299598,
+        "dwell_jsd": 0.0
+      },
+      "chopin/ballades/4": {
+        "jsd_velocity": -0.00786103975168237,
+        "jsd_ioi": 0.0006899897488578943,
+        "jsd_duration": 0.004826714380897782,
+        "jsd_pedal": -0.005465635661993331,
+        "mean_jsd": -0.001952492820980008,
+        "vel_mae": -2.864274819691976,
+        "active_depth_jsd": -0.0003213298785344707,
+        "dwell_jsd": 0.0
+      },
+      "chopin/etudes_op_10/1": {
+        "jsd_velocity": -0.0103542163044036,
+        "jsd_ioi": -0.010370833781991029,
+        "jsd_duration": -0.0032698527177475556,
+        "jsd_pedal": -0.003912487263257133,
+        "mean_jsd": -0.00697684751684983,
+        "vel_mae": -1.120833969116211,
+        "active_depth_jsd": 0.0009668400604554761,
+        "dwell_jsd": 0.0
+      },
+      "chopin/etudes_op_25/11": {
+        "jsd_velocity": -0.0007570695461932361,
+        "jsd_ioi": 0.001718128726822832,
+        "jsd_duration": 0.0038546832357994423,
+        "jsd_pedal": -0.0073334264738540884,
+        "mean_jsd": -0.0006294210143562634,
+        "vel_mae": -0.9866478045781454,
+        "active_depth_jsd": -0.0006295675489599893,
+        "dwell_jsd": 0.0
+      },
+      "chopin/etudes_op_25/2": {
+        "jsd_velocity": -0.001843509923759007,
+        "jsd_ioi": 0.014924124495372476,
+        "jsd_duration": 0.017316852617565465,
+        "jsd_pedal": -0.012426714863564711,
+        "mean_jsd": 0.004492688081403559,
+        "vel_mae": -2.453113555908203,
+        "active_depth_jsd": -0.002934428331954647,
+        "dwell_jsd": 0.0
+      },
+      "haydn/keyboard_sonatas/48-2": {
+        "jsd_velocity": 0.008684353272564765,
+        "jsd_ioi": -0.0020401679674590285,
+        "jsd_duration": -0.002189876013104672,
+        "jsd_pedal": -0.0691306974024688,
+        "mean_jsd": -0.016169097027616933,
+        "vel_mae": -1.1204991340637207,
+        "active_depth_jsd": -0.0010609994384353227,
+        "dwell_jsd": 0.0
+      },
+      "liszt/transcendental_etudes/10": {
+        "jsd_velocity": -0.011959440566617935,
+        "jsd_ioi": -0.004006761122983473,
+        "jsd_duration": -0.0013631438933879945,
+        "jsd_pedal": -0.009856103630659552,
+        "mean_jsd": -0.006796362303412238,
+        "vel_mae": -2.2059847712516785,
+        "active_depth_jsd": -0.0003304851327814918,
+        "dwell_jsd": 0.0
+      },
+      "mozart/piano_sonatas/12-3": {
+        "jsd_velocity": 0.00047950711600621733,
+        "jsd_ioi": -0.0496741839168587,
+        "jsd_duration": -0.013461023094383837,
+        "jsd_pedal": -0.04443855395159317,
+        "mean_jsd": -0.026773563461707374,
+        "vel_mae": -1.8314495086669922,
+        "active_depth_jsd": -0.0009775600735275475,
+        "dwell_jsd": 0.0
+      },
+      "schubert/piano_sonatas/894-2": {
+        "jsd_velocity": -0.017097868045531817,
+        "jsd_ioi": -0.006229151846392233,
+        "jsd_duration": -0.002867422289140058,
+        "jsd_pedal": 0.0022667881420803076,
+        "mean_jsd": -0.005981913509745951,
+        "vel_mae": -3.498650656806098,
+        "active_depth_jsd": 9.62941977219199e-05,
+        "dwell_jsd": 0.0
+      },
+      "schumann/toccata": {
+        "jsd_velocity": -0.0036992134117778074,
+        "jsd_ioi": 0.00739064638396967,
+        "jsd_duration": 0.0024335126113469944,
+        "jsd_pedal": -0.019366697717399604,
+        "mean_jsd": -0.0033104380334651874,
+        "vel_mae": -1.2213589350382488,
+        "active_depth_jsd": -0.0006394443706985997,
+        "dwell_jsd": 0.0
+      }
+    }
+  },
+  "decode": [
+    {
+      "split": "train",
+      "count": 555,
+      "pieces": 121,
+      "decode_seconds": 339.02076566999995,
+      "torch": "2.14.1+cu130",
+      "gpu": "Tesla T4",
+      "duration_jsd_raw": 0.042568830864401025,
+      "duration_jsd_head": 0.05093608483528799
+    },
+    {
+      "split": "val",
+      "count": 154,
+      "pieces": 25,
+      "decode_seconds": 190.558392643,
+      "torch": "2.14.1+cu130",
+      "gpu": "Tesla T4",
+      "duration_jsd_raw": 0.06573448124924271,
+      "duration_jsd_head": 0.062319908589762406
+    }
+  ]
+}

@@ -15,9 +15,35 @@ sys.path.insert(0, str(ROOT / "src"))
 from piano_perf.config import ERROR_TYPES, SPLIT_FILE
 from piano_perf.datasets import canonicalize_asap_piece
 from piano_perf.midi_io import NoteEvent, PedalEvent, compute_score_features
+from piano_perf.models.calibration import calibrate, emitted_depths, rank_velocity
 from piano_perf.models.stage2_cfm import Stage2CFMModel
 from piano_perf.models.stage4_imperfection import StochasticImperfectionChannel
 from piano_perf.models.stage5_lora import inject_lora
+
+
+def test_rank_velocity_preserves_sample_and_breaks_ties_stably() -> None:
+    sample = np.array([.9, .1, .4, .7], dtype=np.float32)
+    ode = np.array([.4, .4, .9, .1], dtype=np.float32)
+    pred = rank_velocity(sample, ode, mix=1., spread=1., bias=0)
+    np.testing.assert_array_equal(pred, sample[[2, 3, 0, 1]])
+
+
+def test_depth_remap_preserves_filtered_switches_in_performance_order() -> None:
+    # Near-threshold changes smaller than four counts must remain suppressed.
+    levels = np.array([31, 33, 29, 35, 61, 64, 67, 63, 60, 31, 34, 0])
+    base = np.zeros((len(levels), 5), dtype=np.float32)
+    base[:, 4] = levels / 127
+    beats = np.repeat(np.arange(len(levels) // 2), 2)
+    base[::2, 1] = .02
+    order = np.argsort(beats + base[:, 1])
+    config = {"velocity": {"mix": 1., "spread": 1., "bias": 0}, "pedal": {"low": 6., "high": None}}
+    pred = calibrate(base, base, beats, None, None, config)
+    before = emitted_depths(base[:, 4], order)
+    after = emitted_depths(pred[:, 4], order)
+    np.testing.assert_array_equal(before[before >= 32], after[before >= 32])
+    assert np.any(before != after)
+    for threshold in (32, 64):
+        np.testing.assert_array_equal(before >= threshold, after >= threshold)
 
 
 def test_frozen_split_zero_leakage() -> None:
