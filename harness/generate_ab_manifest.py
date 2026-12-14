@@ -53,6 +53,13 @@ def _excerpt_events_from_notes(notes: List[NoteEvent], max_notes: int = 128) -> 
     ]
 
 
+def _uses_published_renderer(path: Path) -> bool:
+    if "errata" in path.name:
+        return True
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    return "calibration" in checkpoint or checkpoint.get("stage", "").startswith("errata-")
+
+
 @lru_cache(maxsize=2)
 def _published_model(cache_key: str):
     return infer.load_model(Path(cache_key))
@@ -190,6 +197,8 @@ def generate_manifest(
     assert len(multi_pieces) >= n_control_pairs, f"Need >= {n_control_pairs} multi-take test pieces for human controls"
 
     pairs: List[Dict[str, Any]] = []
+    published = n_model_pairs > 0 and _uses_published_renderer(checkpoint_path)
+    checkpoint_label = str(checkpoint_path.relative_to(ROOT) if checkpoint_path.is_relative_to(ROOT) else checkpoint_path)
 
     # 1. 12 Model-vs-Human pairs from distinct frozen ASAP test pieces
     for idx, cp in enumerate(all_pieces[:n_model_pairs]):
@@ -204,7 +213,7 @@ def generate_manifest(
         human_notes, _ = infer.reconstruct(s_notes, item["targets"][st:en])
         model_events = (
             _render_published_excerpt(checkpoint_path, item, seed=seed + idx, articulation_head=articulation_head_path)
-            if "errata" in checkpoint_path.name
+            if published
             else _render_model_excerpt(checkpoint_path, item, seed=seed + idx)
         )
         human_events = _excerpt_events_from_notes(human_notes, max_notes=128)
@@ -215,7 +224,7 @@ def generate_manifest(
                 "pair_type": "model_vs_human",
                 "piece_label": f"{item['composer']} — {item['title']}",
                 "canonical_piece": cp,
-                "checkpoint": str(checkpoint_path.relative_to(ROOT) if checkpoint_path.is_absolute() else checkpoint_path),
+                "checkpoint": checkpoint_label,
                 "model_events": model_events,
                 "human_events": human_events,
             }
@@ -248,7 +257,7 @@ def generate_manifest(
         "protocol": "forced_choice_blind_ab_v2",
         "min_listeners": 30,
         "asap_split_sha256": split_sha,
-        "checkpoint": str(checkpoint_path.relative_to(ROOT) if checkpoint_path.is_absolute() else checkpoint_path),
+        "checkpoint": checkpoint_label,
         "articulation_head": str(articulation_head_path.relative_to(ROOT) if articulation_head_path and articulation_head_path.is_absolute() else articulation_head_path),
         "n_model_vs_human_pairs": n_model_pairs,
         "n_human_control_pairs": n_control_pairs,
