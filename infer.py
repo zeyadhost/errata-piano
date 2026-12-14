@@ -185,6 +185,143 @@ def reconstruct(score_notes: List[NoteEvent], targets: np.ndarray) -> tuple[List
     return perf_notes, pedal_events
 
 
+class ArticulationDurationHead(torch.nn.Module):
+    """Separate Stage 3 head: articulation class plus class-conditional duration offsets."""
+
+    def __init__(self, d_model=128, nhead=4, num_layers=4, dim_ff=256, dropout=0.10):
+        super().__init__()
+        self.pitch_emb = torch.nn.Embedding(128, 32)
+        self.input_proj = torch.nn.Linear(62, d_model)
+        self.pos_emb = torch.nn.Parameter(torch.zeros(1, WINDOW_LEN, d_model))
+        layer = torch.nn.TransformerEncoderLayer(
+            d_model, nhead, dim_ff, dropout=dropout, activation="gelu",
+            batch_first=True, norm_first=True,
+        )
+        self.encoder = torch.nn.TransformerEncoder(layer, num_layers=num_layers)
+        self.class_head = torch.nn.Linear(d_model, 3)
+        self.class_offsets = torch.nn.Parameter(torch.zeros(3))
+
+    def forward(self, x, pitches, pad_mask):
+        pe = self.pitch_emb(pitches.clamp(0, 127))
+        h = self.input_proj(torch.cat([x, pe], dim=-1)) + self.pos_emb[:, : x.shape[1]]
+        h = self.encoder(h, src_key_padding_mask=pad_mask)
+        return self.class_head(h), self.class_offsets.view(1, 1, 3).expand(x.shape[0], x.shape[1], 3)
+
+
+def next_gap_beats(score_onsets: np.ndarray) -> np.ndarray:
+    on = np.asarray(score_onsets, dtype=np.float64)
+    out = np.full(len(on), np.nan, dtype=np.float32)
+    i = 0
+    while i < len(on):
+        j = i + 1
+        while j < len(on) and on[j] <= on[i] + 0.03:
+            j += 1
+        if j < len(on):
+            for k in range(i, j):
+                out[k] = on[j] - on[k]
+        i = j
+    return out
+
+
+def articulation_note_features(notes: List[NoteEvent], feats: np.ndarray, targets: np.ndarray) -> np.ndarray:
+    """Exact evaluated Stage 3 inputs: score context plus non-duration backbone outputs only."""
+    n = len(notes)
+    sf = np.asarray(feats, dtype=np.float32)
+    bb = np.asarray(targets, dtype=np.float32)
+    score_onsets = np.array([x.onset for x in notes], dtype=np.float64)
+    score_durs = np.maximum(0.05, np.array([x.offset - x.onset for x in notes], dtype=np.float32))
+    gaps = next_gap_beats(score_onsets)
+    has_gap = np.isfinite(gaps).astype(np.float32)
+    gap_fill = np.where(np.isfinite(gaps), gaps, 4.0).astype(np.float32)
+    score_gap_logratio = np.where(has_gap > 0.5, np.log(score_durs / np.maximum(gap_fill, 1e-4)), 0.0).astype(np.float32)
+    bb_nondur = bb[:, [0, 1, 3, 4]]
+    piece_mean = np.repeat(bb_nondur.mean(axis=0, keepdims=True), n, axis=0)
+    return np.concatenate([
+        sf,
+        bb_nondur,
+        np.log1p(score_durs)[:, None].astype(np.float32),
+        np.log1p(gap_fill)[:, None],
+        has_gap[:, None],
+        score_gap_logratio[:, None],
+        piece_mean,
+    ], axis=1).astype(np.float32)
+
+
+def blend_window_offsets(n: int, starts: list[int], values: np.ndarray) -> np.ndarray:
+    acc = np.zeros((n, 1), dtype=np.float64)
+    wsum = np.zeros((n, 1), dtype=np.float64)
+    for row, st in enumerate(starts):
+        en = min(n, st + WINDOW_LEN)
+        length = en - st
+        vals = values[row, :length, None]
+        w = np.ones((length, 1), dtype=np.float64)
+        if len(starts) > 1:
+            ramp = min(16, length // 4)
+            if st > 0 and ramp > 0:
+                w[:ramp, 0] = np.linspace(0.2, 1.0, ramp)
+            if en < n and ramp > 0:
+                w[-ramp:, 0] = np.linspace(1.0, 0.2, ramp)
+        acc[st:en] += vals * w
+        wsum[st:en] += w
+    return (acc / np.maximum(wsum, 1e-6)).astype(np.float32)[:, 0]
+
+
+@torch.no_grad()
+def apply_articulation_head(targets: np.ndarray, notes: List[NoteEvent], feats: np.ndarray, pitches: np.ndarray, head_path: Path):
+    ckpt = torch.load(head_path, map_location="cpu", weights_only=False)
+    hp = ckpt.get("hyperparams", {})
+    head = ArticulationDurationHead(
+        d_model=int(hp.get("d_model", 128)),
+        nhead=int(hp.get("nhead", 4)),
+        num_layers=int(hp.get("num_layers", 4)),
+        dim_ff=int(hp.get("dim_ff", 256)),
+        dropout=float(hp.get("dropout", 0.10)),
+    )
+    head.load_state_dict(ckpt["model_state"])
+    head.eval()
+
+    raw_feats = articulation_note_features(notes, feats, targets)
+    mean = np.asarray(ckpt["feature_mean"], dtype=np.float32)
+    std = np.asarray(ckpt["feature_std"], dtype=np.float32)
+    if raw_feats.shape[1] != len(mean):
+        raise ValueError(f"articulation feature width {raw_feats.shape[1]} does not match checkpoint width {len(mean)}")
+    norm_feats = np.clip((raw_feats - mean) / std, -10.0, 10.0).astype(np.float32)
+
+    n = len(notes)
+    starts = list(range(0, max(1, n - WINDOW_LEN + 1), STRIDE))
+    if not starts or starts[-1] + WINDOW_LEN < n:
+        starts.append(max(0, n - WINDOW_LEN))
+    starts = sorted(set(starts))
+    offsets = np.zeros((len(starts), WINDOW_LEN), dtype=np.float32)
+    for b0 in range(0, len(starts), 8):
+        batch_starts = starts[b0 : b0 + 8]
+        bs = len(batch_starts)
+        x_b = np.zeros((bs, WINDOW_LEN, raw_feats.shape[1]), dtype=np.float32)
+        pit_b = np.full((bs, WINDOW_LEN), 60, dtype=np.int64)
+        pm_b = np.ones((bs, WINDOW_LEN), dtype=bool)
+        for k, st in enumerate(batch_starts):
+            en = min(n, st + WINDOW_LEN)
+            length = en - st
+            x_b[k, :length] = norm_feats[st:en]
+            pit_b[k, :length] = pitches[st:en]
+            pm_b[k, :length] = False
+        logits, class_offsets = head(
+            torch.from_numpy(x_b), torch.from_numpy(pit_b), torch.from_numpy(pm_b)
+        )
+        pred_cls = torch.argmax(torch.softmax(logits.float(), dim=-1), dim=-1, keepdim=True)
+        hard_offsets = torch.gather(class_offsets.float(), 2, pred_cls).squeeze(-1)
+        offsets[b0 : b0 + bs] = hard_offsets.cpu().numpy()
+
+    note_offsets = blend_window_offsets(n, starts, offsets)
+    corrected = np.asarray(targets, dtype=np.float32).copy()
+    corrected[:, 2] = np.clip(corrected[:, 2] + np.clip(note_offsets, -1.5, 1.5), -3.2, 2.8)
+    return corrected, {
+        "mean_abs_offset": float(np.mean(np.abs(note_offsets))),
+        "max_abs_offset": float(np.max(np.abs(note_offsets))) if n else 0.0,
+        "head_epoch": ckpt.get("best_epoch"),
+    }
+
+
 def text_embedding(text: str, quadrant: int) -> np.ndarray:
     if not text:
         return np.zeros(384, dtype=np.float32)
@@ -209,6 +346,7 @@ def main() -> int:
     parser.add_argument("--sigma0", type=float, default=None, help="0.0 gives the deterministic mean ODE")
     parser.add_argument("--steps", type=int, default=None, help="Euler steps per window")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--articulation-head", default=None, help="optional Stage 3 articulation/duration head checkpoint")
     args = parser.parse_args()
 
     torch.set_num_threads(min(4, torch.get_num_threads()))
@@ -231,6 +369,9 @@ def main() -> int:
     pitches = np.array([x.pitch for x in notes], dtype=np.int64)
 
     targets = predict_piece(model, normalizer, feats, pitches, vat, txt, steps, cfg_scale, sigma_0, args.seed)
+    articulation_info = None
+    if args.articulation_head:
+        targets, articulation_info = apply_articulation_head(targets, notes, feats, pitches, Path(args.articulation_head))
     perf_notes, pedals = reconstruct(notes, targets)
     out = write_performance_midi(perf_notes, pedals, args.out)
 
@@ -251,6 +392,8 @@ def main() -> int:
         "sigma_0": sigma_0,
         "ode_steps": steps,
         "seed": args.seed,
+        "articulation_head": str(args.articulation_head) if args.articulation_head else None,
+        "articulation": articulation_info,
     }, indent=2))
     return 0
 

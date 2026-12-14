@@ -109,6 +109,18 @@ python infer.py --score score.mid --out performance.mid --quadrant 2
 
 Torch CPU is enough for inference. No GPU is needed at any point in this repo. `infer.py` reads a score MIDI or MusicXML and writes a performance MIDI with CC64 pedal. `--quadrant` picks an EMOPIA mood: 0 joyful, 1 stormy, 2 melancholic, 3 calm. Without it, the valence, arousal and tension sliders default to 0. `--sigma0 0.0` gives the deterministic mean ODE; for the published 30-epoch Errata-14M this decode has 0.5413 matched velocity correlation, while 0.4801 is the historical Errata-1.3M row. `--text "hushed and hesitant"` adds the text condition and pulls in `sentence-transformers`.
 
+### Backbone plus articulation head
+
+The duration-phase combination is the Stage 2b duration-W1 backbone plus the optional Stage 3 articulation/duration head:
+
+```bash
+curl -L -o checkpoints/errata-14m-30ep-durationw.pt https://github.com/zeyadhost/errata-piano/releases/download/v3-14m-30ep-durationw/errata-14m-30ep-durationw.pt
+curl -L -o checkpoints/errata-14m-30ep-durationw-articulation-head.pt https://github.com/zeyadhost/errata-piano/releases/download/v3-14m-30ep-articulation-head/errata-14m-30ep-durationw-articulation-head.pt
+python infer.py --score score.mid --out performance.mid --checkpoint checkpoints/errata-14m-30ep-durationw.pt --articulation-head checkpoints/errata-14m-30ep-durationw-articulation-head.pt --quadrant 2
+```
+
+On the frozen ASAP test this head improves duration JSD from 0.0964 to 0.0859 and mean JSD from 0.0942 to 0.0917. It rewrites note durations only; the pedal expects finger-sustain CC64 from the backbone unchanged.
+
 A fixed listening pack is indexed in `outputs/listening-pack/index.md`: twelve MP3s and twelve performance MIDIs for three frozen-test excerpts, comparing Errata-1.3M and Errata-14M at seeds 42 and 7 with identical Salamander rendering and loudness normalization.
 
 ## Repository layout

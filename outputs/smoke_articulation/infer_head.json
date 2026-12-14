@@ -1,0 +1,26 @@
+{
+  "score": "/home/ubuntu/repos/errata-piano-data/asap/asap-dataset/Bach/Fugue/bwv_862/midi_score.mid",
+  "out": "outputs/smoke_articulation/bwv862_head.mid",
+  "score_notes": 893,
+  "performance_notes": 893,
+  "pedal_events": 467,
+  "mean_velocity": 61.9,
+  "tempo_bpm_median": 88.9,
+  "duration_seconds": 89.3,
+  "vat": [
+    -1.0,
+    -1.0,
+    0.0
+  ],
+  "text": "zero",
+  "cfg_scale": 1.6,
+  "sigma_0": 1.0,
+  "ode_steps": 12,
+  "seed": 42,
+  "articulation_head": "checkpoints/errata-14m-30ep-durationw-articulation-head.pt",
+  "articulation": {
+    "mean_abs_offset": 0.193365216255188,
+    "max_abs_offset": 0.27569830417633057,
+    "head_epoch": 3
+  }
+}
