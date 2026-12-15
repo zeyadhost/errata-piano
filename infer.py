@@ -27,6 +27,8 @@ from piano_perf.midi_io import (  # noqa: E402
 )
 from piano_perf.models.stage2_cfm import Stage2CFMModel, TargetNormalizer  # noqa: E402
 from piano_perf.models.stage4_imperfection import StochasticImperfectionChannel  # noqa: E402
+from piano_perf.models.calibration import calibrate  # noqa: E402
+from piano_perf.evaluation import predict_full_piece_batched  # noqa: E402
 
 V2_BOUNDS = [(-1.85, 1.25), (-0.45, 0.45), (-3.20, 2.80), (0.05, 1.00), (0.00, 1.00)]
 WINDOW_LEN = 128
@@ -281,6 +283,11 @@ def blend_window_offsets(n: int, starts: list[int], values: np.ndarray) -> np.nd
 @torch.no_grad()
 def apply_articulation_head(targets: np.ndarray, notes: List[NoteEvent], feats: np.ndarray, pitches: np.ndarray, head_path: Path):
     ckpt = torch.load(head_path, map_location="cpu", weights_only=False)
+    return compose_articulation(targets, notes, feats, pitches, ckpt)
+
+
+@torch.no_grad()
+def compose_articulation(targets, notes, feats, pitches, ckpt):
     hp = ckpt.get("hyperparams", {})
     head = ArticulationDurationHead(
         d_model=int(hp.get("d_model", 128)),
@@ -334,6 +341,23 @@ def apply_articulation_head(targets: np.ndarray, notes: List[NoteEvent], feats: 
     }
 
 
+def predict_calibrated(model, normalizer, notes, feats, pitches, vat, txt, steps, cfg, sigma, seed, ckpt):
+    # Use the same batch size, window seeds and pre-head clipping as script 37.
+    item = {"score_feats": feats, "pitches": pitches}
+
+    def run(noise):
+        def sample(sf, pit, mask, starts):
+            return sample_batch(model, normalizer, sf, pit, mask, vat, txt, steps, cfg, noise, seed + starts[0])
+
+        return predict_full_piece_batched(item, sample)
+
+    sample = run(sigma)
+    ode = run(0.0) if sigma else sample
+    base, info = compose_articulation(sample, notes, feats, pitches, ckpt["articulation"])
+    onsets = np.array([n.onset for n in notes], dtype=np.float64)
+    return calibrate(base, ode, onsets, feats, vat, ckpt["calibration"]), info
+
+
 def text_embedding(text: str, quadrant: int) -> np.ndarray:
     if not text:
         return np.zeros(384, dtype=np.float32)
@@ -381,10 +405,19 @@ def main() -> int:
     feats, difficulty = compute_score_features(notes)
     pitches = np.array([x.pitch for x in notes], dtype=np.int64)
 
-    targets = predict_piece(model, normalizer, feats, pitches, vat, txt, steps, cfg_scale, sigma_0, args.seed)
     articulation_info = None
-    if args.articulation_head:
-        targets, articulation_info = apply_articulation_head(targets, notes, feats, pitches, Path(args.articulation_head))
+    if "calibration" in ckpt:
+        if args.articulation_head:
+            parser.error("The calibrated checkpoint already includes its articulation head.")
+        if args.quadrant is not None and not args.text:
+            txt = np.asarray(ckpt["quadrant_embeddings"][args.quadrant], dtype=np.float32)
+        targets, articulation_info = predict_calibrated(
+            model, normalizer, notes, feats, pitches, vat, txt, steps, cfg_scale, sigma_0, args.seed, ckpt
+        )
+    else:
+        targets = predict_piece(model, normalizer, feats, pitches, vat, txt, steps, cfg_scale, sigma_0, args.seed)
+        if args.articulation_head:
+            targets, articulation_info = apply_articulation_head(targets, notes, feats, pitches, Path(args.articulation_head))
     perf_notes, pedals = reconstruct(notes, targets)
     mistake_info = None
     if args.imperfection_params:
@@ -415,12 +448,12 @@ def main() -> int:
         "tempo_bpm_median": round(float(np.median(bpm)), 1),
         "duration_seconds": round(max(x.offset for x in perf_notes), 1),
         "vat": [round(float(x), 2) for x in vat],
-        "text": "MiniLM" if args.text else "zero",
+        "text": "MiniLM" if args.text else ("quadrant" if np.any(txt) else "zero"),
         "cfg_scale": cfg_scale,
         "sigma_0": sigma_0,
         "ode_steps": steps,
         "seed": args.seed,
-        "articulation_head": str(args.articulation_head) if args.articulation_head else None,
+        "articulation_head": "embedded" if "calibration" in ckpt else args.articulation_head,
         "articulation": articulation_info,
         "imperfection_params": str(args.imperfection_params) if args.imperfection_params else None,
         "mistakes": mistake_info,

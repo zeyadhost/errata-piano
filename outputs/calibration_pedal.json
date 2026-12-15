@@ -1,0 +1,452 @@
+{
+  "baseline": 0.1682675215192489,
+  "baseline_depth": 0.18287223169446526,
+  "best": {
+    "low": 6.0,
+    "high": null,
+    "jsd_pedal": 0.15174161536721495,
+    "active_depth_jsd": 0.18287223169446526,
+    "piece_active_delta_p95": 0.0,
+    "piece_jsd_pedal": 0.1770137352334367,
+    "piece_active_depth_jsd": 0.23640384117481372
+  },
+  "gain": 0.016525906152033948,
+  "piece_baseline": 0.20372686428889997,
+  "piece_baseline_depth": 0.23640384117481372,
+  "accepted": true,
+  "trials": [
+    {
+      "low": 1.0,
+      "high": null,
+      "jsd_pedal": 0.16828841246932108,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.20385763092174758,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 1.0,
+      "high": 1.0,
+      "jsd_pedal": 0.168296094258808,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.20390764111161747,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 1.0,
+      "high": 1.1,
+      "jsd_pedal": 0.16386244259310379,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.20167375536657026,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 1.0,
+      "high": 1.2,
+      "jsd_pedal": 0.15904053402563775,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.19847686710178306,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 1.0,
+      "high": 1.4,
+      "jsd_pedal": 0.15697428417498827,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.19822768764088625,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 1.0,
+      "high": 1.6,
+      "jsd_pedal": 0.1545046733097304,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.1976678374077597,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 1.0,
+      "high": 1.8,
+      "jsd_pedal": 0.15381678641187013,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.19754683445984766,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 1.0,
+      "high": 2.0,
+      "jsd_pedal": 0.1544367707980125,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.19894881981396095,
+      "piece_active_depth_jsd": 0.24442610153403976
+    },
+    {
+      "low": 1.5,
+      "high": null,
+      "jsd_pedal": 0.159666002381826,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.18978584038388202,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 1.5,
+      "high": 1.0,
+      "jsd_pedal": 0.15967368417131297,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.1898358505737518,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 1.5,
+      "high": 1.1,
+      "jsd_pedal": 0.15524003250560878,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.18760196482870486,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 1.5,
+      "high": 1.2,
+      "jsd_pedal": 0.15041812393814266,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.18440507656391758,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 1.5,
+      "high": 1.4,
+      "jsd_pedal": 0.14835187408749317,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.1841558971030208,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 1.5,
+      "high": 1.6,
+      "jsd_pedal": 0.14588226322223524,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.18359604686989425,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 1.5,
+      "high": 1.8,
+      "jsd_pedal": 0.14519437632437499,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.18347504392198208,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 1.5,
+      "high": 2.0,
+      "jsd_pedal": 0.14581436071051745,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.18487702927609542,
+      "piece_active_depth_jsd": 0.24442610153403976
+    },
+    {
+      "low": 2.0,
+      "high": null,
+      "jsd_pedal": 0.15601909675075862,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.18412381063861707,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 2.0,
+      "high": 1.0,
+      "jsd_pedal": 0.15602677854024555,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.18417382082848704,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 2.0,
+      "high": 1.1,
+      "jsd_pedal": 0.15159312687454113,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.1819399350834399,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 2.0,
+      "high": 1.2,
+      "jsd_pedal": 0.14677121830707507,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.1787430468186528,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 2.0,
+      "high": 1.4,
+      "jsd_pedal": 0.14470496845642564,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.17849386735775594,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 2.0,
+      "high": 1.6,
+      "jsd_pedal": 0.14223535759116784,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.17793401712462945,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 2.0,
+      "high": 1.8,
+      "jsd_pedal": 0.14154747069330742,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.17781301417671722,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 2.0,
+      "high": 2.0,
+      "jsd_pedal": 0.14216745507945008,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.17921499953083064,
+      "piece_active_depth_jsd": 0.24442610153403976
+    },
+    {
+      "low": 3.0,
+      "high": null,
+      "jsd_pedal": 0.1531304123658048,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.17979632515690358,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 3.0,
+      "high": 1.0,
+      "jsd_pedal": 0.15313809415529175,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.17984633534677372,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 3.0,
+      "high": 1.1,
+      "jsd_pedal": 0.1487044424895876,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.17761244960172637,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 3.0,
+      "high": 1.2,
+      "jsd_pedal": 0.1438825339221213,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.17441556133693936,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 3.0,
+      "high": 1.4,
+      "jsd_pedal": 0.1418162840714719,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.1741663818760423,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 3.0,
+      "high": 1.6,
+      "jsd_pedal": 0.13934667320621427,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.17360653164291584,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 3.0,
+      "high": 1.8,
+      "jsd_pedal": 0.13865878630835385,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.17348552869500378,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 3.0,
+      "high": 2.0,
+      "jsd_pedal": 0.13927877069449626,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.17488751404911715,
+      "piece_active_depth_jsd": 0.24442610153403976
+    },
+    {
+      "low": 4.0,
+      "high": null,
+      "jsd_pedal": 0.15292592215137332,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.17894311946535388,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 4.0,
+      "high": 1.0,
+      "jsd_pedal": 0.15293360394086036,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.1789931296552237,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 4.0,
+      "high": 1.1,
+      "jsd_pedal": 0.14849995227515608,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.17675924391017664,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 4.0,
+      "high": 1.2,
+      "jsd_pedal": 0.1436780437076902,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.17356235564538955,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 4.0,
+      "high": 1.4,
+      "jsd_pedal": 0.14161179385704056,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.17331317618449255,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 4.0,
+      "high": 1.6,
+      "jsd_pedal": 0.13914218299178283,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.172753325951366,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 4.0,
+      "high": 1.8,
+      "jsd_pedal": 0.13845429609392249,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.17263232300345394,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 4.0,
+      "high": 2.0,
+      "jsd_pedal": 0.13907428048006493,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.17403430835756736,
+      "piece_active_depth_jsd": 0.24442610153403976
+    },
+    {
+      "low": 6.0,
+      "high": null,
+      "jsd_pedal": 0.15174161536721495,
+      "active_depth_jsd": 0.18287223169446526,
+      "piece_active_delta_p95": 0.0,
+      "piece_jsd_pedal": 0.1770137352334367,
+      "piece_active_depth_jsd": 0.23640384117481372
+    },
+    {
+      "low": 6.0,
+      "high": 1.0,
+      "jsd_pedal": 0.15174929715670207,
+      "active_depth_jsd": 0.19188109850985285,
+      "piece_active_delta_p95": 0.015810605173981074,
+      "piece_jsd_pedal": 0.17706374542330652,
+      "piece_active_depth_jsd": 0.24838180933286808
+    },
+    {
+      "low": 6.0,
+      "high": 1.1,
+      "jsd_pedal": 0.14731564549099777,
+      "active_depth_jsd": 0.18667601523947705,
+      "piece_active_delta_p95": 0.013407805709642777,
+      "piece_jsd_pedal": 0.17482985967825937,
+      "piece_active_depth_jsd": 0.2454255850714684
+    },
+    {
+      "low": 6.0,
+      "high": 1.2,
+      "jsd_pedal": 0.1424937369235316,
+      "active_depth_jsd": 0.17953976154409929,
+      "piece_active_delta_p95": 0.009386918586348238,
+      "piece_jsd_pedal": 0.1716329714134724,
+      "piece_active_depth_jsd": 0.2401567691908981
+    },
+    {
+      "low": 6.0,
+      "high": 1.4,
+      "jsd_pedal": 0.14042748707288222,
+      "active_depth_jsd": 0.17511270014380526,
+      "piece_active_delta_p95": 0.01021185828234444,
+      "piece_jsd_pedal": 0.17138379195257541,
+      "piece_active_depth_jsd": 0.23798023936783802
+    },
+    {
+      "low": 6.0,
+      "high": 1.6,
+      "jsd_pedal": 0.13795787620762437,
+      "active_depth_jsd": 0.1774373338088758,
+      "piece_active_delta_p95": 0.018388364672506336,
+      "piece_jsd_pedal": 0.17082394171944898,
+      "piece_active_depth_jsd": 0.24308267088766228
+    },
+    {
+      "low": 6.0,
+      "high": 1.8,
+      "jsd_pedal": 0.1372699893097639,
+      "active_depth_jsd": 0.17655919559520047,
+      "piece_active_delta_p95": 0.021229841869167994,
+      "piece_jsd_pedal": 0.1707029387715369,
+      "piece_active_depth_jsd": 0.24362807326101574
+    },
+    {
+      "low": 6.0,
+      "high": 2.0,
+      "jsd_pedal": 0.13788997369590647,
+      "active_depth_jsd": 0.1762691816635532,
+      "piece_active_delta_p95": 0.02451568376400569,
+      "piece_jsd_pedal": 0.17210492412564998,
+      "piece_active_depth_jsd": 0.24442610153403976
+    }
+  ],
+  "cpu_wall_seconds": 45.296193509000204
+}

@@ -7,6 +7,7 @@ Stage 3 articulation/duration head, composed exactly as infer.py applies it.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pickle
 import subprocess
@@ -170,21 +171,36 @@ def run_score_fidelity() -> Dict[str, Any]:
     }
 
 
-def run_expressive_distance() -> Dict[str, Any]:
-    href = json.loads((OUTPUTS_DIR / "human_inter_performer_ref.json").read_text())
-    m = published_metrics()
+def run_expressive_distance(calibrated: bool = False) -> Dict[str, Any]:
+    model = "errata-14m-30ep-durationw + articulation-head"
+    if calibrated:
+        floors = json.loads((OUTPUTS_DIR / "human_floor_all_metrics_weighting.json").read_text())
+        reference = floors["performance_matched_loo_floor"]
+        path = OUTPUTS_DIR / "calibration_frozen.json"
+        measured = json.loads(path.read_text())
+        lock = json.loads((OUTPUTS_DIR / "calibration_selection.json").read_text())
+        if (measured["sha256"] != lock["sha256"] or measured["frozen_test_passes"] != 1
+                or measured["split_sha256"] != lock["split_sha256"]
+                or lock["split_sha256"] != hashlib.sha256(SPLIT_FILE.read_bytes()).hexdigest()):
+            raise ValueError("Calibrated evaluation and selection disagree")
+        model = "errata-14m-calibrated"
+        checkpoint = CHECKPOINTS_DIR / f"{model}.pt"
+        if checkpoint.exists() and hashlib.sha256(checkpoint.read_bytes()).hexdigest() != lock["sha256"]:
+            raise ValueError("Local checkpoint differs from the recorded evaluation")
+        m = dict(measured["metrics"], n_performances=measured["performances"], n_pieces=measured["pieces"],
+                 prediction_source=str(path.relative_to(ROOT)))
+    else:
+        m = published_metrics()
+        href = json.loads((OUTPUTS_DIR / "human_inter_performer_ref.json").read_text())
+        reference = {k: href[k] for k in ("vel_mae", "mean_jsd", "mean_ia")}
     jsd_ok = bool(m["mean_jsd"] <= 0.119)
     vel_ok = bool(m["vel_mae"] <= 13.0)
     return {
         "test": "expressive_distance",
-        "evaluated_model": "errata-14m-30ep-durationw + articulation-head",
+        "evaluated_model": model,
         "population": f"frozen ASAP test split ({m['n_performances']} robust aligned performances, {m['n_pieces']} canonical pieces)",
         "prediction_source": m["prediction_source"],
-        "human_floor": {
-            "vel_mae": href["vel_mae"],
-            "mean_jsd": href["mean_jsd"],
-            "mean_ia": href["mean_ia"],
-        },
+        "human_floor": reference,
         "vel_mae": round(m["vel_mae"], 3),
         "mean_jsd": round(m["mean_jsd"], 4),
         "jsd_velocity": round(m["jsd_velocity"], 4),
@@ -416,11 +432,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Errata seven-test evaluation harness")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--test", choices=ALL_TESTS)
+    parser.add_argument("--calibrated", action="store_true", help="Read the calibrated single-pass expressive distance result")
     args = parser.parse_args()
+    if args.calibrated and (args.all or args.test != "expressive_distance"):
+        parser.error("--calibrated requires --test expressive_distance")
     selected = ALL_TESTS if (args.all or not args.test) else [args.test]
     t0 = time.time()
     split_check = verify_frozen_split(SPLIT_FILE)
     print(f"Verified frozen split: {split_check['version']} zero_leakage={split_check['zero_piece_leakage_verified']}")
+
+    if args.calibrated:
+        print(json.dumps(run_expressive_distance(calibrated=True), indent=2))
+        return
 
     results: Dict[str, Any] = {"split_verification": split_check, "published_configuration": {"backbone": str(PUBLISHED_BACKBONE.relative_to(ROOT)), "articulation_head": str(PUBLISHED_ARTICULATION_HEAD.relative_to(ROOT)), "decode": "cfg 1.6, sigma0 1.0, 12 Euler steps, seed 42 rule; head composed as infer.py"}, "tests": {}}
     for name in selected:

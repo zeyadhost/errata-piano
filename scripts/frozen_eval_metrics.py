@@ -21,6 +21,13 @@ s08=load_module("s08",ROOT/"scripts"/"08_step2_3_duration_and_data_policy.py")
 s37=load_module("s37",ROOT/"scripts"/"37_stage2_t4_scaleup.py")
 s39=load_module("s39",ROOT/"scripts"/"39_scaleup_pedal_interval_metrics.py")
 
+def dwell_jsd(predicted, reference):
+    bins = np.concatenate([[0.0], np.geomspace(0.05, 32.0, 20)])
+    pred = np.clip(s39.dwells(predicted), 0, 32)
+    ref = np.clip(s39.dwells(reference), 0, 32)
+    return float(s39.js_divergence_hist(pred, ref, bins)) if len(pred) or len(ref) else 0.0
+
+
 def performance_metric_job(args):
     it,pred_t,rit=args
     from piano_perf.evaluation import item_to_score_notes
@@ -43,14 +50,13 @@ def performance_metric_job(args):
     vel_p=np.clip(pred_t[:,3]*127,1,127);vel_r=np.clip(true_v2[:,3]*127,1,127)
     mag=s37.s13.compute_matched_agreement_arrays(it["score_onsets"],vel_p,vel_r,on_p,on_r,dur_p,dur_r)
     segs=s39.generated_beat_segments(it,pred_t)
-    dwell_bins=np.concatenate([[0.0],np.geomspace(0.05,32.0,20)])
-    pdw=np.clip(s39.dwells(segs),0,32);rdw=np.clip(s39.dwells(rit["ref_segs"]),0,32)
     interval=s39.s15.score_pedal_intervals(segs,rit["ref_segs"],rit["b0"],rit["b1"])
     return {
         "id":it["id"],"canonical_piece":it["canonical_piece"],
+        "mean_ia":float(np.mean([dists[f"ia_{k}"] for k in ("velocity", "duration", "ioi", "pedal")])),
         "jsd_velocity":float(dists["jsd_velocity"]),"jsd_duration":float(dists["jsd_duration"]),"jsd_ioi":float(dists["jsd_ioi"]),"jsd_pedal":float(dists["jsd_pedal"]),
         "active_depth_jsd":depth,**{k:float(v) for k,v in mag.items()},
-        "dwell_jsd":float(s39.js_divergence_hist(pdw,rdw,dwell_bins)) if len(pdw) or len(rdw) else 0.0,
+        "dwell_jsd":dwell_jsd(segs, rit["ref_segs"]),
         "pedal_interval_iou":float(interval["pedal_interval_iou"]),"pedal_start_err_beats":float(interval["pedal_start_err_beats"]),"pedal_end_err_beats":float(interval["pedal_end_err_beats"]),
     }
 
